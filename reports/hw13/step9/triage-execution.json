@@ -1,0 +1,23 @@
+{
+  "command": [
+    "docker",
+    "compose",
+    "run",
+    "--rm",
+    "-e",
+    "HEALER_CAPTURE_DIR=reports/hw13/step9/triage-captures",
+    "--entrypoint",
+    "python",
+    "eval",
+    "evals/agent/triage.py",
+    "triage",
+    "--builds",
+    "evals/healer/red_builds.jsonl",
+    "--out",
+    "evals/healer/triage_result.json"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 15.97,
+  "head_before": "4c33e8cc098eac54d5f467147dd30d9d23b19470",
+  "dataset_sha256": "f6f3ccb30dd45a35914960f76204960946d009e98aa01e05b313daa8f9eb0e5c"
+}

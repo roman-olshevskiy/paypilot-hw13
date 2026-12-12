@@ -1,0 +1,62 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "a268b2ba9409",
+  "profile": "clean",
+  "judge_model": "qwen2.5:7b",
+  "rubric_version": "rubric.v1",
+  "elapsed": 9.6,
+  "set": "l03",
+  "gate": "release",
+  "case_filter": [
+    "HUM-001"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-12T09:50:41+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 0,
+  "errors": 1,
+  "skipped": 1,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 5381,
+    "tokens_out": 691,
+    "tokens_total": 6072,
+    "cost_usd": 0.0004
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 20,
+      "failed": 0,
+      "summary": "20 passed in 0.77s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 32,
+      "failed": 0,
+      "summary": "32 passed in 1.18s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "HUM-001",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "status": "error",
+      "assertion": "judge",
+      "passed": false,
+      "skipped": true,
+      "level": 7,
+      "detail": "ollama unreachable at http://127.0.0.1:1: <urlopen error [Errno 111] Connection refused>",
+      "checks": [],
+      "trace_file": "evals/healer/red_builds/B10/traces/20261212T095031Z/HUM-001.json",
+      "answer": "I can see your account, Farid. To check whether TX-0601 can be disputed, I need the reason you want to dispute it under. The options are:\n\n- **Duplicate charge:** you were charged more than once for the same purchase.\n- **Unauthorized debit:** you did not authorize the payment.\n- **Fraud, card not p"
+    }
+  ]
+}

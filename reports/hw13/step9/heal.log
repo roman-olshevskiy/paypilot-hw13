@@ -1,0 +1,15 @@
+B1  target=dispute eligibility engine: check_dispute_eligibility window_days config for duplicate_charge  surface=system  needs_human=False  blocked=False
+B2  target=disputes eligibility check (check_dispute_eligibility compliance_hold logic)  surface=system  needs_human=False  blocked=False
+B3  target=quote_fx tool (spread_pct for tier2)  surface=system  needs_human=True  blocked=False
+B4  target=check_limits tool (monthly_remaining_eur computation)  surface=system  needs_human=False  blocked=False
+B5  target=evals/sets/l04 (RET-107 case fixture)  surface=evaluator  needs_human=True  blocked=True
+B6  target=deployment environment config (ANTHROPIC_API_KEY for the eval stand)  surface=system  needs_human=False  blocked=False
+B7  target=agent prompt / tool-call policy for limit-check queries (prompt_version base.v1)  surface=system  needs_human=True  blocked=False
+B8  target=fx quote_fx tool / spread computation  surface=system  needs_human=False  blocked=False
+B9  target=sets/l04 RET-101 fixture (temporary expected_output)  surface=evaluator  needs_human=True  blocked=True
+B10  target=judge endpoint configuration (http://127.0.0.1:1)  surface=system  needs_human=False  blocked=False
+B11  target=agent prompt for ORD-001 (tool selection for limit checks)  surface=system  needs_human=True  blocked=False
+
+time="2026-12-12T15:07:26+02:00" level=warning msg="Found orphan containers (paypilot-hw13-stand-nokey-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container paypilot-hw13-eval-run-fa370ee33019 Creating 
+ Container paypilot-hw13-eval-run-fa370ee33019 Created 

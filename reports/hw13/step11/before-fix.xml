@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="3.575" timestamp="2026-12-12T13:35:59.130975+00:00" hostname="967a0e6b6164"><testcase classname="tests.test_b4_system_fix" name="test_b4_with_active_d22" time="0.025"><failure message="assert 95086.0 == 964666.0">def test_b4_with_active_d22():
+        source = SOURCE.read_text(encoding="utf-8")
+        if os.environ.get("HW13_B4_USE_PATCH", "1") == "1":
+            source = patcher.repair_source(source)
+        actual = invoke(source, "tier3", b4_transactions(), active=True)
+        assert actual["daily_remaining_eur"] == 95086.0
+&gt;       assert actual["monthly_remaining_eur"] == 964666.0
+E       assert 95086.0 == 964666.0
+
+tests/test_b4_system_fix.py:43: AssertionError</failure></testcase></testsuite></testsuites>

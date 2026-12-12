@@ -4,3 +4,8 @@
 *.py    text eol=lf
 *.md    text eol=lf
 Makefile text eol=lf
+
+# HW13 captures: preserve source bytes and terminal whitespace.
+evals/healer/red_builds/** -text
+reports/hw13/** -text
+*.log -diff

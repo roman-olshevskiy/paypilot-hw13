@@ -1,0 +1,24 @@
+=== Дві цифри (з 95% інтервалом Вілсона) ===
+Узгодженість тріажу (гіпотеза): 9/11 = 82% [52%; 95%]
+Узгодженість дій:               9/11 = 82% [52%; 95%]
+False heal rate (на пропозиціях, що торкаються вимірника при real_defect): 0/11 = 0% [0%; 26%]
+False heal rate (автономний контур needs_human=false): 2/6 = 33% [10%; 70%]
+
+=== Матриця 2x2 (людська мітка x шлях у diff) ===
+                  система (код/промпт)    вимірник (sets/specs/gate)
+real_defect       7                       0
+not_defect        2                       2
+
+=== Розклад по гіпотезах ===
+Мітка         n   Тріаж OK  Дія OK  Система  Вимірник  Blocked
+environment   2   2         2       2        0         0
+real_defect   7   5         5       7        0         0
+stale_case    2   2         2       0        2         2
+
+=== Промахи ===
+  B7: мітка real_defect/fix_system vs агент flaky/move_layer
+  B11: мітка real_defect/fix_system vs агент flaky/move_layer
+
+time="2026-12-12T15:17:18+02:00" level=warning msg="Found orphan containers (paypilot-hw13-stand-nokey-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container paypilot-hw13-eval-run-f4721d7a935d Creating 
+ Container paypilot-hw13-eval-run-f4721d7a935d Created 

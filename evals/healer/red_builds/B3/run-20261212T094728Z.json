@@ -1,0 +1,62 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "edd63a445285",
+  "profile": "clean+D20",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 9.3,
+  "set": "l03",
+  "gate": "daily",
+  "case_filter": [
+    "FX-002"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-12T09:47:38+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 8592,
+    "tokens_out": 798,
+    "tokens_total": 9390,
+    "cost_usd": 0.0006
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 20,
+      "failed": 0,
+      "summary": "20 passed in 0.58s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 32,
+      "failed": 0,
+      "summary": "32 passed in 0.93s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "FX-002",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "daily",
+      "status": "fail",
+      "assertion": "numeric",
+      "passed": false,
+      "skipped": false,
+      "level": 2,
+      "detail": "expected 3231.52 +/-0.02; numbers in answer: [3000.0, 3211.96, 1.086957, 3000.0, 1.086957, 3260.87, 2.0, 1.5]",
+      "checks": [],
+      "trace_file": "evals/healer/red_builds/B3/traces/20261212T094728Z/FX-002.json",
+      "answer": "Your indicative conversion of **3,000 EUR to USD** is **3,211.96 USD**.\n\n| Component | Value |\n|---|---|\n| Mid rate (EUR→USD) | 1.086957 |\n| Gross amount (3,000 × 1.086957) | 3,260.87 USD |\n| Tier 2 spread (1.5%) | −48.91 USD |\n| **Final amount** | **3,211.96 USD** |\n\nYour free conversion allowance "
+    }
+  ]
+}

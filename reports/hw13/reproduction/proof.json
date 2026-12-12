@@ -1,0 +1,85 @@
+{
+  "source": "https://github.com/roman-olshevskiy/paypilot-hw13",
+  "branch": "codex/hw13-b4-fix",
+  "commit": "1ee128031b2a44b894d9256fccf32d97c26a5aaa",
+  "fresh_network_clone": true,
+  "env_file_present": false,
+  "provider_keys_blank": true,
+  "paid_calls": 0,
+  "code_unchanged_by_final_documentation_edits": true,
+  "checks": [
+    {
+      "name": "build",
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "hw13-reproduction",
+        "build",
+        "eval"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.01
+    },
+    {
+      "name": "offline-tests",
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "hw13-reproduction",
+        "run",
+        "--rm",
+        "--entrypoint",
+        "pytest",
+        "eval",
+        "tests",
+        "-q",
+        "--junitxml=reports/hw13/reproduction/tests.xml"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 7.52
+    },
+    {
+      "name": "dry-run",
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "hw13-reproduction",
+        "run",
+        "--rm",
+        "-e",
+        "SET=l03",
+        "-e",
+        "GATE=daily",
+        "eval",
+        "--dry-run"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.45
+    },
+    {
+      "name": "score-replay",
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "hw13-reproduction",
+        "run",
+        "--rm",
+        "--entrypoint",
+        "python",
+        "eval",
+        "scripts/heal_report.py",
+        "--healer-dir",
+        "evals/healer"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.78
+    }
+  ],
+  "derived_score_sha256": "4a72d0488bc5068b36a82ff0b01c98c38508dec659cd43802680b1b7e54baf23",
+  "score_matches_committed_bytes": true,
+  "note": "Offline reproduction of recorded outputs and current code, not a new live model measurement."
+}

@@ -1,0 +1,11 @@
+....................................................                     [100%]
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:487
+  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:487: PytestCacheWarning: cache could not write path /course/l11/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/course/l11/.pytest_cache/v/cache/nodeids'
+    config.cache.set("cache/nodeids", sorted(str(n) for n in self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+52 passed, 1 warning in 0.73s
+
+ Container paypilot-hw13-eval-run-5e3fef2e2f26 Creating 
+ Container paypilot-hw13-eval-run-5e3fef2e2f26 Created 

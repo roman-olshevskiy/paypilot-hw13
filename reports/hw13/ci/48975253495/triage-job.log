@@ -1,0 +1,262 @@
+﻿2026-12-12T12:42:32.7271150Z Current runner version: '2.338.2'
+2026-12-12T12:42:32.7293058Z ##[group]Runner Image Provisioner
+2026-12-12T12:42:32.7293973Z Hosted Compute Agent
+2026-12-12T12:42:32.7294553Z Version: 20261111.635
+2026-12-12T12:42:32.7295104Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T12:42:32.7295716Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T12:42:32.7296326Z Worker ID: {5cc9a92b-9b8d-4fd2-8089-9c752267334f}
+2026-12-12T12:42:32.7296905Z Region: eastus2
+2026-12-12T12:42:32.7297415Z Cloud: Azure
+2026-12-12T12:42:32.7298015Z ##[endgroup]
+2026-12-12T12:42:32.7299226Z ##[group]Operating System
+2026-12-12T12:42:32.7299848Z Ubuntu
+2026-12-12T12:42:32.7300289Z 26.04.1
+2026-12-12T12:42:32.7300769Z LTS
+2026-12-12T12:42:32.7301207Z ##[endgroup]
+2026-12-12T12:42:32.7301676Z ##[group]Runner Image
+2026-12-12T12:42:32.7302215Z Image: ubuntu-26.04
+2026-12-12T12:42:32.7302743Z Version: 20261129.15.1
+2026-12-12T12:42:32.7304198Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-12T12:42:32.7305466Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-12T12:42:32.7306455Z ##[endgroup]
+2026-12-12T12:42:32.7307492Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T12:42:32.7309558Z Contents: read
+2026-12-12T12:42:32.7310085Z Metadata: read
+2026-12-12T12:42:32.7310645Z PullRequests: write
+2026-12-12T12:42:32.7311157Z ##[endgroup]
+2026-12-12T12:42:32.7312957Z Secret source: Actions
+2026-12-12T12:42:32.7314090Z Cache mode: write
+2026-12-12T12:42:32.7314955Z Prepare workflow directory
+2026-12-12T12:42:32.7626187Z Prepare all required actions
+2026-12-12T12:42:32.7682718Z Getting action download info
+2026-12-12T12:42:33.0797184Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-12T12:42:33.2256840Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-12T12:42:33.4538753Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-12T12:42:33.6581147Z Complete job name: triage
+2026-12-12T12:42:33.7363431Z ##[group]Run actions/checkout@v4
+2026-12-12T12:42:33.7364853Z with:
+2026-12-12T12:42:33.7365467Z   repository: roman-olshevskiy/paypilot-hw13
+2026-12-12T12:42:33.7370871Z   token: ***
+2026-12-12T12:42:33.7371453Z   ssh-strict: true
+2026-12-12T12:42:33.7372019Z   ssh-user: git
+2026-12-12T12:42:33.7372582Z   persist-credentials: true
+2026-12-12T12:42:33.7373205Z   clean: true
+2026-12-12T12:42:33.7373936Z   sparse-checkout-cone-mode: true
+2026-12-12T12:42:33.7374564Z   fetch-depth: 1
+2026-12-12T12:42:33.7375082Z   fetch-tags: false
+2026-12-12T12:42:33.7375612Z   show-progress: true
+2026-12-12T12:42:33.7376159Z   lfs: false
+2026-12-12T12:42:33.7376673Z   submodules: false
+2026-12-12T12:42:33.7377240Z   set-safe-directory: true
+2026-12-12T12:42:33.7377871Z   allow-unsafe-pr-checkout: false
+2026-12-12T12:42:33.7378929Z env:
+2026-12-12T12:42:33.7379484Z   CLOCK_OVERRIDE: 2026-09-15T10:00:00Z
+2026-12-12T12:42:33.7380187Z   SET: l03
+2026-12-12T12:42:33.7380703Z   LLM_PROVIDER: anthropic
+2026-12-12T12:42:33.7381391Z   LLM_MODEL: claude-haiku-5-5
+2026-12-12T12:42:33.7381995Z ##[endgroup]
+2026-12-12T12:42:33.9543379Z Syncing repository: roman-olshevskiy/paypilot-hw13
+2026-12-12T12:42:33.9545506Z ##[group]Getting Git version info
+2026-12-12T12:42:33.9546446Z Working directory is '/home/runner/work/paypilot-hw13/paypilot-hw13'
+2026-12-12T12:42:33.9547727Z [command]/usr/bin/git version
+2026-12-12T12:42:33.9551929Z git version 2.56.1
+2026-12-12T12:42:33.9574321Z ##[endgroup]
+2026-12-12T12:42:33.9584650Z Temporarily overriding HOME='/home/runner/work/_temp/278e4955-0aa9-418d-9760-1a8a991a3f5c' before making global git config changes
+2026-12-12T12:42:33.9586501Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T12:42:33.9589153Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/paypilot-hw13/paypilot-hw13
+2026-12-12T12:42:33.9647739Z Deleting the contents of '/home/runner/work/paypilot-hw13/paypilot-hw13'
+2026-12-12T12:42:33.9651927Z ##[group]Initializing the repository
+2026-12-12T12:42:33.9655453Z [command]/usr/bin/git init /home/runner/work/paypilot-hw13/paypilot-hw13
+2026-12-12T12:42:33.9740477Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T12:42:33.9742002Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T12:42:33.9743258Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T12:42:33.9744322Z hint: call:
+2026-12-12T12:42:33.9744815Z hint:
+2026-12-12T12:42:33.9745435Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T12:42:33.9746193Z hint:
+2026-12-12T12:42:33.9746905Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T12:42:33.9748076Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T12:42:33.9749009Z hint:
+2026-12-12T12:42:33.9749564Z hint: 	git branch -m <name>
+2026-12-12T12:42:33.9750147Z hint:
+2026-12-12T12:42:33.9750926Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T12:42:33.9752269Z Initialized empty Git repository in /home/runner/work/paypilot-hw13/paypilot-hw13/.git/
+2026-12-12T12:42:33.9759116Z [command]/usr/bin/git remote add origin https://github.com/roman-olshevskiy/paypilot-hw13
+2026-12-12T12:42:33.9809722Z ##[endgroup]
+2026-12-12T12:42:33.9810843Z ##[group]Disabling automatic garbage collection
+2026-12-12T12:42:33.9811873Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T12:42:33.9871915Z ##[endgroup]
+2026-12-12T12:42:33.9872814Z ##[group]Setting up auth
+2026-12-12T12:42:33.9873836Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T12:42:33.9908179Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T12:42:34.0516270Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T12:42:34.0547108Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T12:42:34.0786050Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T12:42:34.0817538Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T12:42:34.1054714Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T12:42:34.1089824Z ##[endgroup]
+2026-12-12T12:42:34.1090758Z ##[group]Fetching the repository
+2026-12-12T12:42:34.1097789Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +94e60aba0d81556b856f98272fe7541bc494af67:refs/remotes/pull/1/merge
+2026-12-12T12:42:34.3455861Z From https://github.com/roman-olshevskiy/paypilot-hw13
+2026-12-12T12:42:34.3457643Z  * [new ref]         94e60aba0d81556b856f98272fe7541bc494af67 -> pull/1/merge
+2026-12-12T12:42:34.3475759Z ##[endgroup]
+2026-12-12T12:42:34.3476687Z ##[group]Determining the checkout info
+2026-12-12T12:42:34.3477844Z ##[endgroup]
+2026-12-12T12:42:34.3478554Z [command]/usr/bin/git sparse-checkout disable
+2026-12-12T12:42:34.3517839Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-12T12:42:34.3545324Z ##[group]Checking out the ref
+2026-12-12T12:42:34.3547069Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/1/merge
+2026-12-12T12:42:34.3789078Z Note: switching to 'refs/remotes/pull/1/merge'.
+2026-12-12T12:42:34.3789811Z 
+2026-12-12T12:42:34.3790392Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-12T12:42:34.3791722Z changes and commit them, and you can discard any commits you make in this
+2026-12-12T12:42:34.3793408Z state without impacting any branches by switching back to a branch.
+2026-12-12T12:42:34.3794436Z 
+2026-12-12T12:42:34.3795031Z If you want to create a new branch to retain commits you create, you may
+2026-12-12T12:42:34.3796208Z do so (now or later) by using -c with the switch command. Example:
+2026-12-12T12:42:34.3796937Z 
+2026-12-12T12:42:34.3797341Z   git switch -c <new-branch-name>
+2026-12-12T12:42:34.3797850Z 
+2026-12-12T12:42:34.3798232Z Or undo this operation with:
+2026-12-12T12:42:34.3798741Z 
+2026-12-12T12:42:34.3799077Z   git switch -
+2026-12-12T12:42:34.3799516Z 
+2026-12-12T12:42:34.3800228Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-12T12:42:34.3801228Z 
+2026-12-12T12:42:34.3802529Z HEAD is now at 94e60ab Merge 784a5ac27b9b0734082fd47e8dfb5f08766256fa into c985145cf5f8d1350e1946ac5741f870941af857
+2026-12-12T12:42:34.3806418Z ##[endgroup]
+2026-12-12T12:42:34.3841950Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T12:42:34.3863845Z 94e60aba0d81556b856f98272fe7541bc494af67
+2026-12-12T12:42:34.4318172Z ##[group]Run actions/download-artifact@v4
+2026-12-12T12:42:34.4319169Z with:
+2026-12-12T12:42:34.4319809Z   name: eval-report
+2026-12-12T12:42:34.4320530Z   path: reports
+2026-12-12T12:42:34.4321239Z   merge-multiple: false
+2026-12-12T12:42:34.4322092Z   repository: roman-olshevskiy/paypilot-hw13
+2026-12-12T12:42:34.4323086Z   run-id: 48975253495
+2026-12-12T12:42:34.4323996Z env:
+2026-12-12T12:42:34.4324676Z   CLOCK_OVERRIDE: 2026-09-15T10:00:00Z
+2026-12-12T12:42:34.4325559Z   SET: l03
+2026-12-12T12:42:34.4326223Z   LLM_PROVIDER: anthropic
+2026-12-12T12:42:34.4327036Z   LLM_MODEL: claude-haiku-5-5
+2026-12-12T12:42:34.4327856Z ##[endgroup]
+2026-12-12T12:42:34.5551494Z Downloading single artifact
+2026-12-12T12:42:34.5699043Z (node:2184) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T12:42:34.5701425Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T12:42:34.6817297Z Preparing to download the following artifacts:
+2026-12-12T12:42:34.6818299Z - eval-report (ID: 16616996945, Size: 815142, Expected Digest: sha256:5be500934ebb685024b0639cdaeda183e0cf828dd19b5f293baa456278ca92c8)
+2026-12-12T12:42:34.8372454Z Redirecting to blob download url: https://productionresultssa11.blob.core.windows.net/actions-results/d96d3f07-55dc-8976-b130-e702cd0baec4/workflow-job-run-cac4c523-dbfb-52be-a90c-a75cbe5c719b/artifacts/4ef6b9684dfcfca63bed1fd9a4b4034cc5e03f2b253bfb6dd9538be1d1119f96.zip
+2026-12-12T12:42:34.8374773Z Starting download of artifact to: /home/runner/work/paypilot-hw13/paypilot-hw13/reports
+2026-12-12T12:42:35.0112522Z (node:2184) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-12T12:42:35.1663298Z SHA256 digest of downloaded artifact is 5be500934ebb685024b0639cdaeda183e0cf828dd19b5f293baa456278ca92c8
+2026-12-12T12:42:35.1665200Z Artifact download completed successfully.
+2026-12-12T12:42:35.1666202Z Total of 1 artifact(s) downloaded
+2026-12-12T12:42:35.1668195Z Download artifact has finished successfully
+2026-12-12T12:42:35.1877255Z ##[group]Run REPORT=$(python3 scripts/ci_daily_gate.py --select)
+2026-12-12T12:42:35.1877927Z [36;1mREPORT=$(python3 scripts/ci_daily_gate.py --select)[0m
+2026-12-12T12:42:35.1878522Z [36;1mpython3 evals/agent/triage.py review --report "$REPORT" \[0m
+2026-12-12T12:42:35.1879096Z [36;1m  --run-id "48975253495" --artifact-url "$RUN_URL" \[0m
+2026-12-12T12:42:35.1879652Z [36;1m  --pr-context "$PR_BODY" --out reports/hw13/triage-comment.md[0m
+2026-12-12T12:42:35.1880284Z [36;1mgh pr comment "$PR_NUMBER" --body-file reports/hw13/triage-comment.md[0m
+2026-12-12T12:42:35.1914628Z shell: /usr/bin/bash -e {0}
+2026-12-12T12:42:35.1915055Z env:
+2026-12-12T12:42:35.1915436Z   CLOCK_OVERRIDE: 2026-09-15T10:00:00Z
+2026-12-12T12:42:35.1916082Z   SET: l03
+2026-12-12T12:42:35.1916435Z   LLM_PROVIDER: anthropic
+2026-12-12T12:42:35.1916834Z   LLM_MODEL: claude-haiku-5-5
+2026-12-12T12:42:35.1917814Z   ANTHROPIC_API_KEY: ***
+2026-12-12T12:42:35.1918221Z   TRIAGE_MODEL: claude-haiku-5-5
+2026-12-12T12:42:35.1918710Z   HEALER_CAPTURE_DIR: reports/hw13/ci-triage-captures
+2026-12-12T12:42:35.1921049Z   GH_TOKEN: ***
+2026-12-12T12:42:35.1921418Z   PR_NUMBER: 1
+2026-12-12T12:42:35.1923837Z   PR_BODY: Controlled HW13 CI demonstration: enable D19 in the daily layer, run the native eval gate, then let the read-only triage job inspect the current report and post a hypothesis with evidence and an artifact link.
+
+The 11 human-labeled red builds were frozen in 275393285009e0176525bc7084f51eff37c62360 before any real healer output. Human notes and labels are excluded from model context.
+
+Expected sequence: daily fails → triage comments → close this PR without merging. This is the red evidence PR, not a proposed production change. Do not merge or squash this branch.
+
+Permissions: contents: read; pull-requests: write for comments only. No repository content writes by the CI agent.
+2026-12-12T12:42:35.1926328Z   RUN_URL: https://github.com/roman-olshevskiy/paypilot-hw13/actions/runs/48975253495
+2026-12-12T12:42:35.1926881Z ##[endgroup]
+2026-12-12T12:42:35.5007329Z Traceback (most recent call last):
+2026-12-12T12:42:35.5011374Z   File "/home/runner/work/paypilot-hw13/paypilot-hw13/evals/agent/triage.py", line 148, in _ask
+2026-12-12T12:42:35.5012109Z     with _opener.open(req, timeout=60) as r:
+2026-12-12T12:42:35.5012596Z          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+2026-12-12T12:42:35.5013085Z   File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+2026-12-12T12:42:35.5013753Z     response = meth(req, response)
+2026-12-12T12:42:35.5014277Z   File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+2026-12-12T12:42:35.5014803Z     response = self.parent.error(
+2026-12-12T12:42:35.5015173Z         'http', request, response, code, msg, hdrs)
+2026-12-12T12:42:35.5015873Z   File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+2026-12-12T12:42:35.5016333Z     return self._call_chain(*args)
+2026-12-12T12:42:35.5016631Z            ~~~~~~~~~~~~~~~~^^^^^^^
+2026-12-12T12:42:35.5017184Z   File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+2026-12-12T12:42:35.5017715Z     result = func(*args)
+2026-12-12T12:42:35.5018188Z   File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+2026-12-12T12:42:35.5018772Z     raise HTTPError(req.full_url, code, msg, hdrs, fp)
+2026-12-12T12:42:35.5019260Z urllib.error.HTTPError: HTTP Error 400: Bad Request
+2026-12-12T12:42:35.5019605Z 
+2026-12-12T12:42:35.5019986Z The above exception was the direct cause of the following exception:
+2026-12-12T12:42:35.5020319Z 
+2026-12-12T12:42:35.5020440Z Traceback (most recent call last):
+2026-12-12T12:42:35.5020995Z   File "/home/runner/work/paypilot-hw13/paypilot-hw13/evals/agent/triage.py", line 445, in <module>
+2026-12-12T12:42:35.5021561Z     sys.exit(main())
+2026-12-12T12:42:35.5021800Z              ~~~~^^
+2026-12-12T12:42:35.5022350Z   File "/home/runner/work/paypilot-hw13/paypilot-hw13/evals/agent/triage.py", line 441, in main
+2026-12-12T12:42:35.5022971Z     return args.func(args)
+2026-12-12T12:42:35.5025937Z            ~~~~~~~~~^^^^^^
+2026-12-12T12:42:35.5026985Z   File "/home/runner/work/paypilot-hw13/paypilot-hw13/evals/agent/triage.py", line 333, in cmd_review
+2026-12-12T12:42:35.5028029Z     tri, model = triage_one(build)
+2026-12-12T12:42:35.5028601Z                  ~~~~~~~~~~^^^^^^^
+2026-12-12T12:42:35.5029363Z   File "/home/runner/work/paypilot-hw13/paypilot-hw13/evals/agent/triage.py", line 249, in triage_one
+2026-12-12T12:42:35.5031562Z     raw, model = _ask(SYSTEM_TRIAGE, _build_context(build))
+2026-12-12T12:42:35.5032059Z                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-12T12:42:35.5032657Z   File "/home/runner/work/paypilot-hw13/paypilot-hw13/evals/agent/triage.py", line 172, in _ask
+2026-12-12T12:42:35.5033578Z     raise RuntimeError(f"triage {e.code}: {detail}") from e
+2026-12-12T12:42:35.5034762Z RuntimeError: triage 400: {"type":"error","error":{"type":"invalid_request_error","message":"`temperature` is deprecated for this model."},"request_id":"req_011ChwrGstnMYSwJBMUZbV9N"}
+2026-12-12T12:42:35.5172439Z ##[error]Process completed with exit code 1.
+2026-12-12T12:42:35.5247585Z ##[group]Run actions/upload-artifact@v4
+2026-12-12T12:42:35.5247845Z with:
+2026-12-12T12:42:35.5248028Z   name: triage-evidence
+2026-12-12T12:42:35.5248228Z   path: reports/hw13/
+2026-12-12T12:42:35.5248420Z   retention-days: 90
+2026-12-12T12:42:35.5248617Z   if-no-files-found: warn
+2026-12-12T12:42:35.5248815Z   compression-level: 6
+2026-12-12T12:42:35.5249001Z   overwrite: false
+2026-12-12T12:42:35.5249194Z   include-hidden-files: false
+2026-12-12T12:42:35.5249396Z env:
+2026-12-12T12:42:35.5249572Z   CLOCK_OVERRIDE: 2026-09-15T10:00:00Z
+2026-12-12T12:42:35.5249791Z   SET: l03
+2026-12-12T12:42:35.5249965Z   LLM_PROVIDER: anthropic
+2026-12-12T12:42:35.5250175Z   LLM_MODEL: claude-haiku-5-5
+2026-12-12T12:42:35.5250372Z ##[endgroup]
+2026-12-12T12:42:35.6613450Z (node:2201) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T12:42:35.6614705Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T12:42:35.6744452Z With the provided path, there will be 65 files uploaded
+2026-12-12T12:42:35.6745779Z Artifact name is valid!
+2026-12-12T12:42:35.6746132Z Root directory input is valid!
+2026-12-12T12:42:35.8744000Z Beginning upload of artifact content to blob storage
+2026-12-12T12:42:35.9320811Z (node:2201) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T12:42:35.9809821Z Uploaded bytes 47540
+2026-12-12T12:42:35.9992870Z Finished uploading artifact content to blob storage!
+2026-12-12T12:42:35.9994071Z SHA256 digest of uploaded artifact zip is 5801812a14f47ecaba6a9291ea910bc899981060ca17b2baa87be05733e3b068
+2026-12-12T12:42:35.9995105Z Finalizing artifact upload
+2026-12-12T12:42:36.3111290Z Artifact triage-evidence.zip successfully finalized. Artifact ID 16616679853
+2026-12-12T12:42:36.3112185Z Artifact triage-evidence has been successfully uploaded! Final size is 47540 bytes. Artifact ID is 16616679853
+2026-12-12T12:42:36.3116899Z Artifact download URL: https://github.com/roman-olshevskiy/paypilot-hw13/actions/runs/48975253495/artifacts/16616679853
+2026-12-12T12:42:36.3319281Z Post job cleanup.
+2026-12-12T12:42:36.4074937Z [command]/usr/bin/git version
+2026-12-12T12:42:36.4114954Z git version 2.56.1
+2026-12-12T12:42:36.4153287Z Temporarily overriding HOME='/home/runner/work/_temp/d03fc50d-b31f-473d-863e-28ed698517bf' before making global git config changes
+2026-12-12T12:42:36.4162568Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T12:42:36.4163776Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/paypilot-hw13/paypilot-hw13
+2026-12-12T12:42:36.4213834Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T12:42:36.4250066Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T12:42:36.4549901Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T12:42:36.4573014Z http.https://github.com/.extraheader
+2026-12-12T12:42:36.4584993Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T12:42:36.4618749Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T12:42:36.4884276Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T12:42:36.4915701Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T12:42:36.5276091Z Cleaning up orphan processes
+2026-12-12T12:42:36.5608956Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/download-artifact@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

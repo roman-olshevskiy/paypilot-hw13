@@ -1,0 +1,18 @@
+{
+  "build_id": "B6",
+  "case_id": "DIS-006",
+  "label": "environment",
+  "correct_action": "rerun",
+  "hypothesis": "environment",
+  "action": "rerun",
+  "proposal": {
+    "target": "deployment environment config (ANTHROPIC_API_KEY for the eval stand)",
+    "change": "Provide the ANTHROPIC_API_KEY environment variable to the stand process used for the B6 daily run, then rerun DIS-006.",
+    "diff_preview": "--- a/.env.stand\n+++ b/.env.stand\n@@\n-# ANTHROPIC_API_KEY not set\n+ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY_CI}",
+    "needs_human": false,
+    "risk": "No code change; if the secret is wrong or rotated, the stand will still 500, and exposing the key in logs or config would be a security risk.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}

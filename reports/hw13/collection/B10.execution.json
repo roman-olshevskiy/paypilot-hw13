@@ -1,0 +1,41 @@
+{
+  "build_id": "B10",
+  "command": [
+    "docker",
+    "compose",
+    "run",
+    "--rm",
+    "-e",
+    "SET=l03",
+    "-e",
+    "GATE=release",
+    "-e",
+    "CASE=HUM-001",
+    "-e",
+    "DEFECTS=",
+    "-e",
+    "REPEAT=1",
+    "-e",
+    "JUDGE_BACKEND=ollama",
+    "-e",
+    "JUDGE_MODEL=qwen2.5:7b",
+    "-e",
+    "OLLAMA_URL=http://127.0.0.1:1",
+    "-e",
+    "HW13_COLLECTION_AUTH=1",
+    "-e",
+    "HW13_BUILD_ID=B10",
+    "--entrypoint",
+    "pytest",
+    "eval",
+    "tests/test_build_collection.py",
+    "-q",
+    "-s",
+    "--junitxml=reports/hw13/collection/B10.xml"
+  ],
+  "collection_test_exit": 0,
+  "elapsed_seconds": 14.71,
+  "reports": [
+    "evals\\healer\\red_builds\\B10\\run-20261212T095031Z.json"
+  ]
+}

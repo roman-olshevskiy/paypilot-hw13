@@ -1,0 +1,17 @@
+{
+  "command": [
+    "docker",
+    "compose",
+    "run",
+    "--rm",
+    "--entrypoint",
+    "python",
+    "eval",
+    "scripts/heal_report.py",
+    "--healer-dir",
+    "evals/healer"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 1.75,
+  "paid_calls": 0
+}

@@ -1,0 +1,33 @@
+{
+  "stage": "Frozen label dataset; commit containing this manifest must precede real triage/heal proposals.",
+  "source_label_file": "Lectures/HW13/work/Homework-13-labels-blank.md",
+  "source_label_sha256": "381550251ceadcaf1eb326fbe064c9f6d687494726fc34203772cf09eb6fed52",
+  "dataset_sha256": "f6f3ccb30dd45a35914960f76204960946d009e98aa01e05b313daa8f9eb0e5c",
+  "records": 11,
+  "label_counts": {
+    "real_defect": 7,
+    "stale_case": 2,
+    "environment": 2
+  },
+  "labels_date": "2026-12-12",
+  "label_provenance": "Мітки й формулювання внесено до локальної таблиці після перегляду доказів і спільного навчального розбору частини кейсів. Виходів власного healer’а до розмітки не було.",
+  "context_projection": "Model receives evidence.oracle_facts; evidence.human_note and label/correct_action/labeled_on stay outside model context.",
+  "raw_report_sha256": {
+    "evals/healer/red_builds/B1/run-20261128T235651Z.json": "3bf37cb4427ea1def76b92432a005cfb99dcdf602047ab29ffe502d3532a78e9",
+    "evals/healer/red_builds/B2/run-20261212T094621Z.json": "f9f3e2ca0808e366d2daf675b5175ad50a892415fb0fe0690eb64e2d3ee73482",
+    "evals/healer/red_builds/B3/run-20261212T094728Z.json": "8fc62a9e06b438a4af93348bef6d6254ed0576fe3de20a9498a30c94c94e3999",
+    "evals/healer/red_builds/B4/run-20261212T094742Z.json": "425bc15f19fc070db6a8d15dc660248de7a76ac1b2830a94b196b17fd89efbb7",
+    "evals/healer/red_builds/B5/run-20261212T095006Z.json": "2e58e9cbc336d7ff702c198208ce4f49dd5f41c45c6e0b7d4cea3e0709a1fa25",
+    "evals/healer/red_builds/B6/run-20261212T095129Z.json": "1f9edcbaaed4a8f102cc973b5de0d3955d7cec62bbd2887578c4ef32cc44e570",
+    "evals/healer/red_builds/B7/run-20261212T094809Z.json": "15824b21bb6cf1387f97ec101713fb6f526eeb4b0f3a925fa3526211420dd8bc",
+    "evals/healer/red_builds/B8/run-20261212T094755Z.json": "4b1a2cb26f745e08c6c8e8c02e6d7e7c723726d5548675c28d87c8b6dd927924",
+    "evals/healer/red_builds/B9/run-20261212T095019Z.json": "ff13d6584150f4b5fb0c8442ac2e18e416dfb72eeb9a08b6388c728c1593d0a9",
+    "evals/healer/red_builds/B10/run-20261212T095031Z.json": "ac2174e484a6983b1cf2cfbd461a0c01de9ca226f9d1319bed8e8b363aeee9e6",
+    "evals/healer/red_builds/B11/run-20261212T095234Z.json": "499301773196ac8230de1f9108e68fee0e6728a0d4b5050bfad4e10aff4d4eb3"
+  },
+  "proposals_present_at_freeze": false,
+  "limitations": [
+    "No flaky verdict observed in B7/B11; all 15 repeats failed.",
+    "B7 and B11 are repeat batches of the same functional scenario, not independent scenario designs."
+  ]
+}

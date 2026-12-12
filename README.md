@@ -1,34 +1,21 @@
-# ДЗ12 · CI Quality Gate + Gate Policy
+# ДЗ13 · CI-агент і Self-Healing Policy
 
-Етап: live daily, заблокований D19 PR та release/deploy перевірені; фінальні документи й білінг у роботі.
+11 зафіксованих червоних білдів → triage/heal → перевірена адаптація B4. Гіпотези: **9/11**; real_defect→evaluator FHR: **0/11**; автономний FHR: **2/6**. Висновок: автономно лише Read/Compute, застосування правок — після підтвердження через той самий гейт.
 
-- [Поточні докази та прогноз](docs/gate-evidence.md).
-- [Інтеграція L12/L13](docs/integration-notes.md).
-- [Поточні результати](reports/test-report.html).
-- [Початкові офлайн-тести та dry-run](reports/preparation.html).
-- [Оригінальний README L13](sources/L13-README.md).
+[Матеріали для здачі](SUBMISSION.md) · [Основний звіт](evals/healer/heal_report.md) · [Політика](docs/self-healing-policy.md) · [Рядок 7 LRA](docs/launch-readiness-row-7.md).
 
-## Локальна офлайн-перевірка
+[Червоний PR #1](https://github.com/roman-olshevskiy/paypilot-hw13/pull/1) закрито без merge. [PR #2](https://github.com/roman-olshevskiy/paypilot-hw13/pull/2): daily **36/36 з активним D22**, draft, очікує фінального рев’ю/merge. Матеріали завершено локально; надсилання в LMS ще не підтверджене.
 
-Потрібні Docker, стендовий код 74f1995 та ДЗ10 fb90dde. У локальній ігнорованій .env:
+## Відтворення без API-витрат
 
-```dotenv
-STAND_DIR=../paypilot-stand-shared
-L11_DIR=../paypilot-hw10
-JUDGE_BACKEND=ollama
-JUDGE_MODEL=qwen2.5:7b
-OLLAMA_URL=http://host.docker.internal:11434
-```
+З кореня репозиторію, Docker запущений:
 
 ```powershell
 docker compose build eval
 docker compose run --rm --entrypoint pytest eval tests -q
 docker compose run --rm -e SET=l03 -e GATE=daily eval --dry-run
-docker compose run --rm -e SET=l03 -e GATE=release eval --dry-run
 ```
 
-Поточний workflow має daily/release/deploy. Звичайний eval та CI daily звертаються до платної моделі агента; dry-run і step-тести не викликають її. Release використовує локального суддю, але агент залишається платним.
+[Свіжий клон](reports/hw13/reproduction/README.md): 39 passed, 4 skipped; повторний підрахунок записаних результатів збігається байт у байт. Звичайний eval без --dry-run, triage, heal і review можуть витрачати API-кредит.
 
-CI-скрипт ci_prepare_dependencies.sh призначений для нового workspace: він відмовляється змінювати наявні каталоги. ci_bootstrap_stand.sh використовується live CI; локально поверх робочого стенду його не запускати, бо він створює .env.
-
-[Gate Policy](docs/gate-policy.md) · [Поточні витрати](reports/execution-summary.json). Для live CI потрібен Repository secret ANTHROPIC_API_KEY, локальна .env з ключами не комітиться.
+База — власний ДЗ12; агент і підрахунок — із L14. [Походження](docs/hw13/source-manifest.json) · [Generation Review Log](docs/hw13/generation-review-log.md).

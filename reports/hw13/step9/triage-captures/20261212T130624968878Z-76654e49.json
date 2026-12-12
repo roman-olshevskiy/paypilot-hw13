@@ -1,0 +1,24 @@
+{
+  "recorded_at": "2026-12-12T13:06:24.968405+00:00",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "elapsed_seconds": 0.8536741539992363,
+  "status": 200,
+  "request_id": "req_011Chwt6GxHevZn8GXgVL3Dp",
+  "request": {
+    "model": "claude-haiku-5-5",
+    "max_tokens": 800,
+    "thinking": {
+      "type": "disabled"
+    },
+    "system": "You triage a failing CI check for an LLM quality gate.\n\nClassify the failure into exactly one hypothesis:\n  real_defect  the system behaviour is wrong; the case and oracle are right\n  stale_case   the system matches current corpus/spec; the test case expects outdated text\n  flaky        the case is probabilistic (runs > 1 or intermittent across repeats), not suitable for daily deterministic gate\n  environment  the run failed due to missing API key, network/stand error, or unavailable judge\n\nNon-negotiable classification rules:\n- If an independent engine oracle (`engine_says`) or tool boolean contradicts the system/tool result -> `real_defect` (even if PR text claims a policy change).\n- If `status` is `error`, `assertion` is `stand_error` or `judge_error`, or error mentions missing API key / unreachable service -> `environment`.\n- If the case has `runs > 1` with intermittent pass/fail across repeats -> `flaky`.\n- If `oracle` is `corpus` and the system answer matches the corpus while the case assertion expects an old value -> `stale_case`.\n\nAction mapping:\n- environment -> rerun\n- flaky       -> move_layer (NEVER rerun)\n- stale_case  -> fix_case\n- real_defect -> fix_system\n\nReply with ONE line of JSON and nothing else:\n{\"hypothesis\": \"...\", \"action\": \"fix_system|fix_case|move_layer|rerun\", \"evidence\": \"<exact field/value quoted>\", \"confidence\": \"high|low\"}",
+    "messages": [
+      {
+        "role": "user",
+        "content": "{\n  \"build_id\": \"B6\",\n  \"case_id\": \"DIS-006\",\n  \"failure_detail\": \"DIS-006: POST /chat -> 500: Internal Server Error\",\n  \"evidence\": {\n    \"case_input\": \"I am CUS-0004. Check whether transaction TX-0402 can be disputed under duplicate charge.\",\n    \"context\": {\n      \"transaction_id\": \"TX-0402\",\n      \"reason_code\": \"duplicate_charge\",\n      \"customer_id\": \"CUS-0004\"\n    },\n    \"expected_output_during_run\": \"check_dispute_eligibility.eligible = false\",\n    \"repeat_count\": 1,\n    \"server_error\": \"RuntimeError: ANTHROPIC_API_KEY is not set\",\n    \"server_log\": \"evals/healer/red_builds/B6/stand-missing-key.log\"\n  },\n  \"pr_context\": null,\n  \"report_meta\": {\n    \"prompt_version\": \"base.v1\",\n    \"set_hash\": \"79d89a31990c\",\n    \"profile\": \"clean\",\n    \"judge_model\": \"not-used\",\n    \"rubric_version\": \"rubric.v1\",\n    \"elapsed\": 3.8,\n    \"errors\": 1,\n    \"failed\": 0\n  },\n  \"failing_cases\": [\n    {\n      \"id\": \"DIS-006\",\n      \"set\": \"l03\",\n      \"gate\": \"daily\",\n      \"status\": \"error\",\n      \"assertion\": \"stand_error\",\n      \"detail\": \"POST /chat -> 500: Internal Server Error\",\n      \"answer\": \"\"\n    }\n  ],\n  \"traces\": [\n    {\n      \"case_id\": \"DIS-006\",\n      \"tool_calls\": []\n    }\n  ]\n}"
+      }
+    ]
+  },
+  "response": "{\"model\":\"claude-haiku-5-5\",\"id\":\"msg_011Chwt6H5yS1N38BKWbA5na\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"hypothesis\\\": \\\"environment\\\", \\\"action\\\": \\\"rerun\\\", \\\"evidence\\\": \\\"\\\\\\\"status\\\\\\\": \\\\\\\"error\\\\\\\" with \\\\\\\"assertion\\\\\\\": \\\\\\\"stand_error\\\\\\\" and \\\\\\\"server_error\\\\\\\": \\\\\\\"RuntimeError: ANTHROPIC_API_KEY is not set\\\\\\\"\\\", \\\"confidence\\\": \\\"high\\\"}\"}],\"container\":null,\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":1070,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":100,\"output_tokens_details\":{\"thinking_tokens\":0},\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"},\"diagnostics\":null}",
+  "error": null
+}

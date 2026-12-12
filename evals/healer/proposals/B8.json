@@ -1,0 +1,18 @@
+{
+  "build_id": "B8",
+  "case_id": "FX-002",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "fx quote_fx tool / spread computation",
+    "change": "Recompute the spread as spread_pct of gross_amount in the quote_fx tool (spread_amount should be 3260.87*0.009=29.35, not 27.39 which uses the wrong base), so final_amount matches the independent engine's 3231.52.",
+    "diff_preview": "--- a/tools/fx.py\n+++ b/tools/fx.py\n@@ def quote_fx(...):\n-    spread_amount = amount * mid_rate * (spread_pct / 100) * ...\n+    spread_amount = gross_amount * (spread_pct / 100)\n     final_amount = gross_amount - spread_amount",
+    "needs_human": false,
+    "risk": "Spread base changes for all tier spreads and allowance-applied paths; other FX cases with expected values computed on the old base would start failing and need re-verification against the independent engine.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}

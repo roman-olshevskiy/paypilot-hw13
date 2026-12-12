@@ -1,0 +1,194 @@
+{
+  "stage": "Step 8 complete; PR closed without merge; formal 11-build triage/heal not run",
+  "pr_url": "https://github.com/roman-olshevskiy/paypilot-hw13/pull/1",
+  "merged": false,
+  "comment_url": "https://github.com/roman-olshevskiy/paypilot-hw13/pull/1#issuecomment-7651945490",
+  "runs": [
+    {
+      "id": 48975253495,
+      "report": "reports/hw13/ci/48975253495/run-20261212T124030Z.json",
+      "passed": 35,
+      "failed": 1,
+      "errors": 0,
+      "native_cost_usd": 0.0146,
+      "native_agent_calls": 36,
+      "native_tokens": 274990,
+      "triage_attempts": [
+        {
+          "path": "reports/hw13/ci/48975253495/ci-triage-captures/20261212T124235469330Z-84a9acf4.json",
+          "status": 400,
+          "stop_reason": null,
+          "usage": null,
+          "calculated_cost_usd": null
+        }
+      ],
+      "triage_result": "error"
+    },
+    {
+      "id": 48975804329,
+      "report": "reports/hw13/ci/48975804329/run-20261212T124600Z.json",
+      "passed": 34,
+      "failed": 2,
+      "errors": 0,
+      "native_cost_usd": 0.0151,
+      "native_agent_calls": 36,
+      "native_tokens": 291547,
+      "triage_attempts": [
+        {
+          "path": "reports/hw13/ci/48975804329/ci-triage-captures/20261212T124816570405Z-209770c0.json",
+          "status": 200,
+          "stop_reason": "max_tokens",
+          "usage": {
+            "input_tokens": 2197,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 800,
+            "output_tokens_details": {
+              "thinking_tokens": 800
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "calculated_cost_usd": 0.0006197
+        },
+        {
+          "path": "reports/hw13/ci/48975804329/ci-triage-captures/20261212T124822410583Z-b54ab915.json",
+          "status": 200,
+          "stop_reason": "max_tokens",
+          "usage": {
+            "input_tokens": 2197,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 800,
+            "output_tokens_details": {
+              "thinking_tokens": 800
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "calculated_cost_usd": 0.0006197
+        },
+        {
+          "path": "reports/hw13/ci/48975804329/ci-triage-captures/20261212T124830278778Z-59e0ccb1.json",
+          "status": 200,
+          "stop_reason": "max_tokens",
+          "usage": {
+            "input_tokens": 2197,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 800,
+            "output_tokens_details": {
+              "thinking_tokens": 800
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "calculated_cost_usd": 0.0006197
+        },
+        {
+          "path": "reports/hw13/ci/48975804329/ci-triage-captures/20261212T124842235156Z-0b86c8b6.json",
+          "status": 200,
+          "stop_reason": "max_tokens",
+          "usage": {
+            "input_tokens": 2197,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 800,
+            "output_tokens_details": {
+              "thinking_tokens": 746
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "calculated_cost_usd": 0.0006197
+        }
+      ],
+      "triage_result": "error"
+    },
+    {
+      "id": 48976415188,
+      "report": "reports/hw13/ci/48976415188/run-20261212T125228Z.json",
+      "passed": 33,
+      "failed": 3,
+      "errors": 0,
+      "native_cost_usd": 0.0152,
+      "native_agent_calls": 36,
+      "native_tokens": 276596,
+      "triage_attempts": [
+        {
+          "path": "reports/hw13/ci/48976415188/ci-triage-captures/20261212T125445115439Z-8a459b71.json",
+          "status": 200,
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 2724,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 126,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "calculated_cost_usd": 0.0003354
+        },
+        {
+          "path": "reports/hw13/ci/48976415188/ci-triage-captures/20261212T125447494540Z-7664f334.json",
+          "status": 200,
+          "stop_reason": "end_turn",
+          "usage": {
+            "input_tokens": 2453,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 405,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "calculated_cost_usd": 0.0004478
+        }
+      ],
+      "triage_result": "success"
+    }
+  ],
+  "ci_native_cost_usd": 0.0449,
+  "triage_calculated_cost_usd": 0.003262,
+  "hw13_cost_through_step8_usd": 0.059762,
+  "pricing_source": "paypilot-stand-shared@74f1995/app/agent/pricing.py: rates 0.10/0.50 USD per million input/output tokens; checked_on 2026-10-23",
+  "cost_limitations": "Native costs rounded to 4 decimals; direct API usage estimated using pinned price card; HTTP400 has no returned usage; billing reconciliation pending.",
+  "frozen_dataset_sha256": "f6f3ccb30dd45a35914960f76204960946d009e98aa01e05b313daa8f9eb0e5c",
+  "proposal_assessment": "CI hypothesis real_defect matches DIS-006; suggested wording-only prompt change does not correct tool eligible=true and was not applied.",
+  "formal_healer_measurement_complete": false
+}

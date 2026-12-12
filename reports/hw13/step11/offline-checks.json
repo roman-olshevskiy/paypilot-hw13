@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "name": "before-fix",
+      "command": [
+        "docker",
+        "compose",
+        "run",
+        "--rm",
+        "-e",
+        "HW13_B4_USE_PATCH=0",
+        "--entrypoint",
+        "pytest",
+        "eval",
+        "tests/test_b4_system_fix.py::test_b4_with_active_d22",
+        "-q",
+        "--junitxml=reports/hw13/step11/before-fix.xml"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "elapsed_seconds": 7.8
+    },
+    {
+      "name": "after-fix",
+      "command": [
+        "docker",
+        "compose",
+        "run",
+        "--rm",
+        "--entrypoint",
+        "pytest",
+        "eval",
+        "tests",
+        "-q",
+        "--junitxml=reports/hw13/step11/after-fix.xml"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 6.28
+    }
+  ],
+  "paid_calls": 0,
+  "scope": "Offline function-level regression; live PR gate pending"
+}

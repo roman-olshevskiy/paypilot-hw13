@@ -1,0 +1,14 @@
+prompt_version=base.v1  set_hash=863a17657cf3  profile=clean  judge_model=not-used  rubric_version=rubric.v1  cases=1  gate=release
+------------------------------------------------------------------------
+FAIL  l03  ORD-001      exact_tool_calls       expected ['check_limits'], called ['get_account', 'check_limits']
+------------------------------------------------------------------------
+0/1 passed, 1 failed, 0 errors   elapsed=63.7s   calls=10   tokens=91568   $0.0056
+unit-тести manual: 20 passed in 0.68s
+unit-тести generated: 32 passed in 0.99s
+record -> evals/healer/red_builds/B11/run-20261212T095234Z.json   exit 1
+.
+1 passed in 64.77s (0:01:04)
+
+time="2026-12-12T11:52:32+02:00" level=warning msg="Found orphan containers (paypilot-hw13-stand-nokey-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container paypilot-hw13-eval-run-a394d5594330 Creating 
+ Container paypilot-hw13-eval-run-a394d5594330 Created 

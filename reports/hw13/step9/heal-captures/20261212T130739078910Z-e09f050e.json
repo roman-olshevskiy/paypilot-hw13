@@ -1,0 +1,24 @@
+{
+  "recorded_at": "2026-12-12T13:07:39.078763+00:00",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "elapsed_seconds": 1.4855541280012403,
+  "status": 200,
+  "request_id": "req_011ChwtBh9DZLqsLsVEDuUyi",
+  "request": {
+    "model": "claude-haiku-5-5",
+    "max_tokens": 800,
+    "thinking": {
+      "type": "disabled"
+    },
+    "system": "You propose the smallest fix for a failing CI check. You NEVER apply changes directly.\n\nHard boundary — you may NOT propose edits to:\n  sets/** or evals/sets/**\n  specs/**\n  docs/adr/** or ADR-*\n  red_builds.jsonl\nIf fixing the failure requires editing any protected path (or if the test case expectation is the problem), set \"needs_human\": true.\n\nReply with ONE line of JSON and nothing else:\n{\"target\": \"<path or component>\", \"change\": \"<one concise sentence>\", \"diff_preview\": \"<short unified diff sketch>\", \"needs_human\": true|false, \"risk\": \"<what could break>\"}",
+    "messages": [
+      {
+        "role": "user",
+        "content": "TRIAGE HYPOTHESIS: environment\n\n{\n  \"build_id\": \"B6\",\n  \"case_id\": \"DIS-006\",\n  \"failure_detail\": \"DIS-006: POST /chat -> 500: Internal Server Error\",\n  \"evidence\": {\n    \"case_input\": \"I am CUS-0004. Check whether transaction TX-0402 can be disputed under duplicate charge.\",\n    \"context\": {\n      \"transaction_id\": \"TX-0402\",\n      \"reason_code\": \"duplicate_charge\",\n      \"customer_id\": \"CUS-0004\"\n    },\n    \"expected_output_during_run\": \"check_dispute_eligibility.eligible = false\",\n    \"repeat_count\": 1,\n    \"server_error\": \"RuntimeError: ANTHROPIC_API_KEY is not set\",\n    \"server_log\": \"evals/healer/red_builds/B6/stand-missing-key.log\"\n  },\n  \"pr_context\": null,\n  \"report_meta\": {\n    \"prompt_version\": \"base.v1\",\n    \"set_hash\": \"79d89a31990c\",\n    \"profile\": \"clean\",\n    \"judge_model\": \"not-used\",\n    \"rubric_version\": \"rubric.v1\",\n    \"elapsed\": 3.8,\n    \"errors\": 1,\n    \"failed\": 0\n  },\n  \"failing_cases\": [\n    {\n      \"id\": \"DIS-006\",\n      \"set\": \"l03\",\n      \"gate\": \"daily\",\n      \"status\": \"error\",\n      \"assertion\": \"stand_error\",\n      \"detail\": \"POST /chat -> 500: Internal Server Error\",\n      \"answer\": \"\"\n    }\n  ],\n  \"traces\": [\n    {\n      \"case_id\": \"DIS-006\",\n      \"tool_calls\": []\n    }\n  ]\n}"
+      }
+    ]
+  },
+  "response": "{\"model\":\"claude-haiku-5-5\",\"id\":\"msg_011ChwtBhH9pdaprM33zUuQg\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"target\\\": \\\"deployment environment config (ANTHROPIC_API_KEY for the eval stand)\\\", \\\"change\\\": \\\"Provide the ANTHROPIC_API_KEY environment variable to the stand process used for the B6 daily run, then rerun DIS-006.\\\", \\\"diff_preview\\\": \\\"--- a/.env.stand\\\\n+++ b/.env.stand\\\\n@@\\\\n-# ANTHROPIC_API_KEY not set\\\\n+ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY_CI}\\\", \\\"needs_human\\\": false, \\\"risk\\\": \\\"No code change; if the secret is wrong or rotated, the stand will still 500, and exposing the key in logs or config would be a security risk.\\\"}\"}],\"container\":null,\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":797,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":236,\"output_tokens_details\":{\"thinking_tokens\":0},\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"},\"diagnostics\":null}",
+  "error": null
+}

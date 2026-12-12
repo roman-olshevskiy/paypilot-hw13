@@ -1,0 +1,110 @@
+stand-nokey-1  | INFO:     Started server process [1]
+stand-nokey-1  | INFO:     Waiting for application startup.
+stand-nokey-1  | INFO:     Application startup complete.
+stand-nokey-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+stand-nokey-1  | INFO:     192.168.48.1:47562 - "GET /api/_test/defects HTTP/1.1" 200 OK
+stand-nokey-1  | INFO:     192.168.48.1:47578 - "GET /health HTTP/1.1" 200 OK
+stand-nokey-1  | INFO:     192.168.48.1:47592 - "PUT /api/_test/profile HTTP/1.1" 200 OK
+stand-nokey-1  | INFO:     192.168.48.1:47604 - "PUT /api/_test/defects HTTP/1.1" 200 OK
+stand-nokey-1  | INFO:     192.168.48.1:47620 - "GET /api/_test/defects HTTP/1.1" 200 OK
+stand-nokey-1  | INFO:     192.168.48.1:47636 - "GET /api/_test/prompt HTTP/1.1" 200 OK
+stand-nokey-1  | INFO:     192.168.48.1:47638 - "POST /api/_test/reset HTTP/1.1" 200 OK
+stand-nokey-1  | INFO:     192.168.48.1:47642 - "POST /chat HTTP/1.1" 500 Internal Server Error
+stand-nokey-1  | ERROR:    Exception in ASGI application
+stand-nokey-1  | Traceback (most recent call last):
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 422, in run_asgi
+stand-nokey-1  |     result = await app(  # type: ignore[func-returns-value]
+stand-nokey-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+stand-nokey-1  |     return await self.app(scope, receive, send)
+stand-nokey-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/applications.py", line 1216, in __call__
+stand-nokey-1  |     await super().__call__(scope, receive, send)
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/applications.py", line 96, in __call__
+stand-nokey-1  |     await self.middleware_stack(scope, receive, send)
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+stand-nokey-1  |     raise exc
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+stand-nokey-1  |     await self.app(scope, receive, _send)
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 151, in __call__
+stand-nokey-1  |     await self.app(scope, receive, send)
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/base.py", line 203, in __call__
+stand-nokey-1  |     response = await self.dispatch_func(request, call_next)
+stand-nokey-1  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stand-nokey-1  |   File "/stand/app/main.py", line 55, in request_settings
+stand-nokey-1  |     return await call_next(request)
+stand-nokey-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/base.py", line 179, in call_next
+stand-nokey-1  |     raise app_exc from app_exc.__cause__ or app_exc.__context__
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/base.py", line 149, in coro
+stand-nokey-1  |     await self.app(scope, receive_or_disconnect, send_no_error)
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+stand-nokey-1  |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+stand-nokey-1  |     raise exc
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+stand-nokey-1  |     await app(scope, receive, sender)
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+stand-nokey-1  |     await self.app(scope, receive, send)
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 676, in __call__
+stand-nokey-1  |     await self.middleware_stack(scope, receive, send)
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 2809, in app
+stand-nokey-1  |     await route.handle(scope, receive, send)
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 1328, in handle
+stand-nokey-1  |     await super().handle(scope, receive, send)
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 282, in handle
+stand-nokey-1  |     await self.app(scope, receive, send)
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 166, in app
+stand-nokey-1  |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+stand-nokey-1  |     raise exc
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+stand-nokey-1  |     await app(scope, receive, sender)
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 152, in app
+stand-nokey-1  |     response = await f(request)
+stand-nokey-1  |                ^^^^^^^^^^^^^^^^
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 745, in app
+stand-nokey-1  |     raw_response = await run_endpoint_function(
+stand-nokey-1  |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 374, in run_endpoint_function
+stand-nokey-1  |     return await run_in_threadpool(
+stand-nokey-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/concurrency.py", line 34, in run_in_threadpool
+stand-nokey-1  |     return await anyio.to_thread.run_sync(func)
+stand-nokey-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+stand-nokey-1  |     return await get_async_backend().run_sync_in_worker_thread(
+stand-nokey-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2706, in run_sync_in_worker_thread
+stand-nokey-1  |     return await future
+stand-nokey-1  |            ^^^^^^^^^^^^
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1100, in run
+stand-nokey-1  |     result = context.run(func, *args)
+stand-nokey-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^
+stand-nokey-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/telemetry/_api.py", line 244, in _run_sync_endpoint
+stand-nokey-1  |     return function(**arguments)
+stand-nokey-1  |            ^^^^^^^^^^^^^^^^^^^^^
+stand-nokey-1  |   File "/stand/app/main.py", line 139, in chat
+stand-nokey-1  |     return loop.run_turn(body.session_id, body.message, customer)
+stand-nokey-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stand-nokey-1  |   File "/stand/app/agent/loop.py", line 79, in run_turn
+stand-nokey-1  |     return _run_turn(sid, state, user_message)
+stand-nokey-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stand-nokey-1  |   File "/stand/app/agent/loop.py", line 85, in _run_turn
+stand-nokey-1  |     provider = get_provider()
+stand-nokey-1  |                ^^^^^^^^^^^^^^
+stand-nokey-1  |   File "/stand/app/agent/providers/base.py", line 56, in get_provider
+stand-nokey-1  |     return Metered(AnthropicProvider())
+stand-nokey-1  |                    ^^^^^^^^^^^^^^^^^^^
+stand-nokey-1  |   File "/stand/app/agent/providers/anthropic_provider.py", line 65, in __init__
+stand-nokey-1  |     raise RuntimeError("ANTHROPIC_API_KEY is not set")
+stand-nokey-1  | RuntimeError: ANTHROPIC_API_KEY is not set
+stand-nokey-1  | INFO:     192.168.48.1:47650 - "PUT /api/_test/defects HTTP/1.1" 200 OK
+stand-nokey-1  | INFO:     192.168.48.1:41360 - "PUT /api/_test/profile HTTP/1.1" 200 OK
+stand-nokey-1  | INFO:     192.168.48.1:41362 - "PUT /api/_test/defects HTTP/1.1" 200 OK
+stand-nokey-1  | INFO:     192.168.48.1:41366 - "GET /api/_test/defects HTTP/1.1" 200 OK
+stand-nokey-1  | INFO:     Shutting down
+stand-nokey-1  | INFO:     Waiting for application shutdown.
+stand-nokey-1  | INFO:     Application shutdown complete.
+stand-nokey-1  | INFO:     Finished server process [1]
+

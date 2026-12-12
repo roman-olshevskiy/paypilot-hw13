@@ -93,3 +93,17 @@ def test_current_report_rejects_path_escape(tmp_path):
     (tmp_path / "current-run.json").write_text(json.dumps({"report": "../run-old.json"}))
     with pytest.raises(ValueError, match="basename"):
         select_report(tmp_path)
+
+
+# Frozen human notes remain available for scoring but never enter the model prompt.
+def test_frozen_dataset_context_excludes_human_conclusions():
+    rows = [json.loads(line) for line in (agent.ROOT / "evals/healer/red_builds.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    assert len(rows) == 11
+    for row in rows:
+        context = agent._build_context(row)
+        payload = json.loads(context)
+        assert payload["evidence"] == row["evidence"]["oracle_facts"]
+        assert row["evidence"]["human_note"] not in context
+        assert "human_note" not in context and "correct_action" not in context and "labeled_on" not in context
+        assert "label" not in payload
+        assert payload["failing_cases"] and payload["traces"]

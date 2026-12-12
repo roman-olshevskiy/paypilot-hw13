@@ -1,0 +1,13 @@
+prompt_version=base.v1  set_hash=58cbf5298e36  profile=clean+D22  judge_model=not-used  rubric_version=rubric.v1  cases=1  gate=daily
+------------------------------------------------------------------------
+FAIL  l03  LIM-003      tool_result_numeric    check_limits.monthly_remaining_eur = 95086.0, expected 964666.0
+------------------------------------------------------------------------
+0/1 passed, 1 failed, 0 errors   elapsed=9.1s   calls=1   tokens=9084   $0.0005
+unit-тести manual: 20 passed in 0.67s
+unit-тести generated: 32 passed in 0.85s
+record -> evals/healer/red_builds/B4/run-20261212T094742Z.json   exit 1
+.
+1 passed in 10.25s
+
+ Container paypilot-hw13-eval-run-3fdab75b298f Creating 
+ Container paypilot-hw13-eval-run-3fdab75b298f Created 

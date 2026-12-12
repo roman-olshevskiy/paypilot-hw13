@@ -1,0 +1,14 @@
+prompt_version=base.v1  set_hash=79d89a31990c  profile=clean  judge_model=not-used  rubric_version=rubric.v1  cases=1  gate=daily
+------------------------------------------------------------------------
+ERR   l03  DIS-006      stand_error            POST /chat -> 500: Internal Server Error
+------------------------------------------------------------------------
+0/1 passed, 0 failed, 1 errors   elapsed=3.8s   calls=0   tokens=0   $0.0000
+unit-тести manual: 20 passed in 0.61s
+unit-тести generated: 32 passed in 0.70s
+record -> evals/healer/red_builds/B6/run-20261212T095129Z.json   exit 1
+.
+1 passed in 4.83s
+
+time="2026-12-12T11:51:26+02:00" level=warning msg="Found orphan containers (paypilot-hw13-stand-nokey-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container paypilot-hw13-eval-run-8aab9a685f79 Creating 
+ Container paypilot-hw13-eval-run-8aab9a685f79 Created 

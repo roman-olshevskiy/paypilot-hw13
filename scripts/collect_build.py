@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("build_id", choices=[f"B{i}" for i in range(2, 11)])
+    parser.add_argument("build_id", choices=[f"B{i}" for i in range(2, 12)])
     args = parser.parse_args()
     builds = json.loads((ROOT / "docs/hw13/collection-plan.json").read_text())["builds"]
     entry = next(b for b in builds if b["build_id"] == args.build_id)

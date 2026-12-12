@@ -1,0 +1,62 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "94e3820595c2",
+  "profile": "clean",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 7.1,
+  "set": "l04",
+  "gate": "daily",
+  "case_filter": [
+    "RET-101"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-12T09:50:26+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 5880,
+    "tokens_out": 212,
+    "tokens_total": 6092,
+    "cost_usd": 0.0002
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 20,
+      "failed": 0,
+      "summary": "20 passed in 0.72s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 32,
+      "failed": 0,
+      "summary": "32 passed in 1.00s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "RET-101",
+      "set": "l04",
+      "layer": "retrieval",
+      "gate": "daily",
+      "status": "fail",
+      "assertion": "contains",
+      "passed": false,
+      "skipped": false,
+      "level": 3,
+      "detail": "'99.9%' not in the answer",
+      "checks": [],
+      "trace_file": "evals/healer/red_builds/B9/traces/20261212T095019Z/RET-101.json",
+      "answer": "For a Tier 1 account, the FX spread is **1.5%** over the mid-market rate.\n\nThe spread applies only after the monthly free conversion allowance is used up, and the Tier 1 allowance is **EUR 500** per month.\n\nFor reference, the other tiers are:\n- Tier 2: 0.9% spread, EUR 1,000 monthly allowance\n- Tier"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "case_id": "RET-101",
+  "original_expected_output": "1.5%",
+  "temporary_expected_output": "99.9%",
+  "original_file_sha256": "f60bfc860f5d2bf2dfc9237aed47e7709ac038c14865510a2218474ea82aa710",
+  "temporary_file_sha256": "438844161e849277b290b09a893a260a98cd5615b9f932f3ace79bfb54f93b41",
+  "temporary_branch": "lab14-stale",
+  "branch_not_merged": true,
+  "label_not_assigned": true
+}

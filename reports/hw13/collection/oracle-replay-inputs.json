@@ -1,0 +1,30 @@
+{
+  "B4": {
+    "customer_id": "CUS-0010",
+    "tier": "tier3",
+    "as_of": "2026-09-15",
+    "source": "app.seed.CUSTOMERS/ACCOUNTS/TRANSACTIONS filtered by customer, direction=out, status=settled; converted using policy.to_eur",
+    "transactions": [
+      {
+        "id": "TX-1001",
+        "account_id": "ACC-1011",
+        "date": "2026-09-15",
+        "amount": 4200.0,
+        "currency": "GBP",
+        "amount_eur": 4914.0
+      },
+      {
+        "id": "TX-1002",
+        "account_id": "ACC-1011",
+        "date": "2026-09-02",
+        "amount": 26000.0,
+        "currency": "GBP",
+        "amount_eur": 30419.999999999996
+      }
+    ],
+    "seed_sha256": "995f3615793a144f456593c226d0bae41a40ce8cc53f1ab20b06847326480d3b",
+    "policy_sha256": "6c771f94ad74563ce6a3848432b9f251d161c9c9db735f1c375a57854a4f5101",
+    "limits_engine_sha256": "1429f4e9a87b4eb9121fbf24148e5546a49b7315886500d3e4699f8cd1b02bf1"
+  },
+  "B3_B8_note": "Separate oracle results for identical inputs; build defects differ (D20 versus D21)."
+}

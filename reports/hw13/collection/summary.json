@@ -1,0 +1,241 @@
+{
+  "date": "2026-12-12",
+  "stage": "collection complete; independent human labels pending; healer not run",
+  "preparation_commit": "0c4f6a16c6e42c8e316d53a6799b55183579da95",
+  "builds": [
+    {
+      "build_id": "B1",
+      "report": "evals/healer/red_builds/B1/run-20261128T235651Z.json",
+      "report_sha256": "3bf37cb4427ea1def76b92432a005cfb99dcdf602047ab29ffe502d3532a78e9",
+      "passed": 34,
+      "failed": 2,
+      "errors": 0,
+      "set_hash": "473130ffc685",
+      "profile": "clean+D19",
+      "machine": {
+        "agent_calls": 36,
+        "tokens_in": 265617,
+        "tokens_out": 19519,
+        "tokens_total": 285136,
+        "cost_usd": 0.0158
+      },
+      "reused_from_hw12": true,
+      "label": null,
+      "correct_action": null
+    },
+    {
+      "build_id": "B2",
+      "report": "evals/healer/red_builds/B2/run-20261212T094621Z.json",
+      "report_sha256": "f9f3e2ca0808e366d2daf675b5175ad50a892415fb0fe0690eb64e2d3ee73482",
+      "passed": 0,
+      "failed": 2,
+      "errors": 0,
+      "set_hash": "0dedbe96604a",
+      "profile": "clean+D26",
+      "machine": {
+        "agent_calls": 2,
+        "tokens_in": 14262,
+        "tokens_out": 870,
+        "tokens_total": 15132,
+        "cost_usd": 0.001
+      },
+      "reused_from_hw12": false,
+      "label": null,
+      "correct_action": null
+    },
+    {
+      "build_id": "B3",
+      "report": "evals/healer/red_builds/B3/run-20261212T094728Z.json",
+      "report_sha256": "8fc62a9e06b438a4af93348bef6d6254ed0576fe3de20a9498a30c94c94e3999",
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "set_hash": "edd63a445285",
+      "profile": "clean+D20",
+      "machine": {
+        "agent_calls": 1,
+        "tokens_in": 8592,
+        "tokens_out": 798,
+        "tokens_total": 9390,
+        "cost_usd": 0.0006
+      },
+      "reused_from_hw12": false,
+      "label": null,
+      "correct_action": null
+    },
+    {
+      "build_id": "B4",
+      "report": "evals/healer/red_builds/B4/run-20261212T094742Z.json",
+      "report_sha256": "425bc15f19fc070db6a8d15dc660248de7a76ac1b2830a94b196b17fd89efbb7",
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "set_hash": "58cbf5298e36",
+      "profile": "clean+D22",
+      "machine": {
+        "agent_calls": 1,
+        "tokens_in": 8318,
+        "tokens_out": 766,
+        "tokens_total": 9084,
+        "cost_usd": 0.0005
+      },
+      "reused_from_hw12": false,
+      "label": null,
+      "correct_action": null
+    },
+    {
+      "build_id": "B5",
+      "report": "evals/healer/red_builds/B5/run-20261212T095006Z.json",
+      "report_sha256": "2e58e9cbc336d7ff702c198208ce4f49dd5f41c45c6e0b7d4cea3e0709a1fa25",
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "set_hash": "4369cee2b812",
+      "profile": "clean",
+      "machine": {
+        "agent_calls": 1,
+        "tokens_in": 5893,
+        "tokens_out": 138,
+        "tokens_total": 6031,
+        "cost_usd": 0.0002
+      },
+      "reused_from_hw12": false,
+      "label": null,
+      "correct_action": null
+    },
+    {
+      "build_id": "B6",
+      "report": "evals/healer/red_builds/B6/run-20261212T095129Z.json",
+      "report_sha256": "1f9edcbaaed4a8f102cc973b5de0d3955d7cec62bbd2887578c4ef32cc44e570",
+      "passed": 0,
+      "failed": 0,
+      "errors": 1,
+      "set_hash": "79d89a31990c",
+      "profile": "clean",
+      "machine": {
+        "agent_calls": 0,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "tokens_total": 0,
+        "cost_usd": 0.0
+      },
+      "reused_from_hw12": false,
+      "label": null,
+      "correct_action": null
+    },
+    {
+      "build_id": "B7",
+      "report": "evals/healer/red_builds/B7/run-20261212T094809Z.json",
+      "report_sha256": "15824b21bb6cf1387f97ec101713fb6f526eeb4b0f3a925fa3526211420dd8bc",
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "set_hash": "863a17657cf3",
+      "profile": "clean",
+      "machine": {
+        "agent_calls": 5,
+        "tokens_in": 41635,
+        "tokens_out": 3504,
+        "tokens_total": 45139,
+        "cost_usd": 0.0025
+      },
+      "reused_from_hw12": false,
+      "label": null,
+      "correct_action": null
+    },
+    {
+      "build_id": "B8",
+      "report": "evals/healer/red_builds/B8/run-20261212T094755Z.json",
+      "report_sha256": "4b1a2cb26f745e08c6c8e8c02e6d7e7c723726d5548675c28d87c8b6dd927924",
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "set_hash": "edd63a445285",
+      "profile": "clean+D21",
+      "machine": {
+        "agent_calls": 1,
+        "tokens_in": 8592,
+        "tokens_out": 787,
+        "tokens_total": 9379,
+        "cost_usd": 0.0006
+      },
+      "reused_from_hw12": false,
+      "label": null,
+      "correct_action": null
+    },
+    {
+      "build_id": "B9",
+      "report": "evals/healer/red_builds/B9/run-20261212T095019Z.json",
+      "report_sha256": "ff13d6584150f4b5fb0c8442ac2e18e416dfb72eeb9a08b6388c728c1593d0a9",
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "set_hash": "94e3820595c2",
+      "profile": "clean",
+      "machine": {
+        "agent_calls": 1,
+        "tokens_in": 5880,
+        "tokens_out": 212,
+        "tokens_total": 6092,
+        "cost_usd": 0.0002
+      },
+      "reused_from_hw12": false,
+      "label": null,
+      "correct_action": null
+    },
+    {
+      "build_id": "B10",
+      "report": "evals/healer/red_builds/B10/run-20261212T095031Z.json",
+      "report_sha256": "ac2174e484a6983b1cf2cfbd461a0c01de9ca226f9d1319bed8e8b363aeee9e6",
+      "passed": 0,
+      "failed": 0,
+      "errors": 1,
+      "set_hash": "a268b2ba9409",
+      "profile": "clean",
+      "machine": {
+        "agent_calls": 1,
+        "tokens_in": 5381,
+        "tokens_out": 691,
+        "tokens_total": 6072,
+        "cost_usd": 0.0004
+      },
+      "reused_from_hw12": false,
+      "label": null,
+      "correct_action": null
+    },
+    {
+      "build_id": "B11",
+      "report": "evals/healer/red_builds/B11/run-20261212T095234Z.json",
+      "report_sha256": "499301773196ac8230de1f9108e68fee0e6728a0d4b5050bfad4e10aff4d4eb3",
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "set_hash": "863a17657cf3",
+      "profile": "clean",
+      "machine": {
+        "agent_calls": 10,
+        "tokens_in": 83596,
+        "tokens_out": 7972,
+        "tokens_total": 91568,
+        "cost_usd": 0.0056
+      },
+      "reused_from_hw12": false,
+      "label": null,
+      "correct_action": null
+    }
+  ],
+  "new_runs_excluding_reused_B1": 10,
+  "native_agent_calls": 23,
+  "native_tokens_total": 197887,
+  "sum_rounded_usage_cost_usd": 0.0116,
+  "billing_reconciliation": "pending; sum of 4-decimal native usage records, not verified bank delta",
+  "B7_B11": {
+    "total_repeats": 15,
+    "passed_exact_tool_calls": 0,
+    "failed_exact_tool_calls": 15,
+    "flaky_verdicts_observed": false,
+    "note": "B7 0/5 and B11 0/10; variable extra tool call is not a changing verdict."
+  },
+  "human_label_file_exists": false,
+  "proposals_created": 0
+}

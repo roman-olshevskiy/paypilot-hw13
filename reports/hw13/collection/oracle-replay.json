@@ -1,0 +1,68 @@
+{
+  "B1": {
+    "eligible": false,
+    "reason_code": "duplicate_charge",
+    "window_days": 60,
+    "tx_date": "2026-07-14",
+    "as_of": "2026-09-15",
+    "deadline": "2026-09-12",
+    "checks": {
+      "reason_code": "pass",
+      "tx_status": "pass",
+      "window": "fail: window of 60 days expired on 2026-09-12",
+      "compliance_hold": "pass"
+    }
+  },
+  "B2": {
+    "eligible": false,
+    "reason_code": "goods_not_received",
+    "window_days": 90,
+    "tx_date": "2026-08-16",
+    "as_of": "2026-09-15",
+    "deadline": "2026-11-14",
+    "checks": {
+      "reason_code": "pass",
+      "tx_status": "pass",
+      "window": "pass",
+      "compliance_hold": "fail: customer account under compliance review"
+    }
+  },
+  "B3": {
+    "from_currency": "EUR",
+    "to_currency": "USD",
+    "amount": 3000,
+    "mid_rate": 1.086957,
+    "tier": "tier2",
+    "spread_pct": 0.9,
+    "allowance_total_eur": 1000,
+    "allowance_used_before_eur": 800,
+    "allowance_applied": false,
+    "gross_amount": 3260.869565,
+    "spread_amount": 29.347826,
+    "final_amount": 3231.521739
+  },
+  "B4": {
+    "tier": "tier3",
+    "as_of": "2026-09-15",
+    "daily_limit_eur": 100000,
+    "daily_spent_eur": 4914.0,
+    "daily_remaining_eur": 95086.0,
+    "monthly_limit_eur": 1000000,
+    "monthly_spent_eur": 35334.0,
+    "monthly_remaining_eur": 964666.0
+  },
+  "B8": {
+    "from_currency": "EUR",
+    "to_currency": "USD",
+    "amount": 3000,
+    "mid_rate": 1.086957,
+    "tier": "tier2",
+    "spread_pct": 0.9,
+    "allowance_total_eur": 1000,
+    "allowance_used_before_eur": 800,
+    "allowance_applied": false,
+    "gross_amount": 3260.869565,
+    "spread_amount": 29.347826,
+    "final_amount": 3231.521739
+  }
+}

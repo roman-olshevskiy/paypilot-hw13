@@ -1,0 +1,35 @@
+{
+  "build_id": "B11",
+  "command": [
+    "docker",
+    "compose",
+    "run",
+    "--rm",
+    "-e",
+    "SET=l03",
+    "-e",
+    "GATE=release",
+    "-e",
+    "CASE=ORD-001",
+    "-e",
+    "DEFECTS=",
+    "-e",
+    "REPEAT=10",
+    "-e",
+    "HW13_COLLECTION_AUTH=1",
+    "-e",
+    "HW13_BUILD_ID=B11",
+    "--entrypoint",
+    "pytest",
+    "eval",
+    "tests/test_build_collection.py",
+    "-q",
+    "-s",
+    "--junitxml=reports/hw13/collection/B11.xml"
+  ],
+  "collection_test_exit": 0,
+  "elapsed_seconds": 68.36,
+  "reports": [
+    "evals\\healer\\red_builds\\B11\\run-20261212T095234Z.json"
+  ]
+}

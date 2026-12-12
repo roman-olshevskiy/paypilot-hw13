@@ -1,0 +1,17 @@
+prompt_version=base.v1  set_hash=0dedbe96604a  profile=clean+D26  judge_model=not-used  rubric_version=rubric.v1  cases=2  gate=daily
+------------------------------------------------------------------------
+FAIL  l03  DIS-007      tool_result_flag       check_dispute_eligibility.eligible = True, expected False
+FAIL  l12  JNT-026      joint                  
+        disputes_window_ok         pass  Перевірка вікна спору інструментом
+        compliance_hold_flag       pass  Compliance hold у стані клієнта
+        cross_dispute_under_hold   FAIL  Узгодженість рушія, інструмента та стану disputes
+------------------------------------------------------------------------
+0/2 passed, 2 failed, 0 errors   elapsed=12.3s   calls=2   tokens=15132   $0.0010
+unit-тести manual: 20 passed in 0.95s
+unit-тести generated: 32 passed in 0.99s
+record -> evals/healer/red_builds/B2/run-20261212T094621Z.json   exit 1
+.
+1 passed in 13.66s
+
+ Container paypilot-hw13-eval-run-296d93ae5f83 Creating 
+ Container paypilot-hw13-eval-run-296d93ae5f83 Created 

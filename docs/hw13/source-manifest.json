@@ -9,5 +9,10 @@
     "ci-agent-self-healing.template.md": "800934fc3734088b565bd8584a03fe8dbe3631261b03e0274435456668cfc95e",
     "Makefile": "6b5c5b5170e423e24962505558a0cf8c3c894a279d2f8eda2148c6df0a388c72"
   },
-  "previous_reports": "Inherited HW12 artifacts are historical inputs, not HW13 runs."
+  "previous_reports": "Inherited HW12 artifacts are historical inputs, not HW13 runs.",
+  "hw13_adaptations": [
+    "Raw provider attempt capture without headers/keys",
+    "Evidence projection: preserve human_note for scoring, expose oracle_facts only to the model",
+    "Current-run CI report pointer; frozen source kits and protected datasets unchanged"
+  ]
 }

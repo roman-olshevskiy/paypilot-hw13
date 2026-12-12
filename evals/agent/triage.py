@@ -220,11 +220,14 @@ def _build_context(build: dict) -> str:
                         "tool_calls": td.get("tool_calls", []),
                     })
 
+    evidence = build.get("evidence")
+    if isinstance(evidence, dict) and "oracle_facts" in evidence:
+        evidence = evidence["oracle_facts"]
     summary = {
         "build_id": build.get("build_id"),
         "case_id": build.get("case_id"),
         "failure_detail": build.get("failure_detail"),
-        "evidence": build.get("evidence"),
+        "evidence": evidence,
         "pr_context": build.get("pr_context"),
         "report_meta": {
             k: report_data.get(k)

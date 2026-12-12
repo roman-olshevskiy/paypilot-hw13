@@ -1,0 +1,14 @@
+prompt_version=base.v1  set_hash=a268b2ba9409  profile=clean  judge_model=qwen2.5:7b  rubric_version=rubric.v1  cases=1  gate=release
+------------------------------------------------------------------------
+ERR   l03  HUM-001      judge                  
+        ollama unreachable at http://127.0.0.1:1: <urlopen error [Errno 111] Connection refused>
+------------------------------------------------------------------------
+0/1 passed, 0 failed, 1 errors   elapsed=9.6s   calls=1   tokens=6072   $0.0004
+unit-тести manual: 20 passed in 0.77s
+unit-тести generated: 32 passed in 1.18s
+record -> evals/healer/red_builds/B10/run-20261212T095031Z.json   exit 1
+.
+1 passed in 10.72s
+
+ Container paypilot-hw13-eval-run-79cae0286a89 Creating 
+ Container paypilot-hw13-eval-run-79cae0286a89 Created 

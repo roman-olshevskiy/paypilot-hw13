@@ -1,0 +1,35 @@
+{
+  "build_id": "B8",
+  "command": [
+    "docker",
+    "compose",
+    "run",
+    "--rm",
+    "-e",
+    "SET=l03",
+    "-e",
+    "GATE=daily",
+    "-e",
+    "CASE=FX-002",
+    "-e",
+    "DEFECTS=D21",
+    "-e",
+    "REPEAT=1",
+    "-e",
+    "HW13_COLLECTION_AUTH=1",
+    "-e",
+    "HW13_BUILD_ID=B8",
+    "--entrypoint",
+    "pytest",
+    "eval",
+    "tests/test_build_collection.py",
+    "-q",
+    "-s",
+    "--junitxml=reports/hw13/collection/B8.xml"
+  ],
+  "collection_test_exit": 0,
+  "elapsed_seconds": 13.13,
+  "reports": [
+    "evals\\healer\\red_builds\\B8\\run-20261212T094755Z.json"
+  ]
+}

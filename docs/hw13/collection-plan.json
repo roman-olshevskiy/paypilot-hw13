@@ -412,6 +412,51 @@
         "eval"
       ],
       "labels_not_assigned": true
+    },
+    {
+      "build_id": "B11",
+      "set": "l03",
+      "gate": "release",
+      "case": "ORD-001",
+      "defects": "",
+      "repeat": 10,
+      "dry_run_command": [
+        "docker",
+        "compose",
+        "run",
+        "--rm",
+        "-e",
+        "SET=l03",
+        "-e",
+        "GATE=release",
+        "-e",
+        "CASE=ORD-001",
+        "-e",
+        "DEFECTS=",
+        "-e",
+        "REPEAT=10",
+        "eval",
+        "--dry-run"
+      ],
+      "paid_command_after_authorization": [
+        "docker",
+        "compose",
+        "run",
+        "--rm",
+        "-e",
+        "SET=l03",
+        "-e",
+        "GATE=release",
+        "-e",
+        "CASE=ORD-001",
+        "-e",
+        "DEFECTS=",
+        "-e",
+        "REPEAT=10",
+        "eval"
+      ],
+      "labels_not_assigned": true,
+      "reason": "B7 produced 0/5 passing per-run tool sequences. Predefined supplementary batch of exactly 10 identical-input runs; retain every result, no further automatic extension."
     }
   ],
   "stale_cases_require_temporary_unmerged_branch": [
@@ -420,5 +465,6 @@
   ],
   "B6_requires": "isolated compose.b6.yml stand-nokey on port 8001; no mutation of real keys",
   "B7_requires": "mixed verdicts on the same frozen input; do not assume flaky from case name",
-  "B10_note": "REPEAT=1; unavailable judge is intentional, not a classification supplied to the model"
+  "B10_note": "REPEAT=1; unavailable judge is intentional, not a classification supplied to the model",
+  "supplementary_batch_fixed_before_execution": "2026-12-12; B11 only, exactly 10 repeats; no hypothesis/label assigned"
 }

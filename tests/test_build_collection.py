@@ -5,17 +5,32 @@ from pathlib import Path
 
 import pytest
 import run_eval
+import runner
 import stand
 
 
 @pytest.mark.skipif(os.environ.get("HW13_COLLECTION_AUTH") != "1", reason="paid collection requires explicit authorization")
 def test_collect_native_red_build(monkeypatch):
     build_id = os.environ["HW13_BUILD_ID"]
-    assert build_id in {f"B{i}" for i in range(2, 11)}
+    assert build_id in {f"B{i}" for i in range(2, 12)}
     folder = Path("evals/healer/red_builds") / build_id
     folder.mkdir(parents=True, exist_ok=True)
     assert not list(folder.glob("run-*.json")), "Refusing to overwrite a collected build"
+    stand.wait_until_ready()
     before = stand.profile()
+    original_one_run = runner._one_run
+    count = 0
+
+    def record_one_run(case):
+        nonlocal count
+        result = original_one_run(case)
+        count += 1
+        out = folder / "individual-runs"
+        out.mkdir(exist_ok=True)
+        (out / f"run-{count}.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return result
+
+    monkeypatch.setattr(runner, "_one_run", record_one_run)
     monkeypatch.setattr(run_eval, "REPORTS_DIR", folder.resolve())
     monkeypatch.setattr(run_eval, "TRACES_DIR", (folder / "traces").resolve())
     result = None

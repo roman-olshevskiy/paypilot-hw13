@@ -90,4 +90,4 @@ Offline: до правки 1 failed; після — 39 passed, 4 skipped. Live n
 
 **Критерії рев’ю.** Причинність, реальний контекст diff, захищені оракули, незмінні labels/raw, повний облік спроб, правильні знаменники й Wilson; для Write — рев’ю і daily-прогін.
 
-[Policy v1](../../docs/self-healing-policy.md) містить десять рядків; [LRA row 7](../../docs/launch-readiness-row-7.md) — дослівний витяг правил 3–7. [Свіжий клон](../../reports/hw13/reproduction/README.md) відтворив перевірки без платної перегенерації. Надсилання в LMS ще не підтверджене.
+[Policy v1](../../docs/self-healing-policy.md) містить десять рядків; [LRA row 7](../../docs/launch-readiness-row-7.md) — дослівний витяг правил 3–7. [Свіжий клон](../../reports/hw13/reproduction/README.md) відтворив перевірки без платної перегенерації.

@@ -44,6 +44,7 @@ def test_provider_capture_preserves_usage_without_key(capture_env):
     raw = captures[0].read_text()
     record = json.loads(raw)
     assert json.loads(record["response"])["usage"]["input_tokens"] == 31
+    assert "temperature" not in record["request"], "Anthropic model rejects deprecated temperature parameter"
     assert record["request_id"] == "req-offline" and record["status"] == 200
     assert "offline-fake-secret" not in raw
     assert answer == body["content"][0]["text"] and model == "claude-haiku-5-5"

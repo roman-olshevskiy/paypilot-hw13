@@ -45,6 +45,7 @@ def test_provider_capture_preserves_usage_without_key(capture_env):
     record = json.loads(raw)
     assert json.loads(record["response"])["usage"]["input_tokens"] == 31
     assert "temperature" not in record["request"], "Anthropic model rejects deprecated temperature parameter"
+    assert record["request"]["thinking"] == {"type": "disabled"}
     assert record["request_id"] == "req-offline" and record["status"] == 200
     assert "offline-fake-secret" not in raw
     assert answer == body["content"][0]["text"] and model == "claude-haiku-5-5"
@@ -108,3 +109,30 @@ def test_frozen_dataset_context_excludes_human_conclusions():
         assert "human_note" not in context and "correct_action" not in context and "labeled_on" not in context
         assert "label" not in payload
         assert payload["failing_cases"] and payload["traces"]
+
+
+# A truncated provider response is a recorded ERROR, never a replacement request.
+def test_truncated_response_is_not_retried(capture_env):
+    class Response(io.BytesIO):
+        status = 200
+        headers = {"request-id": "req-truncated"}
+    body = {"content": [{"type": "text", "text": '{"hypothesis":'}],
+            "stop_reason": "max_tokens", "usage": {"input_tokens": 11, "output_tokens": 800}}
+    with patch.object(agent._opener, "open", return_value=Response(json.dumps(body).encode())) as mocked:
+        with pytest.raises(RuntimeError, match="truncated"):
+            agent._ask("system", "input")
+    assert mocked.call_count == 1
+    record = json.loads(next(capture_env.glob("*.json")).read_text())
+    assert json.loads(record["response"])["usage"]["output_tokens"] == 800
+
+
+# Empty text is also an explicit ERROR; paid attempts are not retried to obtain usable output.
+def test_empty_text_is_not_retried(capture_env):
+    class Response(io.BytesIO):
+        status = 200
+        headers = {}
+    body = {"content": [], "stop_reason": "end_turn", "usage": {"input_tokens": 11, "output_tokens": 0}}
+    with patch.object(agent._opener, "open", return_value=Response(json.dumps(body).encode())) as mocked:
+        with pytest.raises(RuntimeError, match="empty text"):
+            agent._ask("system", "input")
+    assert mocked.call_count == 1 and len(list(capture_env.glob("*.json"))) == 1

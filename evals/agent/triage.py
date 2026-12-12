@@ -122,6 +122,7 @@ def _ask(system: str, prompt: str) -> tuple[str, str]:
         payload = json.dumps({
             "model": model,
             "max_tokens": 800,
+            "thinking": {"type": "disabled"},
             "system": system,
             "messages": [{"role": "user", "content": prompt}],
         }).encode("utf-8")
@@ -149,17 +150,15 @@ def _ask(system: str, prompt: str) -> tuple[str, str]:
                 _capture_attempt(payload, body, model, attempt, time.monotonic() - started,
                                  status=r.status, request_id=r.headers.get("request-id") or r.headers.get("x-request-id"))
                 data = json.loads(body)
+                if data.get("stop_reason") == "max_tokens":
+                    raise RuntimeError("triage response truncated at max_tokens; recorded as ERROR without retry")
                 if mode == "anthropic":
                     text = "".join(b.get("text", "") for b in data.get("content", []))
                 else:
                     text = data["choices"][0]["message"].get("content") or ""
                 if text.strip():
                     return text, model
-                if attempt < 3:
-                    time.sleep(delay)
-                    delay *= 2
-                    continue
-                raise RuntimeError(f"triage returned empty response: {str(data)[:200]}")
+                raise RuntimeError("triage returned empty text; recorded as ERROR without retry")
         except urllib.error.HTTPError as e:
             error_body = e.read().decode("utf-8", errors="replace")
             _capture_attempt(payload, error_body, model, attempt, time.monotonic() - started, status=e.code, error="HTTPError")

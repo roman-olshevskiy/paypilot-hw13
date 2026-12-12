@@ -1,6 +1,6 @@
 # ДЗ13 · CI-агент і Self-Healing Policy
 
-11 зафіксованих червоних білдів → triage/heal → перевірена адаптація B4. Гіпотези: **9/11**; real_defect→evaluator FHR: **0/11**; автономний FHR: **2/6**. Висновок: автономно лише Read/Compute, застосування правок — після підтвердження через той самий гейт.
+11 зафіксованих червоних білдів → triage/heal → перевірена адаптація B4. Гіпотези: **9/11**; real_defect→evaluator FHR: **0/11**; автономний FHR: **2/6**. Висновок: автономно лише Read/Compute, застосування правок — лише після рев’ю і daily-прогону.
 
 [Матеріали для здачі](SUBMISSION.md) · [Основний звіт](evals/healer/heal_report.md) · [Політика](docs/self-healing-policy.md) · [Рядок 7 LRA](docs/launch-readiness-row-7.md).
 

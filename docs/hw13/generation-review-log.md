@@ -10,4 +10,4 @@
 | B4 | Ескіз адаптовано до app/agent/tools.py; D22 активний, engine та очікування незмінні. | [Правка й live daily 36/36](../../reports/hw13/step11/README.md) |
 | Контекст і вимір | Labels/notes виключені з prompt; перевірено raw/usage/errors, поточний artifact, чисельники й Wilson. | [Freeze](label-freeze.md), [звірка](../../reports/hw13/step10/verified-metrics.json) |
 
-Критерії: причинність, реальний шлях і контекст diff, захищені оракули, підтвердження Write та незмінний daily. Код інтеграції перенесено з L14; Anthropic transport адаптовано окремо від модельних промптів. [Сумісність](provider-compatibility.md). Час рев’ю не виміряно.
+Критерії: причинність, реальний шлях і контекст diff, захищені оракули, рев’ю і daily-прогін перед Write. Код інтеграції перенесено з L14; Anthropic transport адаптовано окремо від модельних промптів. [Сумісність](provider-compatibility.md). Час рев’ю не виміряно.

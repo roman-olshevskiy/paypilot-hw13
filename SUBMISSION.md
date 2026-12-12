@@ -15,5 +15,3 @@
 [PR #1](https://github.com/roman-olshevskiy/paypilot-hw13/pull/1) — червоний, закритий без merge; [коментар агента](https://github.com/roman-olshevskiy/paypilot-hw13/pull/1#issuecomment-7651945490). [PR #2](https://github.com/roman-olshevskiy/paypilot-hw13/pull/2) — системна адаптація B4, daily **36/36**, містить п’ять полів запису. Змержено через **merge commit 47a4b8d**, без squash/rebase.
 
 [Витрати: $0.08 за кабінетом](reports/hw13/cost-reconciliation.md) · [Відтворення зі свіжого клону](reports/hw13/reproduction/README.md) · [Команди](README.md#відтворення-без-api-витрат).
-
-Пакет опубліковано в main. Надсилання в LMS ще не підтверджене.

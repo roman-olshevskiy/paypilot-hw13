@@ -1,0 +1,15 @@
+{
+  "scope": "All HW13 calls through green CI 48981342382; no subsequent paid calls at reconciliation",
+  "confirmed_spend_usd": 0.08,
+  "display_precision_usd": 0.01,
+  "usage_price_estimate_usd": 0.0812697,
+  "estimate_minus_displayed_delta_usd": 0.0012697,
+  "components_usd": {
+    "collection_native_rounded": 0.0116,
+    "red_ci_native_rounded": 0.0449,
+    "ci_triage_api_estimate": 0.003262,
+    "formal_triage_heal_api_estimate": 0.0061077,
+    "green_ci_native_rounded": 0.0154
+  },
+  "assessment": "Consistent at cent display precision; not an exact microdollar invoice."
+}

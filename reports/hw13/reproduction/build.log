@@ -1,0 +1,37 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 535B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 334B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.1s
+
+#5 [1/2] FROM docker.io/library/python:3.12-slim@sha256:dddfd7e07f9d15aeeca61529320492139d21cac7f0070c00609243e51e4e0016
+#5 resolve docker.io/library/python:3.12-slim@sha256:dddfd7e07f9d15aeeca61529320492139d21cac7f0070c00609243e51e4e0016 0.1s done
+#5 DONE 0.1s
+
+#6 [2/2] RUN pip install --no-cache-dir --disable-pip-version-check --root-user-action=ignore pytest==9.2.0
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:d0699f12ad00362d4ae59a667580d8438fe03fa9f0b3c23358af1b886d2ce032 0.1s done
+#7 exporting config sha256:17f5b23420355b0d6c928477e3a7401515e3b69790bbba65eb462a6fbc07b98c 0.0s done
+#7 exporting attestation manifest sha256:b75f054c56804131d14d158578862ae87b16ec0f1ed3f95e9c20ec7444b3d4ae 0.0s done
+#7 exporting manifest list sha256:04a9780c15f383668fb0994f713e5e408789cfff8c12d9ae48f881a6e03b599c 0.0s done
+#7 naming to docker.io/library/hw13-reproduction-eval:latest done
+#7 unpacking to docker.io/library/hw13-reproduction-eval:latest 0.0s done
+#7 DONE 0.2s
+
+#8 resolving provenance for metadata file
+#8 DONE 0.0s
+
+ Image hw13-reproduction-eval Building 
+ Image hw13-reproduction-eval Built 

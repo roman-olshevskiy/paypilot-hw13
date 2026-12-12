@@ -1,0 +1,10 @@
+{
+  "stand_head": "74f1995ca8e8e64e4526e374535c2c4e71a2bde1",
+  "changed_paths": [
+    "app/agent/tools.py"
+  ],
+  "source_sha256": "430c6f835d3821c115a0170a2aca4df90e2b6b3e3aa70bf7610110b0eac5a948",
+  "fixed_sha256": "ee9f177cdf3cd0e1d38143a95aa63b38bd19fbe43a00ccc3d58f55b4c83fdc2a",
+  "proposal": "evals/healer/proposals/B4.json",
+  "D22_disabled": false
+}

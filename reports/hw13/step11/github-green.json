@@ -1,0 +1,158 @@
+{
+  "pr": {
+    "url": "https://github.com/roman-olshevskiy/paypilot-hw13/pull/2",
+    "number": 2,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": true,
+    "body": "B4 / LIM-003: correct the monthly transfer remainder in the system wrapper while D22 remains active. The patch is delivered only to a fresh pinned CI dependency, with ref/hash/path checks; the local shared stand stays unchanged. The independent engines and frozen eval inputs are unchanged.\n\n| Record field | Value |\n|---|---|\n| Case | B4 / LIM-003 |\n| Reason | monthly_remaining_eur copied daily 95086 instead of monthly 964666; adapt the healer's proposal to app/agent/tools.py, retaining zero clamp and cent rounding |\n| Who | claude-haiku-5-5: proposal; assistant: adaptation; @roman-olshevskiy: authorization/review before merge |\n| Review by | 2026-12-19, or earlier if source/contract changes |\n| Build report | [B4 red evidence](https://github.com/roman-olshevskiy/paypilot-hw13/blob/codex/hw13-b4-fix/evals/healer/red_builds/B4/run-20261212T094742Z.json); live CI result will be added below |\n\nOffline: the original B4 body fails 95086 != 964666; the repaired suite passes 39 tests, 4 opt-in checks skipped. This is not yet a claim of a green live API gate.\n\nIncludes 11 frozen red builds, triage/heal outputs, verified metrics and Self-Healing Policy v0 → v1. Freeze 2753932 precedes proposals; v0 is separate commit 6f1a532 and was never active. CI agent has contents:read; proposed writes require human confirmation and the same daily gate. No other proposal applied.\n\nMerge with **Create a merge commit**, not squash/rebase: commit chronology is evidence. Do not merge until daily and review are complete.\n\n## Live validation\n\n[CI run 48981342382](https://github.com/roman-olshevskiy/paypilot-hw13/actions/runs/48981342382): **daily success, 36/36, 0 failed, 0 errors**, profile **clean+D22**, set_hash 473130ffc685. Native unit suites: manual 20/20, generated 32/32; offline suite 39 passed, 4 skipped. Triage, release and deploy were skipped.\n\nThe LIM-003 tool payload returned monthly_remaining_eur=964666 and daily_remaining_eur=95086, as_of 2026-09-15. The CI patch manifest confirms only app/agent/tools.py changed from pinned stand 74f1995; D22 was not disabled. [Artifact](https://github.com/roman-olshevskiy/paypilot-hw13/actions/runs/48981342382/artifacts/16619935601), SHA256 ddbdbf5f08264a9240da13beff8bdaf4943ed46e0cfcccebd9f368b1d0c1e1ac.\n\nDaily usage estimate: $0.0154. Draft remains open pending final artifact review and merge approval.",
+    "title": "Fix B4 monthly remainder with active D22 and add measured healer policy",
+    "base": "main",
+    "base_sha": "c985145cf5f8d1350e1946ac5741f870941af857",
+    "head": "codex/hw13-b4-fix",
+    "head_sha": "1ee128031b2a44b894d9256fccf32d97c26a5aaa",
+    "head_repo_id": 1493694559,
+    "head_repo_full_name": "roman-olshevskiy/paypilot-hw13",
+    "merge_commit_sha": "2ff77ceea2844dc4bfa4ff576c87a9f068d7275f",
+    "user": {
+      "login": "roman-olshevskiy",
+      "name": "roman-olshevskiy",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/56480723?v=4",
+      "id": 56480723
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-12-12T13:44:10Z",
+    "updated_at": "2026-12-12T13:49:33Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 6,
+    "changed_files": 396,
+    "additions": 49043,
+    "deletions": 42,
+    "display_url": "https://github.com/roman-olshevskiy/paypilot-hw13/pull/2",
+    "display_title": "Fix B4 monthly remainder with active D22 and add measured healer policy"
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 150654704330,
+        "name": "daily",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48981342382,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Bootstrap pinned PayPilot stand",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Offline step tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Smoke check (--dry-run)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run eval gate (daily)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Upload eval report",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          }
+        ]
+      },
+      {
+        "id": 150654705491,
+        "name": "release",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48981342382,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 150654705871,
+        "name": "deploy",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48981342382,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 150655571721,
+        "name": "triage",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48981342382,
+        "logs_url": null,
+        "steps": null
+      }
+    ]
+  },
+  "artifacts": {
+    "artifacts": [
+      {
+        "id": 16619935601,
+        "name": "eval-report",
+        "size_in_bytes": 1453649,
+        "url": "https://api.github.com/repos/roman-olshevskiy/paypilot-hw13/actions/artifacts/16619935601",
+        "archive_download_url": "https://api.github.com/repos/roman-olshevskiy/paypilot-hw13/actions/artifacts/16619935601/zip",
+        "expired": false,
+        "created_at": "2026-12-12T13:47:05Z",
+        "expires_at": "2027-03-12T13:44:14Z",
+        "updated_at": "2026-12-12T13:47:05Z",
+        "digest": "sha256:ddbdbf5f08264a9240da13beff8bdaf4943ed46e0cfcccebd9f368b1d0c1e1ac",
+        "workflow_run": {
+          "id": 48981342382,
+          "repository_id": 1493694559,
+          "head_repository_id": 1493694559,
+          "head_branch": "codex/hw13-b4-fix",
+          "head_sha": "1ee128031b2a44b894d9256fccf32d97c26a5aaa"
+        }
+      }
+    ]
+  }
+}

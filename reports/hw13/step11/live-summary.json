@@ -1,0 +1,29 @@
+{
+  "step": 11,
+  "state": "Live PR daily green; draft open, not merged",
+  "pr": "https://github.com/roman-olshevskiy/paypilot-hw13/pull/2",
+  "run": "https://github.com/roman-olshevskiy/paypilot-hw13/actions/runs/48981342382",
+  "head": "1ee128031b2a44b894d9256fccf32d97c26a5aaa",
+  "v0_commit": "6f1a53239dcd158138b87845ac36fae1c21b3815",
+  "profile": "clean+D22",
+  "passed": 36,
+  "failed": 0,
+  "errors": 0,
+  "elapsed_seconds": 124.3,
+  "machine": {
+    "agent_calls": 36,
+    "tokens_in": 256648,
+    "tokens_out": 19589,
+    "tokens_total": 276237,
+    "cost_usd": 0.0154
+  },
+  "ci_usage_cost_usd": 0.0154,
+  "hw13_calculated_cost_through_step11_usd": 0.0812697,
+  "cost_caveat": "Rounded native usage plus pinned-price estimates from previous steps; cabinet reconciliation pending",
+  "artifact": {
+    "id": 16619935601,
+    "sha256": "ddbdbf5f08264a9240da13beff8bdaf4943ed46e0cfcccebd9f368b1d0c1e1ac"
+  },
+  "frozen_labels_sha256": "f6f3ccb30dd45a35914960f76204960946d009e98aa01e05b313daa8f9eb0e5c",
+  "other_model_proposals_applied": false
+}

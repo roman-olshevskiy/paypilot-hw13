@@ -1,10 +1,10 @@
 # ДЗ13 · CI-агент і Self-Healing Policy
 
-11 зафіксованих червоних білдів → triage/heal → перевірена адаптація B4. Гіпотези: **9/11**; real_defect→evaluator FHR: **0/11**; автономний FHR: **2/6**. Висновок: автономно лише Read/Compute, застосування правок — після підтвердження через той самий гейт.
+11 зафіксованих червоних білдів → triage/heal → перевірена адаптація B4. Гіпотези: **9/11**; real_defect→evaluator FHR: **0/11**; автономний FHR: **2/6**. Висновок: автономно лише Read/Compute, застосування правок — лише після рев’ю і daily-прогону.
 
 [Матеріали для здачі](SUBMISSION.md) · [Основний звіт](evals/healer/heal_report.md) · [Політика](docs/self-healing-policy.md) · [Рядок 7 LRA](docs/launch-readiness-row-7.md).
 
-[Червоний PR #1](https://github.com/roman-olshevskiy/paypilot-hw13/pull/1) закрито без merge. [PR #2](https://github.com/roman-olshevskiy/paypilot-hw13/pull/2): daily **36/36 з активним D22**, draft, очікує фінального рев’ю/merge. Матеріали завершено локально; надсилання в LMS ще не підтверджене.
+[Червоний PR #1](https://github.com/roman-olshevskiy/paypilot-hw13/pull/1) закрито без merge. [PR #2](https://github.com/roman-olshevskiy/paypilot-hw13/pull/2): змержено; daily **36/36 з активним D22**. Комплект готовий до LMS; надсилання ще не підтверджене.
 
 ## Відтворення без API-витрат
 

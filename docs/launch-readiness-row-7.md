@@ -1,6 +1,6 @@
 # Launch Readiness · рядок 7
 
-**Де AI у нашому процесі і де його межі?** Дослівний витяг рядків 3–7 [Self-Healing Policy v1](self-healing-policy.md); статус policy — proposed, очікує фінального погодження/merge.
+**Де AI у нашому процесі і де його межі?** Дослівний витяг рядків 3–7 [Self-Healing Policy v1](self-healing-policy.md); policy змержено через PR #2 (47a4b8d).
 
 | № | Рядок | Правило |
 |---|---|---|

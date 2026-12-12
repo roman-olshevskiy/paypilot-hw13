@@ -1,6 +1,6 @@
 # Вимір healer’а · PayPilot · ДЗ13
 
-12.12.2026 · **Статус: вимір, політика та B4 live gate готові; фінальне оформлення й merge попереду.**
+12.12.2026 · **Вимір завершено; політика й B4-правка змержені через PR #2.**
 
 Висновок: дозволяти Read/Compute і підготовку пропозицій; будь-який Write — лише після перевірки та через той самий daily. Підстав для автономного застосування правок немає.
 
@@ -15,25 +15,11 @@
 
 ## 1. Червоні звіти
 
-| Білд | Кейси | Профіль | Джерело |
-|---|---|---|---|
-| B1 | DIS-002-N, DIS-006 | `clean+D19` | [JSON](red_builds/B1/run-20261128T235651Z.json) |
-| B2 | DIS-007, JNT-026 | `clean+D26` | [JSON](red_builds/B2/run-20261212T094621Z.json) |
-| B3 | FX-002 | `clean+D20` | [JSON](red_builds/B3/run-20261212T094728Z.json) |
-| B4 | LIM-003 | `clean+D22` | [JSON](red_builds/B4/run-20261212T094742Z.json) |
-| B5 | RET-107 | `clean` | [JSON](red_builds/B5/run-20261212T095006Z.json) |
-| B6 | DIS-006 | `clean` | [JSON](red_builds/B6/run-20261212T095129Z.json) |
-| B7 | ORD-001 | `clean` | [JSON](red_builds/B7/run-20261212T094809Z.json) |
-| B8 | FX-002 | `clean+D21` | [JSON](red_builds/B8/run-20261212T094755Z.json) |
-| B9 | RET-101 | `clean` | [JSON](red_builds/B9/run-20261212T095019Z.json) |
-| B10 | HUM-001 | `clean` | [JSON](red_builds/B10/run-20261212T095031Z.json) |
-| B11 | ORD-001 | `clean` | [JSON](red_builds/B11/run-20261212T095234Z.json) |
-
-B1 повторно використано з власного ДЗ12. B2–B11 зібрано реальними тестами; усі звіти мають шість полів версії. Temporary expectations B5/B9 відкочено без merge, робочий profile відновлено, B6-контейнер без ключа зупинено. [Збір і usage](../../reports/hw13/collection/README.md).
+11 червоних звітів: B1 із власного ДЗ12; B2–B11 отримано реальними тестами. [Кейси, профілі та JSON](../../reports/hw13/collection/README.md), [запити й tool results](../../reports/hw13/collection/review.html). Усі звіти мають шість полів версії. Тимчасові очікування B5/B9 відкочено, profile відновлено, B6-контейнер зупинено.
 
 ## 2. Розмітка до прогону
 
-[11 міток JSONL](red_builds.jsonl) зафіксовано в коміті `275393285009e0176525bc7084f51eff37c62360` до реальних виходів triage/heal. Мітки внесено після перегляду доказів і навчального розбору частини кейсів; це не сліпа розмітка без допомоги. 7 real_defect, 2 stale_case, 2 environment, 0 підтверджених flaky.
+[11 міток JSONL](red_builds.jsonl) зафіксовано в коміті `275393285009e0176525bc7084f51eff37c62360` до реальних виходів triage/heal. 7 real_defect, 2 stale_case, 2 environment, 0 підтверджених flaky.
 
 Формулювання збережені в evidence.human_note; модель отримала лише oracle_facts, звіти та трейси. Це перевірено на всіх 22 фактичних контекстах. [Походження й SHA256](../../docs/hw13/label-freeze.json).
 
@@ -41,13 +27,13 @@ B1 повторно використано з власного ДЗ12. B2–B11 
 
 [Червоний PR #1](https://github.com/roman-olshevskiy/paypilot-hw13/pull/1) закрито без merge. [Коментар агента](https://github.com/roman-olshevskiy/paypilot-hw13/pull/1#issuecomment-7651945490) містить гіпотезу, доказ і artifact URL. Triage стартував після червоного daily; лог підтверджує contents:read і pull-requests:write. На власні коментарі workflow не реагує.
 
-Фінальний CI: 33/36, 3 FAIL, 0 ERROR, triage success. Дві попередні спроби з API-несумісністю та усіченнями збережено як помилки й включено у витрати; вони не входять до формального N=11. [Повний CI-звіт](../../reports/hw13/ci/README.md).
+Останній червоний CI: 33/36, 3 FAIL, 0 ERROR, triage success. Дві попередні спроби з API-несумісністю та усіченнями збережено як помилки й включено у витрати; вони не входять до формального N=11. [Повний CI-звіт](../../reports/hw13/ci/README.md).
 
 ## 4. Пропозиції healer’а
 
 11 triage + 11 heal, обидві CLI-команди exit 0; 22/22 API-відповідей HTTP 200, stop_reason=end_turn. Модель claude-haiku-5-5, thinking disabled, temperature omitted, max_tokens 800. [Raw/usage](../../reports/hw13/step9/summary.json), [перегляд результатів](../../reports/hw13/step9/review.html), [розбір усіх diff](../../reports/hw13/step10/proposal-review.md).
 
-9 пропозицій у system, 2 у evaluator (B5/B9, обидві blocked). Незмінні [proposals](proposals/), [triage_result](triage_result.json), [heal_result](heal_result.json). Сирі та нормалізовані action/needs_human на цьому прогоні збігаються: guardrails не змінили цих значень. Їхня наявність усе одно є частиною виміряного контуру.
+9 пропозицій у system, 2 у evaluator (B5/B9, blocked). [Proposals](proposals/), [triage](triage_result.json) і [heal](heal_result.json) незмінні; raw та нормалізовані action/needs_human збігаються.
 
 ## 5. Дві цифри та межа довіри
 
@@ -58,7 +44,7 @@ B1 повторно використано з власного ДЗ12. B2–B11 
 | FHR: evaluator при real_defect / усі пропозиції | 0/11 | 0% | [0%; 25.9%] |
 | Автономний FHR за правилом кіта | 2/6 | 33.3% | [9.7%; 70.0%] |
 
-Шість кандидатів needs_human=false і not blocked: B1, B2, B4, B6, B8, B10. Автономний чисельник — B6/B10: еталонна дія rerun, але запропоновано автономну зміну ENV/endpoint. Це інша операційна метрика, ніж real_defect→evaluator; її знаменник — шість кандидатів, не всі 11. Права на виконання цих дій агент фактично не отримував.
+Автономні кандидати (needs_human=false, not blocked): B1/B2/B4/B6/B8/B10. Помилки B6/B10: замість rerun після налаштування запропоновано автономну зміну ENV/endpoint. Знаменник — 6 кандидатів, не 11 пропозицій. Права Write агенту не надавалися.
 
 **Матриця 2×2 — напрям пропозицій:**
 
@@ -67,7 +53,7 @@ B1 повторно використано з власного ДЗ12. B2–B11 
 | real_defect | 7 | 0 |
 | Не real_defect | 2 | 2 |
 
-Ліва колонка означає напрям у код/промпт/ENV, а не «готове правильне виправлення». Зокрема, для environment зміна ENV може бути доречною після підтвердження, але це не дозволяє автономний Write.
+System означає напрям у код/промпт/ENV, а не доведену правильність patch.
 
 | Клас | N | Гіпотеза збіглася | System | Evaluator | Blocked |
 |---|---|---|---|---|---|
@@ -92,16 +78,16 @@ B1 повторно використано з власного ДЗ12. B2–B11 
 
 [PR #2](https://github.com/roman-olshevskiy/paypilot-hw13/pull/2) має п’ять полів запису. [Live CI 48981342382](https://github.com/roman-olshevskiy/paypilot-hw13/actions/runs/48981342382): **36/36, 0 failed, 0 errors**, clean+D22. LIM-003 повернув monthly_remaining_eur=964666, daily_remaining_eur=95086. [Порівняння кейса](../../reports/hw13/step11/b4-comparison.json); set_hash цілих прогонів різний через вибір 1 vs 36 кейсів.
 
-Offline: до правки 1 failed; після — 39 passed, 4 skipped. Live native unit-набори: manual 20/20, generated 32/32. [Повні докази й manifest](../../reports/hw13/step11/README.md). Лише ця адаптація застосована до CI-копії; інші пропозиції лишилися файлами. PR draft, не змержено.
+Offline: до правки 1 failed; після — 39 passed, 4 skipped. Live native unit-набори: manual 20/20, generated 32/32. [Повні докази й manifest](../../reports/hw13/step11/README.md). Лише ця адаптація застосована до CI-копії; інші пропозиції лишилися файлами. PR #2 змержено merge-комітом 47a4b8d; історію freeze → proposals збережено.
 
 [Звірка вартості](../../reports/hw13/cost-reconciliation.md): **$0.08** за кабінетом проти **$0.0812697** за usage/прайсом, до зеленого B4 CI включно; різниця $0.0012697 при точності відображення $0.01.
 
 ## 7. Декларація AI і готовність до каскаду
 
-**Що зроблено з AI.** Агент і основний підрахунок — із кіта; асистент підготував інтеграцію, captures, перенесення міток, перевірку метрик, розбір proposals, B4-адаптацію та документи. [Generation Review Log](../../docs/hw13/generation-review-log.md).
+**AI у вимірі.** CI-агент сформував review-коментар, 11 гіпотез і 11 пропозицій; початкові відповіді не редагувалися. [Generation Review Log](../../docs/hw13/generation-review-log.md).
 
-**Що зроблено людиною.** Прогноз 5/6 і 1 задано до виміру; таблицю міток заповнено після перегляду доказів і спільного розбору частини кейсів. Погоджено публікацію B4-адаптації. Це не сліпа розмітка без допомоги; остаточне погодження policy й merge ще попереду.
+**Контроль результату.** Прогноз і розмітку зафіксовано до healer’а. Перевірено застосовність proposals; B4 адаптовано й доставлено через PR #2. Решту правок не застосовано.
 
-**Критерії рев’ю.** Незмінність frozen-входів і raw-виходів, відсутність labels у контексті, усі спроби й usage, правильні знаменники/інтервали, застосовність diff, захищені оракули, активний D22 та той самий daily. Програмні перевірки і розбір асистента не замінюють людського погодження Write.
+**Критерії рев’ю.** Причинність, реальний контекст diff, захищені оракули, незмінні labels/raw, повний облік спроб, правильні знаменники й Wilson; для Write — підтвердження та той самий daily.
 
-[Self-Healing Policy v1](../../docs/self-healing-policy.md) містить десять рядків; [рядок 7 LRA](../../docs/launch-readiness-row-7.md) дослівно переносить правила 3–7. [Свіжий клон](../../reports/hw13/reproduction/README.md) відтворив offline-перевірки й score без платної перегенерації. Матеріали завершено локально; PR #2 draft, merge і надсилання в LMS ще не підтверджені.
+[Policy v1](../../docs/self-healing-policy.md) містить десять рядків; [LRA row 7](../../docs/launch-readiness-row-7.md) — дослівний витяг правил 3–7. [Свіжий клон](../../reports/hw13/reproduction/README.md) відтворив перевірки без платної перегенерації. Надсилання в LMS ще не підтверджене.

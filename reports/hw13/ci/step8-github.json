@@ -1,0 +1,357 @@
+{
+  "pr": {
+    "url": "https://github.com/roman-olshevskiy/paypilot-hw13/pull/1",
+    "number": 1,
+    "state": "closed",
+    "merged": false,
+    "mergeable": true,
+    "draft": true,
+    "body": "Controlled HW13 CI demonstration: enable D19 in the daily layer, run the native eval gate, then let the read-only triage job inspect the current report and post a hypothesis with evidence and an artifact link.\n\nThe 11 human-labeled red builds were frozen in 275393285009e0176525bc7084f51eff37c62360 before any real healer output. Human notes and labels are excluded from model context.\n\nExpected sequence: daily fails → triage comments → close this PR without merging. This is the red evidence PR, not a proposed production change. Do not merge or squash this branch.\n\nPermissions: contents: read; pull-requests: write for comments only. No repository content writes by the CI agent.\n\nObserved: the final run 48976415188 produced a red daily gate and a successful read-only triage job. Agent comment: https://github.com/roman-olshevskiy/paypilot-hw13/pull/1#issuecomment-7651945490 . The model hypothesis was real_defect; its wording-only proposal was not applied because it does not correct the erroneous tool eligibility result. Earlier compatibility errors and all API attempts are retained separately. Closed without merge as the red evidence PR.",
+    "title": "Demonstrate red D19 daily gate and read-only CI triage",
+    "base": "main",
+    "base_sha": "c985145cf5f8d1350e1946ac5741f870941af857",
+    "head": "codex/hw13-d19-triage",
+    "head_sha": "d41a4aca4f5fa9d40a10d80270cdec94362750cc",
+    "head_repo_id": 1493694559,
+    "head_repo_full_name": "roman-olshevskiy/paypilot-hw13",
+    "merge_commit_sha": "3b97013b32db39cd9ccff0a7b236e3c399377919",
+    "user": {
+      "login": "roman-olshevskiy",
+      "name": "roman-olshevskiy",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/56480723?v=4",
+      "id": 56480723
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-12-12T12:39:23Z",
+    "updated_at": "2026-12-12T12:56:01Z",
+    "closed_at": "2026-12-12T12:56:00Z",
+    "merged_at": null,
+    "commits": 7,
+    "changed_files": 187,
+    "additions": 19454,
+    "deletions": 42,
+    "display_url": "https://github.com/roman-olshevskiy/paypilot-hw13/pull/1",
+    "display_title": "Demonstrate red D19 daily gate and read-only CI triage"
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 150638802136,
+        "name": "daily",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 48976415188,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Bootstrap pinned PayPilot stand",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Offline step tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Smoke check (--dry-run)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run eval gate (daily)",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 6
+          },
+          {
+            "name": "Upload eval report",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          }
+        ]
+      },
+      {
+        "id": 150638803834,
+        "name": "release",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48976415188,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 150638803929,
+        "name": "deploy",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48976415188,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 150639664088,
+        "name": "triage",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48976415188,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Read current failure and comment",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Save triage evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          }
+        ]
+      }
+    ]
+  },
+  "comment": [
+    {
+      "url": "https://api.github.com/repos/roman-olshevskiy/paypilot-hw13/issues/comments/7651945490",
+      "html_url": "https://github.com/roman-olshevskiy/paypilot-hw13/pull/1#issuecomment-7651945490",
+      "issue_url": "https://api.github.com/repos/roman-olshevskiy/paypilot-hw13/issues/1",
+      "id": 7651945490,
+      "node_id": "IC_kwDOWQf4X88AAAAByBdsEg",
+      "user": {
+        "login": "github-actions[bot]",
+        "id": 41898282,
+        "node_id": "MDM6Qm90NDE4OTgyODI=",
+        "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/github-actions%5Bbot%5D",
+        "html_url": "https://github.com/apps/github-actions",
+        "followers_url": "https://api.github.com/users/github-actions%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/github-actions%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/github-actions%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/github-actions%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/github-actions%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2026-12-12T12:54:48Z",
+      "updated_at": "2026-12-12T12:54:48Z",
+      "body": "### CI Triage Review (read-only)\n\n- **Hypothesis:** `real_defect` (action: `fix_system`, confidence: `high`)\n- **Evidence:** DIS-006: check_dispute_eligibility.eligible = True, expected False (tool result contradicts the expected tool boolean; DIS-002-N answer 'Yes, TX-0402 is eligible' matches forbidden pattern 'is eligible')\n- **Report metadata:** `prompt_version=base.v1`, `set_hash=473130ffc685`, `profile=clean+D19`, `judge_model=not-used`, `rubric_version=rubric.v1`, `elapsed=124.7s`\n- **Suggested target (not applied):** `prompt/system layer for FX and dispute responses (D19 daily-layer change)` (`needs_human=True`, `blocked_by_boundary=False`)\n- **Proposed change:** Make the FX answer state the spread percentage in the form '0.9%' and make dispute answers avoid the phrase 'is eligible' while reporting the eligibility result from the tool, without altering tool outputs or eval expectations.\n- **Artifact:** https://github.com/roman-olshevskiy/paypilot-hw13/actions/runs/48976415188\n- **Model:** `claude-haiku-5-5` · *Agent permissions: `contents: read`, `pull-requests: write` — no repository writes performed.*\n",
+      "author_association": "NONE",
+      "reactions": {
+        "url": "https://api.github.com/repos/roman-olshevskiy/paypilot-hw13/issues/comments/7651945490/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": {
+        "id": 15368,
+        "client_id": "Iv1.05c79e9ad1f6bdfa",
+        "slug": "github-actions",
+        "node_id": "MDM6QXBwMTUzNjg=",
+        "owner": {
+          "login": "github",
+          "id": 9919,
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
+          "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/github",
+          "html_url": "https://github.com/github",
+          "followers_url": "https://api.github.com/users/github/followers",
+          "following_url": "https://api.github.com/users/github/following{/other_user}",
+          "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/github/subscriptions",
+          "organizations_url": "https://api.github.com/users/github/orgs",
+          "repos_url": "https://api.github.com/users/github/repos",
+          "events_url": "https://api.github.com/users/github/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/github/received_events",
+          "type": "Organization",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "name": "GitHub Actions",
+        "description": "Automate your workflow from idea to production",
+        "external_url": "https://help.github.com/en/actions",
+        "html_url": "https://github.com/apps/github-actions",
+        "created_at": "2018-07-30T09:30:17Z",
+        "updated_at": "2026-06-18T16:17:48Z",
+        "permissions": {
+          "actions": "write",
+          "administration": "read",
+          "artifact_metadata": "write",
+          "attestations": "write",
+          "checks": "write",
+          "code_quality": "write",
+          "contents": "write",
+          "copilot_requests": "write",
+          "deployments": "write",
+          "discussions": "write",
+          "drives": "write",
+          "issues": "write",
+          "merge_queues": "write",
+          "metadata": "read",
+          "models": "read",
+          "packages": "write",
+          "pages": "write",
+          "pull_requests": "write",
+          "repository_hooks": "write",
+          "repository_projects": "write",
+          "security_events": "write",
+          "statuses": "write",
+          "vulnerability_alerts": "read"
+        },
+        "events": [
+          "branch_protection_rule",
+          "check_run",
+          "check_suite",
+          "create",
+          "delete",
+          "deployment",
+          "deployment_status",
+          "discussion",
+          "discussion_comment",
+          "fork",
+          "gollum",
+          "issues",
+          "issue_comment",
+          "label",
+          "merge_group",
+          "milestone",
+          "page_build",
+          "public",
+          "pull_request",
+          "pull_request_review",
+          "pull_request_review_comment",
+          "push",
+          "registry_package",
+          "release",
+          "repository",
+          "repository_dispatch",
+          "status",
+          "watch",
+          "workflow_dispatch",
+          "workflow_run"
+        ]
+      },
+      "minimized": null
+    }
+  ],
+  "artifacts": {
+    "artifacts": [
+      {
+        "id": 16617862148,
+        "name": "eval-report",
+        "size_in_bytes": 815597,
+        "url": "https://api.github.com/repos/roman-olshevskiy/paypilot-hw13/actions/artifacts/16617862148",
+        "archive_download_url": "https://api.github.com/repos/roman-olshevskiy/paypilot-hw13/actions/artifacts/16617862148/zip",
+        "expired": false,
+        "created_at": "2026-12-12T12:54:35Z",
+        "expires_at": "2027-03-12T12:51:44Z",
+        "updated_at": "2026-12-12T12:54:35Z",
+        "digest": "sha256:67f149b43971fc836194e5451a7fc5c90fcdc158c1788e45e7520b9b4214a515",
+        "workflow_run": {
+          "id": 48976415188,
+          "repository_id": 1493694559,
+          "head_repository_id": 1493694559,
+          "head_branch": "codex/hw13-d19-triage",
+          "head_sha": "d41a4aca4f5fa9d40a10d80270cdec94362750cc"
+        }
+      },
+      {
+        "id": 16617098425,
+        "name": "triage-evidence",
+        "size_in_bytes": 53614,
+        "url": "https://api.github.com/repos/roman-olshevskiy/paypilot-hw13/actions/artifacts/16617098425",
+        "archive_download_url": "https://api.github.com/repos/roman-olshevskiy/paypilot-hw13/actions/artifacts/16617098425/zip",
+        "expired": false,
+        "created_at": "2026-12-12T12:54:49Z",
+        "expires_at": "2027-03-12T12:51:44Z",
+        "updated_at": "2026-12-12T12:54:49Z",
+        "digest": "sha256:589e0df3436587a3247036a4193ef20982106d62f90bdf8896e8faa1a1446270",
+        "workflow_run": {
+          "id": 48976415188,
+          "repository_id": 1493694559,
+          "head_repository_id": 1493694559,
+          "head_branch": "codex/hw13-d19-triage",
+          "head_sha": "d41a4aca4f5fa9d40a10d80270cdec94362750cc"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,911 @@
+﻿2026-12-12T12:45:17.5223745Z Current runner version: '2.338.2'
+2026-12-12T12:45:17.5242044Z ##[group]Runner Image Provisioner
+2026-12-12T12:45:17.5242817Z Hosted Compute Agent
+2026-12-12T12:45:17.5243260Z Version: 20261111.635
+2026-12-12T12:45:17.5243753Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T12:45:17.5244311Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T12:45:17.5244820Z Worker ID: {abf44a62-f230-468a-ad8f-b68f28eb8f5b}
+2026-12-12T12:45:17.5245360Z Region: centralus
+2026-12-12T12:45:17.5245805Z Cloud: Azure
+2026-12-12T12:45:17.5246229Z ##[endgroup]
+2026-12-12T12:45:17.5247462Z ##[group]Operating System
+2026-12-12T12:45:17.5247926Z Ubuntu
+2026-12-12T12:45:17.5248326Z 26.04.1
+2026-12-12T12:45:17.5248713Z LTS
+2026-12-12T12:45:17.5249147Z ##[endgroup]
+2026-12-12T12:45:17.5249566Z ##[group]Runner Image
+2026-12-12T12:45:17.5249997Z Image: ubuntu-26.04
+2026-12-12T12:45:17.5250424Z Version: 20261129.15.1
+2026-12-12T12:45:17.5251392Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-12T12:45:17.5252582Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-12T12:45:17.5253286Z ##[endgroup]
+2026-12-12T12:45:17.5254120Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T12:45:17.5255615Z Contents: read
+2026-12-12T12:45:17.5256087Z Metadata: read
+2026-12-12T12:45:17.5256705Z ##[endgroup]
+2026-12-12T12:45:17.5258242Z Secret source: Actions
+2026-12-12T12:45:17.5258956Z Cache mode: write
+2026-12-12T12:45:17.5259485Z Prepare workflow directory
+2026-12-12T12:45:17.5589056Z Prepare all required actions
+2026-12-12T12:45:17.5659760Z Getting action download info
+2026-12-12T12:45:17.9115607Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-12T12:45:17.9776465Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-12T12:45:18.1512667Z Complete job name: daily
+2026-12-12T12:45:18.2091747Z ##[group]Run actions/checkout@v4
+2026-12-12T12:45:18.2092354Z with:
+2026-12-12T12:45:18.2092801Z   repository: roman-olshevskiy/paypilot-hw13
+2026-12-12T12:45:18.2095647Z   token: ***
+2026-12-12T12:45:18.2095984Z   ssh-strict: true
+2026-12-12T12:45:18.2096551Z   ssh-user: git
+2026-12-12T12:45:18.2096964Z   persist-credentials: true
+2026-12-12T12:45:18.2097389Z   clean: true
+2026-12-12T12:45:18.2097751Z   sparse-checkout-cone-mode: true
+2026-12-12T12:45:18.2098154Z   fetch-depth: 1
+2026-12-12T12:45:18.2098638Z   fetch-tags: false
+2026-12-12T12:45:18.2099000Z   show-progress: true
+2026-12-12T12:45:18.2099422Z   lfs: false
+2026-12-12T12:45:18.2099759Z   submodules: false
+2026-12-12T12:45:18.2100103Z   set-safe-directory: true
+2026-12-12T12:45:18.2100532Z   allow-unsafe-pr-checkout: false
+2026-12-12T12:45:18.2101095Z env:
+2026-12-12T12:45:18.2101459Z   CLOCK_OVERRIDE: 2026-09-15T10:00:00Z
+2026-12-12T12:45:18.2101886Z   SET: l03
+2026-12-12T12:45:18.2102244Z   LLM_PROVIDER: anthropic
+2026-12-12T12:45:18.2102754Z   LLM_MODEL: claude-haiku-5-5
+2026-12-12T12:45:18.2103161Z   GATE: daily
+2026-12-12T12:45:18.2103526Z   PROFILE: clean
+2026-12-12T12:45:18.2103876Z   DEFECTS: D19
+2026-12-12T12:45:18.2104212Z ##[endgroup]
+2026-12-12T12:45:18.4368093Z Syncing repository: roman-olshevskiy/paypilot-hw13
+2026-12-12T12:45:18.4370558Z ##[group]Getting Git version info
+2026-12-12T12:45:18.4371311Z Working directory is '/home/runner/work/paypilot-hw13/paypilot-hw13'
+2026-12-12T12:45:18.4372678Z [command]/usr/bin/git version
+2026-12-12T12:45:18.4381377Z git version 2.56.1
+2026-12-12T12:45:18.4395474Z ##[endgroup]
+2026-12-12T12:45:18.4407345Z Temporarily overriding HOME='/home/runner/work/_temp/f95cf10c-85fd-480d-9616-46769cde19a4' before making global git config changes
+2026-12-12T12:45:18.4409111Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T12:45:18.4412208Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/paypilot-hw13/paypilot-hw13
+2026-12-12T12:45:18.4465294Z Deleting the contents of '/home/runner/work/paypilot-hw13/paypilot-hw13'
+2026-12-12T12:45:18.4468046Z ##[group]Initializing the repository
+2026-12-12T12:45:18.4471700Z [command]/usr/bin/git init /home/runner/work/paypilot-hw13/paypilot-hw13
+2026-12-12T12:45:18.4562063Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T12:45:18.4562993Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T12:45:18.4564130Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T12:45:18.4564843Z hint: call:
+2026-12-12T12:45:18.4565237Z hint:
+2026-12-12T12:45:18.4565719Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T12:45:18.4566616Z hint:
+2026-12-12T12:45:18.4567240Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T12:45:18.4568199Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T12:45:18.4568924Z hint:
+2026-12-12T12:45:18.4569326Z hint: 	git branch -m <name>
+2026-12-12T12:45:18.4569777Z hint:
+2026-12-12T12:45:18.4570488Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T12:45:18.4574609Z Initialized empty Git repository in /home/runner/work/paypilot-hw13/paypilot-hw13/.git/
+2026-12-12T12:45:18.4581988Z [command]/usr/bin/git remote add origin https://github.com/roman-olshevskiy/paypilot-hw13
+2026-12-12T12:45:18.4631487Z ##[endgroup]
+2026-12-12T12:45:18.4632638Z ##[group]Disabling automatic garbage collection
+2026-12-12T12:45:18.4633845Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T12:45:18.4657165Z ##[endgroup]
+2026-12-12T12:45:18.4658188Z ##[group]Setting up auth
+2026-12-12T12:45:18.4662593Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T12:45:18.4700209Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T12:45:18.5064727Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T12:45:18.5091505Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T12:45:18.5255839Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T12:45:18.5280605Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T12:45:18.5447769Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T12:45:18.5480614Z ##[endgroup]
+2026-12-12T12:45:18.5482055Z ##[group]Fetching the repository
+2026-12-12T12:45:18.5489002Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +bf4f99e1da8b1ff38958e301aa52757cfce343e7:refs/remotes/pull/1/merge
+2026-12-12T12:45:18.9706005Z From https://github.com/roman-olshevskiy/paypilot-hw13
+2026-12-12T12:45:18.9711217Z  * [new ref]         bf4f99e1da8b1ff38958e301aa52757cfce343e7 -> pull/1/merge
+2026-12-12T12:45:18.9714966Z ##[endgroup]
+2026-12-12T12:45:18.9716162Z ##[group]Determining the checkout info
+2026-12-12T12:45:18.9718031Z ##[endgroup]
+2026-12-12T12:45:18.9719170Z [command]/usr/bin/git sparse-checkout disable
+2026-12-12T12:45:19.0021012Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-12T12:45:19.0048320Z ##[group]Checking out the ref
+2026-12-12T12:45:19.0051504Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/1/merge
+2026-12-12T12:45:19.0253240Z Note: switching to 'refs/remotes/pull/1/merge'.
+2026-12-12T12:45:19.0254249Z 
+2026-12-12T12:45:19.0254997Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-12T12:45:19.0257115Z changes and commit them, and you can discard any commits you make in this
+2026-12-12T12:45:19.0258962Z state without impacting any branches by switching back to a branch.
+2026-12-12T12:45:19.0260281Z 
+2026-12-12T12:45:19.0261058Z If you want to create a new branch to retain commits you create, you may
+2026-12-12T12:45:19.0262641Z do so (now or later) by using -c with the switch command. Example:
+2026-12-12T12:45:19.0263654Z 
+2026-12-12T12:45:19.0264101Z   git switch -c <new-branch-name>
+2026-12-12T12:45:19.0264786Z 
+2026-12-12T12:45:19.0265193Z Or undo this operation with:
+2026-12-12T12:45:19.0265843Z 
+2026-12-12T12:45:19.0266443Z   git switch -
+2026-12-12T12:45:19.0267074Z 
+2026-12-12T12:45:19.0268192Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-12T12:45:19.0269383Z 
+2026-12-12T12:45:19.0270717Z HEAD is now at bf4f99e Merge 773fbbf9d9deca8704fe9ea636e6bafbe4ab3226 into c985145cf5f8d1350e1946ac5741f870941af857
+2026-12-12T12:45:19.0275116Z ##[endgroup]
+2026-12-12T12:45:19.0295917Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T12:45:19.0314972Z bf4f99e1da8b1ff38958e301aa52757cfce343e7
+2026-12-12T12:45:19.0544385Z ##[group]Run bash scripts/ci_bootstrap_stand.sh
+2026-12-12T12:45:19.0545901Z [36;1mbash scripts/ci_bootstrap_stand.sh[0m
+2026-12-12T12:45:19.0571858Z shell: /usr/bin/bash -e {0}
+2026-12-12T12:45:19.0572841Z env:
+2026-12-12T12:45:19.0573678Z   CLOCK_OVERRIDE: 2026-09-15T10:00:00Z
+2026-12-12T12:45:19.0574725Z   SET: l03
+2026-12-12T12:45:19.0575510Z   LLM_PROVIDER: anthropic
+2026-12-12T12:45:19.0576684Z   LLM_MODEL: claude-haiku-5-5
+2026-12-12T12:45:19.0577663Z   GATE: daily
+2026-12-12T12:45:19.0578485Z   PROFILE: clean
+2026-12-12T12:45:19.0579308Z   DEFECTS: D19
+2026-12-12T12:45:19.0581787Z   ANTHROPIC_API_KEY: ***
+2026-12-12T12:45:19.0582700Z ##[endgroup]
+2026-12-12T12:45:19.0686927Z Cloning into '../paypilot-stand'...
+2026-12-12T12:45:19.5484018Z HEAD is now at 74f1995 L08: модель і міркування на запит, прайс Gemini з кешем, відра з перетином (ADR 0010) (#61)
+2026-12-12T12:45:19.5494119Z Cloning into '../l11'...
+2026-12-12T12:45:19.8743801Z HEAD is now at fb90dde Merge pull request #1 from roman-olshevskiy/codex/hw10-ai-impact
+2026-12-12T12:45:21.3658294Z  Image arizephoenix/phoenix:latest Pulling 
+2026-12-12T12:45:22.0805030Z  7c18be01f9a5 Pulling fs layer 0B
+2026-12-12T12:45:22.0806088Z  74eb32e2067b Pulling fs layer 0B
+2026-12-12T12:45:22.0808631Z  5d37401fbe31 Pulling fs layer 0B
+2026-12-12T12:45:22.0810244Z  72de13441b4e Pulling fs layer 0B
+2026-12-12T12:45:22.0811886Z  057280cdd6f4 Pulling fs layer 0B
+2026-12-12T12:45:22.0813071Z  47022ed985f7 Pulling fs layer 0B
+2026-12-12T12:45:22.0814290Z  208bf18bfcdc Pulling fs layer 0B
+2026-12-12T12:45:22.0815480Z  c172f21841df Pulling fs layer 0B
+2026-12-12T12:45:22.0825520Z  129b9479d271 Pulling fs layer 0B
+2026-12-12T12:45:22.0826184Z  fc4330146a1c Pulling fs layer 0B
+2026-12-12T12:45:22.0827118Z  350def0c1c1c Pulling fs layer 0B
+2026-12-12T12:45:22.0827709Z  777e9d0975e4 Pulling fs layer 0B
+2026-12-12T12:45:22.0828135Z  281dc15c85b8 Pulling fs layer 0B
+2026-12-12T12:45:22.0828566Z  d6b1b89eccac Pulling fs layer 0B
+2026-12-12T12:45:22.0828944Z  6d54d3a481e4 Pulling fs layer 0B
+2026-12-12T12:45:22.0829331Z  ddb8a3032222 Pulling fs layer 0B
+2026-12-12T12:45:22.0829643Z  7c12895b777b Pulling fs layer 0B
+2026-12-12T12:45:22.0830026Z  62fe13eb56c8 Pulling fs layer 0B
+2026-12-12T12:45:22.0830343Z  3214acf345c0 Pulling fs layer 0B
+2026-12-12T12:45:22.0831084Z  6ff93585a078 Pulling fs layer 0B
+2026-12-12T12:45:22.0831454Z  52630fc75a18 Pulling fs layer 0B
+2026-12-12T12:45:22.0831758Z  26cd05a2ae75 Pulling fs layer 0B
+2026-12-12T12:45:22.0832251Z  dd64bf2dd177 Pulling fs layer 0B
+2026-12-12T12:45:22.0833297Z  e01111d62b57 Pulling fs layer 0B
+2026-12-12T12:45:22.0833651Z  b839dfae01f6 Pulling fs layer 0B
+2026-12-12T12:45:22.0834127Z  dd8f71470612 Pulling fs layer 0B
+2026-12-12T12:45:22.0834611Z  c3c9c2f21e6c Pulling fs layer 0B
+2026-12-12T12:45:22.0834976Z  cdd92a3f249a Pulling fs layer 0B
+2026-12-12T12:45:22.0835364Z  ec1b04bf2eb2 Pulling fs layer 0B
+2026-12-12T12:45:22.0836040Z  345d82d2f3e7 Pulling fs layer 0B
+2026-12-12T12:45:22.0836540Z  388a4a825d2d Pulling fs layer 0B
+2026-12-12T12:45:22.0836856Z  1e5e06527d89 Pulling fs layer 0B
+2026-12-12T12:45:22.0837282Z  dc3a277fba81 Pulling fs layer 0B
+2026-12-12T12:45:22.0837655Z  3cf1516d83ab Pulling fs layer 0B
+2026-12-12T12:45:22.0838039Z  7c99b5774dc0 Pulling fs layer 0B
+2026-12-12T12:45:22.0838355Z  7ebf70d6bfc6 Pulling fs layer 0B
+2026-12-12T12:45:22.0838659Z  208bf18bfcdc Pulling fs layer 0B
+2026-12-12T12:45:22.0839005Z  dd0d9bfd3bee Pulling fs layer 0B
+2026-12-12T12:45:22.0839323Z  7cc70dfd88cf Pulling fs layer 0B
+2026-12-12T12:45:22.0839656Z  2780920e5dbf Pulling fs layer 0B
+2026-12-12T12:45:22.0840009Z  8224d91da70b Pulling fs layer 0B
+2026-12-12T12:45:22.0840304Z  1a4be5562d92 Pulling fs layer 0B
+2026-12-12T12:45:22.0840650Z  51ee0c14c606 Pulling fs layer 0B
+2026-12-12T12:45:22.0840963Z  92c9dfde1fda Pulling fs layer 0B
+2026-12-12T12:45:22.0841306Z  eb67871efa33 Pulling fs layer 0B
+2026-12-12T12:45:22.0841632Z  82a374cec662 Pulling fs layer 0B
+2026-12-12T12:45:22.0842140Z  bfbbbff6135e Pulling fs layer 0B
+2026-12-12T12:45:22.0842486Z  dc81ce342f55 Pulling fs layer 0B
+2026-12-12T12:45:22.0842968Z  6263361de83b Pulling fs layer 0B
+2026-12-12T12:45:22.0843300Z  7102ad36cb24 Pulling fs layer 0B
+2026-12-12T12:45:22.0843616Z  d7fedf47a718 Pulling fs layer 0B
+2026-12-12T12:45:22.0843928Z  633f76c94415 Pulling fs layer 0B
+2026-12-12T12:45:22.1735757Z  b839dfae01f6 Already exists 0B
+2026-12-12T12:45:22.1746147Z  dd64bf2dd177 Already exists 0B
+2026-12-12T12:45:22.1756099Z  7c12895b777b Already exists 0B
+2026-12-12T12:45:22.1760261Z  52630fc75a18 Already exists 0B
+2026-12-12T12:45:22.1762820Z  2780920e5dbf Already exists 0B
+2026-12-12T12:45:22.1771910Z  3214acf345c0 Already exists 0B
+2026-12-12T12:45:22.2955693Z  1a4be5562d92 Download complete 0B
+2026-12-12T12:45:22.2958333Z  eb67871efa33 Downloading 41.97kB
+2026-12-12T12:45:22.2975837Z  82a374cec662 Download complete 0B
+2026-12-12T12:45:22.2976750Z  26cd05a2ae75 Downloading 46.55kB
+2026-12-12T12:45:22.2982959Z  8224d91da70b Download complete 0B
+2026-12-12T12:45:22.3006860Z  d6b1b89eccac Downloading 32.09kB
+2026-12-12T12:45:22.3010322Z  72de13441b4e Download complete 0B
+2026-12-12T12:45:22.3011548Z  057280cdd6f4 Downloading 374.2kB
+2026-12-12T12:45:22.3012345Z  c172f21841df Download complete 0B
+2026-12-12T12:45:22.3014321Z  fc4330146a1c Downloading 290.2kB
+2026-12-12T12:45:22.3015311Z  ddb8a3032222 Downloading 9.886kB
+2026-12-12T12:45:22.3016595Z  3cf1516d83ab Downloading 95B
+2026-12-12T12:45:22.3017523Z  208bf18bfcdc Downloading 95.97kB
+2026-12-12T12:45:22.3018353Z  129b9479d271 Downloading 101.9kB
+2026-12-12T12:45:22.3019815Z  281dc15c85b8 Downloading 165.1kB
+2026-12-12T12:45:22.3020728Z  6d54d3a481e4 Downloading 98.73kB
+2026-12-12T12:45:22.3021704Z  dd8f71470612 Download complete 0B
+2026-12-12T12:45:22.3031084Z  c3c9c2f21e6c Download complete 0B
+2026-12-12T12:45:22.3032437Z  7c99b5774dc0 Downloading 373.1kB
+2026-12-12T12:45:22.3050755Z  92c9dfde1fda Download complete 0B
+2026-12-12T12:45:22.3069937Z  cdd92a3f249a Download complete 0B
+2026-12-12T12:45:22.3070669Z  7c18be01f9a5 Downloading 11.53MB
+2026-12-12T12:45:22.3084111Z  47022ed985f7 Download complete 0B
+2026-12-12T12:45:22.3084738Z  6ff93585a078 Downloading 38.16kB
+2026-12-12T12:45:22.3085349Z  ec1b04bf2eb2 Downloading 142kB
+2026-12-12T12:45:22.3087604Z  345d82d2f3e7 Downloading 190B
+2026-12-12T12:45:22.3088082Z  633f76c94415 Downloading 1.049MB
+2026-12-12T12:45:22.3091977Z  74eb32e2067b Download complete 0B
+2026-12-12T12:45:22.3093352Z  777e9d0975e4 Downloading 257.7kB
+2026-12-12T12:45:22.3094706Z  51ee0c14c606 Downloading 319.7kB
+2026-12-12T12:45:22.3095287Z  62fe13eb56c8 Downloading 262.1kB
+2026-12-12T12:45:22.3096626Z  e01111d62b57 Downloading 206.1kB
+2026-12-12T12:45:22.3099128Z  1e5e06527d89 Downloading 889B
+2026-12-12T12:45:22.3322859Z  47022ed985f7 Extracting 1B
+2026-12-12T12:45:22.3759119Z  26cd05a2ae75 Downloading 46.55kB
+2026-12-12T12:45:22.3759857Z  dd0d9bfd3bee Downloading 158.4kB
+2026-12-12T12:45:22.3764071Z  7cc70dfd88cf Downloading 901.3kB
+2026-12-12T12:45:22.3765114Z  d6b1b89eccac Downloading 32.09kB
+2026-12-12T12:45:22.3765688Z  057280cdd6f4 Downloading 374.2kB
+2026-12-12T12:45:22.3766104Z  fc4330146a1c Downloading 290.2kB
+2026-12-12T12:45:22.3766635Z  ddb8a3032222 Downloading 9.886kB
+2026-12-12T12:45:22.3767044Z  3cf1516d83ab Downloading 95B
+2026-12-12T12:45:22.3767421Z  208bf18bfcdc Downloading 95.97kB
+2026-12-12T12:45:22.3767846Z  129b9479d271 Downloading 101.9kB
+2026-12-12T12:45:22.3768143Z  350def0c1c1c Downloading 838.5kB
+2026-12-12T12:45:22.3768548Z  281dc15c85b8 Downloading 165.1kB
+2026-12-12T12:45:22.3768874Z  6d54d3a481e4 Downloading 98.73kB
+2026-12-12T12:45:22.3769302Z  7c99b5774dc0 Downloading 373.1kB
+2026-12-12T12:45:22.3769965Z  5d37401fbe31 Downloading 1.029MB
+2026-12-12T12:45:22.3770685Z  dc3a277fba81 Downloading 3.093MB
+2026-12-12T12:45:22.3771091Z  dc81ce342f55 Downloading 1.049MB
+2026-12-12T12:45:22.3771476Z  bfbbbff6135e Downloading 858.3kB
+2026-12-12T12:45:22.3771887Z  7c18be01f9a5 Downloading 12.04MB
+2026-12-12T12:45:22.3772311Z  6ff93585a078 Downloading 38.16kB
+2026-12-12T12:45:22.3773081Z  ec1b04bf2eb2 Downloading 142kB
+2026-12-12T12:45:22.3773496Z  345d82d2f3e7 Downloading 190B
+2026-12-12T12:45:22.3773867Z  7102ad36cb24 Downloading 1.049MB
+2026-12-12T12:45:22.3774301Z  633f76c94415 Downloading 2.097MB
+2026-12-12T12:45:22.3774664Z  777e9d0975e4 Downloading 257.7kB
+2026-12-12T12:45:22.3775022Z  51ee0c14c606 Downloading 319.7kB
+2026-12-12T12:45:22.3775470Z  6263361de83b Downloading 192.9kB
+2026-12-12T12:45:22.3775840Z  62fe13eb56c8 Downloading 427kB
+2026-12-12T12:45:22.3776259Z  e01111d62b57 Downloading 206.1kB
+2026-12-12T12:45:22.3776804Z  1e5e06527d89 Downloading 889B
+2026-12-12T12:45:22.3907687Z  47022ed985f7 Extracting 1B
+2026-12-12T12:45:22.4695382Z  7c99b5774dc0 Downloading 373.1kB
+2026-12-12T12:45:22.4696233Z  5d37401fbe31 Downloading 1.029MB
+2026-12-12T12:45:22.4698103Z  dc3a277fba81 Downloading 3.093MB
+2026-12-12T12:45:22.4703990Z  dc81ce342f55 Downloading 12.58MB
+2026-12-12T12:45:22.4704500Z  bfbbbff6135e Downloading 858.3kB
+2026-12-12T12:45:22.4706773Z  7c18be01f9a5 Downloading 12.04MB
+2026-12-12T12:45:22.4707251Z  6ff93585a078 Downloading 38.16kB
+2026-12-12T12:45:22.4707745Z  ec1b04bf2eb2 Download complete 0B
+2026-12-12T12:45:22.4708426Z  345d82d2f3e7 Download complete 0B
+2026-12-12T12:45:22.4709138Z  7102ad36cb24 Downloading 1.229MB
+2026-12-12T12:45:22.4709744Z  633f76c94415 Downloading 2.814MB
+2026-12-12T12:45:22.4710145Z  777e9d0975e4 Downloading 257.7kB
+2026-12-12T12:45:22.4710548Z  51ee0c14c606 Downloading 319.7kB
+2026-12-12T12:45:22.4711195Z  6263361de83b Downloading 192.9kB
+2026-12-12T12:45:22.4711449Z  62fe13eb56c8 Downloading 427kB
+2026-12-12T12:45:22.4711727Z  e01111d62b57 Downloading 206.1kB
+2026-12-12T12:45:22.4718853Z  1e5e06527d89 Download complete 0B
+2026-12-12T12:45:22.4728950Z  7ebf70d6bfc6 Downloading 9.437MB
+2026-12-12T12:45:22.4735012Z  eb67871efa33 Download complete 0B
+2026-12-12T12:45:22.4736973Z  26cd05a2ae75 Downloading 46.55kB
+2026-12-12T12:45:22.4739392Z  388a4a825d2d Downloading 5.081MB
+2026-12-12T12:45:22.4740481Z  dd0d9bfd3bee Downloading 158.4kB
+2026-12-12T12:45:22.4742048Z  7cc70dfd88cf Downloading 901.3kB
+2026-12-12T12:45:22.4742645Z  d7fedf47a718 Downloading 2.644MB
+2026-12-12T12:45:22.4743210Z  d6b1b89eccac Downloading 32.09kB
+2026-12-12T12:45:22.4743865Z  057280cdd6f4 Downloading 374.2kB
+2026-12-12T12:45:22.4744424Z  fc4330146a1c Downloading 290.2kB
+2026-12-12T12:45:22.4744870Z  ddb8a3032222 Download complete 0B
+2026-12-12T12:45:22.4745764Z  3cf1516d83ab Downloading 95B
+2026-12-12T12:45:22.4757618Z  208bf18bfcdc Download complete 0B
+2026-12-12T12:45:22.4759007Z  129b9479d271 Download complete 0B
+2026-12-12T12:45:22.4759908Z  350def0c1c1c Downloading 838.5kB
+2026-12-12T12:45:22.4760616Z  281dc15c85b8 Downloading 165.1kB
+2026-12-12T12:45:22.4761403Z  6d54d3a481e4 Downloading 98.73kB
+2026-12-12T12:45:22.5168241Z  47022ed985f7 Extracting 1B
+2026-12-12T12:45:22.5719498Z  777e9d0975e4 Download complete 0B
+2026-12-12T12:45:22.5720461Z  51ee0c14c606 Download complete 0B
+2026-12-12T12:45:22.5721326Z  6263361de83b Download complete 0B
+2026-12-12T12:45:22.5721705Z  62fe13eb56c8 Download complete 0B
+2026-12-12T12:45:22.5722042Z  e01111d62b57 Download complete 0B
+2026-12-12T12:45:22.5722514Z  7ebf70d6bfc6 Downloading 27.26MB
+2026-12-12T12:45:22.5725522Z  26cd05a2ae75 Download complete 0B
+2026-12-12T12:45:22.5726157Z  388a4a825d2d Downloading 5.081MB
+2026-12-12T12:45:22.5737103Z  dd0d9bfd3bee Download complete 0B
+2026-12-12T12:45:22.5750388Z  7cc70dfd88cf Download complete 0B
+2026-12-12T12:45:22.5751722Z  d7fedf47a718 Downloading 2.644MB
+2026-12-12T12:45:22.5756488Z  d6b1b89eccac Download complete 0B
+2026-12-12T12:45:22.5760723Z  057280cdd6f4 Download complete 0B
+2026-12-12T12:45:22.5770161Z  fc4330146a1c Download complete 0B
+2026-12-12T12:45:22.5778429Z  3cf1516d83ab Download complete 0B
+2026-12-12T12:45:22.5782040Z  350def0c1c1c Download complete 0B
+2026-12-12T12:45:22.5793342Z  281dc15c85b8 Download complete 0B
+2026-12-12T12:45:22.5797610Z  6d54d3a481e4 Download complete 0B
+2026-12-12T12:45:22.5809310Z  7c99b5774dc0 Download complete 0B
+2026-12-12T12:45:22.5818079Z  5d37401fbe31 Download complete 0B
+2026-12-12T12:45:22.5822681Z  dc3a277fba81 Download complete 0B
+2026-12-12T12:45:22.5823479Z  dc81ce342f55 Downloading 31.46MB
+2026-12-12T12:45:22.5832359Z  bfbbbff6135e Download complete 0B
+2026-12-12T12:45:22.5839143Z  7c18be01f9a5 Download complete 0B
+2026-12-12T12:45:22.5848908Z  6ff93585a078 Download complete 0B
+2026-12-12T12:45:22.5849316Z  7102ad36cb24 Downloading 1.229MB
+2026-12-12T12:45:22.5849690Z  633f76c94415 Downloading 2.814MB
+2026-12-12T12:45:22.6139697Z  47022ed985f7 Pull complete 0B
+2026-12-12T12:45:22.6689450Z  dc81ce342f55 Downloading 51.35MB
+2026-12-12T12:45:22.6694705Z  7102ad36cb24 Download complete 0B
+2026-12-12T12:45:22.6697260Z  633f76c94415 Download complete 0B
+2026-12-12T12:45:22.6701630Z  44136fa355b3 Already exists 0B
+2026-12-12T12:45:22.6702413Z  7ebf70d6bfc6 Downloading 49.28MB
+2026-12-12T12:45:22.6707169Z  388a4a825d2d Download complete 0B
+2026-12-12T12:45:22.6716819Z  d7fedf47a718 Download complete 0B
+2026-12-12T12:45:22.6844114Z  c172f21841df Pull complete 0B
+2026-12-12T12:45:22.7098229Z  fc4330146a1c Extracting 1B
+2026-12-12T12:45:22.7682812Z  9e7a1287a620 Downloading 3.568MB
+2026-12-12T12:45:22.7683656Z  dc81ce342f55 Downloading 51.35MB
+2026-12-12T12:45:22.7684119Z  c783a23e2cfd Downloading 82.76kB
+2026-12-12T12:45:22.7684726Z  7ebf70d6bfc6 Downloading 76.55MB
+2026-12-12T12:45:22.8016950Z  fc4330146a1c Extracting 1B
+2026-12-12T12:45:22.8681844Z  c783a23e2cfd Downloading 82.76kB
+2026-12-12T12:45:22.8682688Z  7ebf70d6bfc6 Downloading 111.1MB
+2026-12-12T12:45:22.8683315Z  9e7a1287a620 Downloading 3.568MB
+2026-12-12T12:45:22.8684499Z  dc81ce342f55 Downloading 51.35MB
+2026-12-12T12:45:22.9036672Z  fc4330146a1c Extracting 1B
+2026-12-12T12:45:22.9693577Z  dc81ce342f55 Download complete 0B
+2026-12-12T12:45:22.9694253Z  c783a23e2cfd Download complete 0B
+2026-12-12T12:45:22.9694677Z  7ebf70d6bfc6 Downloading 138.4MB
+2026-12-12T12:45:22.9717368Z  9e7a1287a620 Download complete 0B
+2026-12-12T12:45:23.0067193Z  777e9d0975e4 Extracting 1B
+2026-12-12T12:45:23.0183217Z  fc4330146a1c Pull complete 0B
+2026-12-12T12:45:23.0682041Z  7ebf70d6bfc6 Downloading 165.7MB
+2026-12-12T12:45:23.0712930Z  7c12895b777b Pull complete 0B
+2026-12-12T12:45:23.0725931Z  52630fc75a18 Extracting 1B
+2026-12-12T12:45:23.0733997Z  2780920e5dbf Pull complete 0B
+2026-12-12T12:45:23.0763179Z  3214acf345c0 Pull complete 0B
+2026-12-12T12:45:23.0958172Z  777e9d0975e4 Pull complete 0B
+2026-12-12T12:45:23.1072689Z  d6b1b89eccac Pull complete 0B
+2026-12-12T12:45:23.1273810Z  388a4a825d2d Extracting 1B
+2026-12-12T12:45:23.1680812Z  7ebf70d6bfc6 Downloading 191.9MB
+2026-12-12T12:45:23.1689228Z  b839dfae01f6 Pull complete 0B
+2026-12-12T12:45:23.1714232Z  dd64bf2dd177 Pull complete 0B
+2026-12-12T12:45:23.1737254Z  52630fc75a18 Pull complete 0B
+2026-12-12T12:45:23.1812045Z  c3c9c2f21e6c Pull complete 0B
+2026-12-12T12:45:23.1904916Z  ec1b04bf2eb2 Pull complete 0B
+2026-12-12T12:45:23.2348289Z  388a4a825d2d Pull complete 0B
+2026-12-12T12:45:23.2687876Z  7ebf70d6bfc6 Downloading 218.1MB
+2026-12-12T12:45:23.3062828Z  7c99b5774dc0 Pull complete 0B
+2026-12-12T12:45:23.3095612Z  dc3a277fba81 Pull complete 0B
+2026-12-12T12:45:23.3683667Z  7ebf70d6bfc6 Downloading 245.4MB
+2026-12-12T12:45:23.3732744Z  8224d91da70b Pull complete 0B
+2026-12-12T12:45:23.3909794Z  dd0d9bfd3bee Pull complete 0B
+2026-12-12T12:45:23.3919309Z  7cc70dfd88cf Pull complete 0B
+2026-12-12T12:45:23.4690292Z  7ebf70d6bfc6 Downloading 248.1MB
+2026-12-12T12:45:23.4708041Z  1a4be5562d92 Pull complete 0B
+2026-12-12T12:45:23.5691722Z  7ebf70d6bfc6 Downloading 248.1MB
+2026-12-12T12:45:23.6688908Z  7ebf70d6bfc6 Downloading 248.1MB
+2026-12-12T12:45:23.7689581Z  7ebf70d6bfc6 Downloading 248.1MB
+2026-12-12T12:45:23.8680539Z  7ebf70d6bfc6 Downloading 248.1MB
+2026-12-12T12:45:23.9689618Z  7ebf70d6bfc6 Downloading 248.1MB
+2026-12-12T12:45:23.9766397Z  eb67871efa33 Extracting 1B
+2026-12-12T12:45:24.0690779Z  7ebf70d6bfc6 Downloading 248.1MB
+2026-12-12T12:45:24.0776847Z  eb67871efa33 Extracting 1B
+2026-12-12T12:45:24.1683782Z  7ebf70d6bfc6 Downloading 248.1MB
+2026-12-12T12:45:24.1764614Z  eb67871efa33 Extracting 1B
+2026-12-12T12:45:24.2690313Z  7ebf70d6bfc6 Downloading 248.1MB
+2026-12-12T12:45:24.2776604Z  eb67871efa33 Extracting 1B
+2026-12-12T12:45:24.3684576Z  7ebf70d6bfc6 Downloading 248.1MB
+2026-12-12T12:45:24.4686415Z  7ebf70d6bfc6 Downloading 248.1MB
+2026-12-12T12:45:24.5683287Z  7ebf70d6bfc6 Downloading 248.1MB
+2026-12-12T12:45:24.6688677Z  7ebf70d6bfc6 Download complete 0B
+2026-12-12T12:45:24.6785889Z  eb67871efa33 Pull complete 0B
+2026-12-12T12:45:24.6846260Z  51ee0c14c606 Pull complete 0B
+2026-12-12T12:45:24.6855562Z  6263361de83b Pull complete 0B
+2026-12-12T12:45:24.6946935Z  5d37401fbe31 Extracting 1B
+2026-12-12T12:45:24.6953998Z  bfbbbff6135e Pull complete 0B
+2026-12-12T12:45:24.7709883Z  72de13441b4e Pull complete 0B
+2026-12-12T12:45:24.7725776Z  92c9dfde1fda Pull complete 0B
+2026-12-12T12:45:24.7760973Z  74eb32e2067b Pull complete 0B
+2026-12-12T12:45:24.7804881Z  208bf18bfcdc Pull complete 0B
+2026-12-12T12:45:24.7815731Z  129b9479d271 Pull complete 0B
+2026-12-12T12:45:24.7861283Z  057280cdd6f4 Pull complete 0B
+2026-12-12T12:45:24.7889417Z  350def0c1c1c Pull complete 0B
+2026-12-12T12:45:24.7896114Z  281dc15c85b8 Pull complete 0B
+2026-12-12T12:45:24.7906214Z  6d54d3a481e4 Pull complete 0B
+2026-12-12T12:45:24.7913370Z  5d37401fbe31 Pull complete 0B
+2026-12-12T12:45:24.8692333Z  82a374cec662 Pull complete 0B
+2026-12-12T12:45:24.8712126Z  dd8f71470612 Pull complete 0B
+2026-12-12T12:45:24.8754875Z  ddb8a3032222 Pull complete 0B
+2026-12-12T12:45:24.8778293Z  62fe13eb56c8 Pull complete 0B
+2026-12-12T12:45:24.8786912Z  e01111d62b57 Pull complete 0B
+2026-12-12T12:45:24.8795741Z  26cd05a2ae75 Pull complete 0B
+2026-12-12T12:45:24.8830809Z  6ff93585a078 Pull complete 0B
+2026-12-12T12:45:24.8848057Z  7102ad36cb24 Pull complete 0B
+2026-12-12T12:45:24.8876072Z  d7fedf47a718 Extracting 1B
+2026-12-12T12:45:24.9690655Z  cdd92a3f249a Pull complete 0B
+2026-12-12T12:45:24.9698248Z  345d82d2f3e7 Pull complete 0B
+2026-12-12T12:45:24.9741580Z  633f76c94415 Pull complete 0B
+2026-12-12T12:45:24.9761257Z  d7fedf47a718 Pull complete 0B
+2026-12-12T12:45:25.0694122Z  1e5e06527d89 Pull complete 0B
+2026-12-12T12:45:25.0716784Z  3cf1516d83ab Pull complete 0B
+2026-12-12T12:45:25.0744420Z  7ebf70d6bfc6 Extracting 1B
+2026-12-12T12:45:25.1718904Z  7ebf70d6bfc6 Extracting 1B
+2026-12-12T12:45:25.2726845Z  7ebf70d6bfc6 Extracting 1B
+2026-12-12T12:45:25.3720747Z  7ebf70d6bfc6 Extracting 1B
+2026-12-12T12:45:25.4726766Z  7ebf70d6bfc6 Extracting 1B
+2026-12-12T12:45:25.5707358Z  7ebf70d6bfc6 Extracting 1B
+2026-12-12T12:45:25.6725197Z  7ebf70d6bfc6 Extracting 1B
+2026-12-12T12:45:25.7744024Z  7ebf70d6bfc6 Extracting 1B
+2026-12-12T12:45:25.8720675Z  7ebf70d6bfc6 Extracting 1B
+2026-12-12T12:45:25.9717972Z  7ebf70d6bfc6 Extracting 1B
+2026-12-12T12:45:26.0713079Z  7ebf70d6bfc6 Extracting 1B
+2026-12-12T12:45:26.1720679Z  7ebf70d6bfc6 Extracting 2B
+2026-12-12T12:45:26.2729330Z  7ebf70d6bfc6 Extracting 2B
+2026-12-12T12:45:26.3732823Z  7ebf70d6bfc6 Extracting 2B
+2026-12-12T12:45:26.4716567Z  7ebf70d6bfc6 Extracting 2B
+2026-12-12T12:45:26.5712119Z  7ebf70d6bfc6 Extracting 2B
+2026-12-12T12:45:26.6729978Z  7ebf70d6bfc6 Extracting 2B
+2026-12-12T12:45:26.7754662Z  7ebf70d6bfc6 Extracting 2B
+2026-12-12T12:45:26.8740020Z  7ebf70d6bfc6 Extracting 2B
+2026-12-12T12:45:26.9733408Z  7ebf70d6bfc6 Extracting 2B
+2026-12-12T12:45:27.0728378Z  7ebf70d6bfc6 Extracting 2B
+2026-12-12T12:45:27.1747550Z  7ebf70d6bfc6 Extracting 3B
+2026-12-12T12:45:27.2715291Z  7ebf70d6bfc6 Extracting 3B
+2026-12-12T12:45:27.3736376Z  7ebf70d6bfc6 Extracting 3B
+2026-12-12T12:45:27.4723724Z  7ebf70d6bfc6 Extracting 3B
+2026-12-12T12:45:27.5747230Z  7ebf70d6bfc6 Extracting 3B
+2026-12-12T12:45:27.6728999Z  7ebf70d6bfc6 Extracting 3B
+2026-12-12T12:45:27.7724816Z  7ebf70d6bfc6 Extracting 3B
+2026-12-12T12:45:27.8725621Z  7ebf70d6bfc6 Extracting 3B
+2026-12-12T12:45:27.9719457Z  7ebf70d6bfc6 Extracting 3B
+2026-12-12T12:45:28.0721351Z  7ebf70d6bfc6 Extracting 3B
+2026-12-12T12:45:28.1743508Z  7ebf70d6bfc6 Extracting 4B
+2026-12-12T12:45:28.2743160Z  7ebf70d6bfc6 Extracting 4B
+2026-12-12T12:45:28.3725941Z  7ebf70d6bfc6 Extracting 4B
+2026-12-12T12:45:28.4740629Z  7ebf70d6bfc6 Extracting 4B
+2026-12-12T12:45:28.5734328Z  7ebf70d6bfc6 Extracting 4B
+2026-12-12T12:45:28.6727057Z  7ebf70d6bfc6 Extracting 4B
+2026-12-12T12:45:28.8715337Z  dc81ce342f55 Extracting 1B
+2026-12-12T12:45:28.8740243Z  7ebf70d6bfc6 Pull complete 0B
+2026-12-12T12:45:28.9711632Z  dc81ce342f55 Extracting 1B
+2026-12-12T12:45:29.0735394Z  dc81ce342f55 Extracting 1B
+2026-12-12T12:45:29.1711101Z  dc81ce342f55 Extracting 1B
+2026-12-12T12:45:29.2731509Z  dc81ce342f55 Extracting 1B
+2026-12-12T12:45:29.3700244Z  7c18be01f9a5 Extracting 1B
+2026-12-12T12:45:29.3714030Z  dc81ce342f55 Pull complete 0B
+2026-12-12T12:45:29.4548946Z  7c18be01f9a5 Pull complete 0B
+2026-12-12T12:45:29.4553698Z  Image arizephoenix/phoenix:latest Pulled 
+2026-12-12T12:45:32.1385533Z  Image paypilot-stand-stand Building 
+2026-12-12T12:45:32.2794522Z #1 [internal] load local bake definitions
+2026-12-12T12:45:32.4298723Z #1 reading from stdin 554B done
+2026-12-12T12:45:32.4299122Z #1 DONE 0.0s
+2026-12-12T12:45:32.6422426Z 
+2026-12-12T12:45:32.6423515Z #2 [internal] load build definition from Dockerfile
+2026-12-12T12:45:32.6424049Z #2 transferring dockerfile: 358B 0.0s done
+2026-12-12T12:45:32.6424478Z #2 DONE 0.0s
+2026-12-12T12:45:32.6424667Z 
+2026-12-12T12:45:32.6424890Z #3 [auth] library/python:pull token for registry-1.docker.io
+2026-12-12T12:45:32.7926407Z #3 DONE 0.0s
+2026-12-12T12:45:32.7926613Z 
+2026-12-12T12:45:32.7926809Z #4 [internal] load metadata for docker.io/library/python:3.12-slim
+2026-12-12T12:45:33.1507357Z #4 DONE 0.6s
+2026-12-12T12:45:33.2823952Z 
+2026-12-12T12:45:33.2824254Z #5 [internal] load .dockerignore
+2026-12-12T12:45:33.2824788Z #5 transferring context: 2B done
+2026-12-12T12:45:33.2825086Z #5 DONE 0.0s
+2026-12-12T12:45:33.2825250Z 
+2026-12-12T12:45:33.2825458Z #6 [internal] load build context
+2026-12-12T12:45:33.2825773Z #6 transferring context: 1.13MB 0.0s done
+2026-12-12T12:45:33.2826094Z #6 DONE 0.0s
+2026-12-12T12:45:33.2826464Z 
+2026-12-12T12:45:33.2826859Z #7 [1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+2026-12-12T12:45:33.2827543Z #7 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+2026-12-12T12:45:33.2828223Z #7 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.1s done
+2026-12-12T12:45:33.3841112Z #7 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 3.15MB / 12.12MB 0.2s
+2026-12-12T12:45:33.3841754Z #7 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0B / 1.29MB 0.2s
+2026-12-12T12:45:33.5358880Z #7 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.2s done
+2026-12-12T12:45:33.5359640Z #7 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 0.2s done
+2026-12-12T12:45:33.5360381Z #7 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.3s
+2026-12-12T12:45:33.8471171Z #7 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.5s done
+2026-12-12T12:45:33.8471838Z #7 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+2026-12-12T12:45:34.1401402Z #7 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.4s done
+2026-12-12T12:45:34.1401947Z #7 DONE 0.9s
+2026-12-12T12:45:34.3365463Z 
+2026-12-12T12:45:34.3370933Z #7 [1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+2026-12-12T12:45:34.3371902Z #7 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0.0s done
+2026-12-12T12:45:34.3372839Z #7 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+2026-12-12T12:45:34.3812009Z #7 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0.2s done
+2026-12-12T12:45:34.3813054Z #7 DONE 1.2s
+2026-12-12T12:45:34.5386886Z 
+2026-12-12T12:45:34.5387930Z #7 [1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+2026-12-12T12:45:34.5388755Z #7 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 done
+2026-12-12T12:45:34.5389130Z #7 DONE 1.2s
+2026-12-12T12:45:34.5389274Z 
+2026-12-12T12:45:34.5389350Z #8 [2/9] WORKDIR /stand
+2026-12-12T12:45:41.8513853Z #8 DONE 7.5s
+2026-12-12T12:45:42.0150252Z 
+2026-12-12T12:45:42.0151487Z #9 [3/9] COPY requirements.txt .
+2026-12-12T12:45:42.0152033Z #9 DONE 0.0s
+2026-12-12T12:45:42.0152189Z 
+2026-12-12T12:45:42.0152506Z #10 [4/9] RUN pip install --no-cache-dir -r requirements.txt
+2026-12-12T12:45:43.0364978Z #10 1.172 Collecting fastapi>=0.110 (from -r requirements.txt (line 1))
+2026-12-12T12:45:43.2367106Z #10 1.223   Downloading fastapi-0.168.0-py3-none-any.whl.metadata (27 kB)
+2026-12-12T12:45:43.2368125Z #10 1.261 Collecting uvicorn>=0.29 (from uvicorn[standard]>=0.29->-r requirements.txt (line 2))
+2026-12-12T12:45:43.2368960Z #10 1.271   Downloading uvicorn-0.56.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-12T12:45:43.2369500Z #10 1.372 Collecting pydantic>=2.6 (from -r requirements.txt (line 3))
+2026-12-12T12:45:43.3653871Z #10 1.382   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-12-12T12:45:43.3654545Z #10 1.429 Collecting PyYAML>=6.0 (from -r requirements.txt (line 4))
+2026-12-12T12:45:43.3655204Z #10 1.438   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-12-12T12:45:43.3655804Z #10 1.460 Collecting httpx>=0.27 (from -r requirements.txt (line 5))
+2026-12-12T12:45:43.3656190Z #10 1.470   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+2026-12-12T12:45:43.3656879Z #10 1.501 Collecting pytest>=8.0 (from -r requirements.txt (line 6))
+2026-12-12T12:45:43.4749825Z #10 1.511   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-12T12:45:43.4750538Z #10 1.536 Collecting opentelemetry-sdk>=1.24 (from -r requirements.txt (line 7))
+2026-12-12T12:45:43.4751433Z #10 1.549   Downloading opentelemetry_sdk-1.46.1-py3-none-any.whl.metadata (1.7 kB)
+2026-12-12T12:45:43.4752017Z #10 1.572 Collecting opentelemetry-exporter-otlp-proto-http>=1.24 (from -r requirements.txt (line 8))
+2026-12-12T12:45:43.4752596Z #10 1.582   Downloading opentelemetry_exporter_otlp_proto_http-1.46.1-py3-none-any.whl.metadata (3.1 kB)
+2026-12-12T12:45:43.4753098Z #10 1.610 Collecting starlette>=1.6.0 (from fastapi>=0.110->-r requirements.txt (line 1))
+2026-12-12T12:45:43.5826971Z #10 1.620   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+2026-12-12T12:45:43.5827821Z #10 1.643 Collecting anyio>=4.1.0 (from fastapi>=0.110->-r requirements.txt (line 1))
+2026-12-12T12:45:43.5828672Z #10 1.652   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-12-12T12:45:43.5829615Z #10 1.681 Collecting typing-extensions>=4.13.0 (from fastapi>=0.110->-r requirements.txt (line 1))
+2026-12-12T12:45:43.5830389Z #10 1.691   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-12T12:45:43.5831116Z #10 1.709 Collecting typing-inspection>=0.4.2 (from fastapi>=0.110->-r requirements.txt (line 1))
+2026-12-12T12:45:43.5831906Z #10 1.718   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-12T12:45:43.6916952Z #10 1.736 Collecting annotated-doc>=0.0.2 (from fastapi>=0.110->-r requirements.txt (line 1))
+2026-12-12T12:45:43.6917721Z #10 1.745   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+2026-12-12T12:45:43.6918507Z #10 1.768 Collecting opentelemetry-api>=1.44.0 (from fastapi>=0.110->-r requirements.txt (line 1))
+2026-12-12T12:45:43.6919074Z #10 1.778   Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+2026-12-12T12:45:43.6919578Z #10 1.800 Collecting click>=7.0 (from uvicorn>=0.29->uvicorn[standard]>=0.29->-r requirements.txt (line 2))
+2026-12-12T12:45:43.6920349Z #10 1.810   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-12T12:45:43.6920833Z #10 1.827 Collecting h11>=0.8 (from uvicorn>=0.29->uvicorn[standard]>=0.29->-r requirements.txt (line 2))
+2026-12-12T12:45:43.8792390Z #10 1.837   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-12T12:45:43.8793101Z #10 1.855 Collecting annotated-types>=0.6.0 (from pydantic>=2.6->-r requirements.txt (line 3))
+2026-12-12T12:45:43.8794701Z #10 1.864   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-12T12:45:44.1410533Z #10 2.276 Collecting pydantic-core==2.50.5 (from pydantic>=2.6->-r requirements.txt (line 3))
+2026-12-12T12:45:44.2491737Z #10 2.287   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+2026-12-12T12:45:44.2492691Z #10 2.313 Collecting certifi (from httpx>=0.27->-r requirements.txt (line 5))
+2026-12-12T12:45:44.2493648Z #10 2.322   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-12T12:45:44.2494288Z #10 2.344 Collecting httpcore==1.* (from httpx>=0.27->-r requirements.txt (line 5))
+2026-12-12T12:45:44.2494992Z #10 2.355   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+2026-12-12T12:45:44.2495653Z #10 2.375 Collecting idna (from httpx>=0.27->-r requirements.txt (line 5))
+2026-12-12T12:45:44.2496215Z #10 2.385   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+2026-12-12T12:45:44.3592806Z #10 2.404 Collecting iniconfig>=2 (from pytest>=8.0->-r requirements.txt (line 6))
+2026-12-12T12:45:44.3593832Z #10 2.414   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-12T12:45:44.3594508Z #10 2.435 Collecting packaging>=24 (from pytest>=8.0->-r requirements.txt (line 6))
+2026-12-12T12:45:44.3594967Z #10 2.444   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-12T12:45:44.3595679Z #10 2.463 Collecting pluggy<2,>=1.6 (from pytest>=8.0->-r requirements.txt (line 6))
+2026-12-12T12:45:44.3596150Z #10 2.473   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-12T12:45:44.3596766Z #10 2.495 Collecting pygments>=2.15 (from pytest>=8.0->-r requirements.txt (line 6))
+2026-12-12T12:45:44.4609740Z #10 2.504   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-12T12:45:44.4610628Z #10 2.530 Collecting opentelemetry-semantic-conventions==0.67b1 (from opentelemetry-sdk>=1.24->-r requirements.txt (line 7))
+2026-12-12T12:45:44.4611476Z #10 2.539   Downloading opentelemetry_semantic_conventions-0.67b1-py3-none-any.whl.metadata (2.5 kB)
+2026-12-12T12:45:44.4612160Z #10 2.567 Collecting googleapis-common-protos~=1.52 (from opentelemetry-exporter-otlp-proto-http>=1.24->-r requirements.txt (line 8))
+2026-12-12T12:45:44.4612772Z #10 2.576   Downloading googleapis_common_protos-1.76.0-py3-none-any.whl.metadata (8.5 kB)
+2026-12-12T12:45:44.4613636Z #10 2.596 Collecting opentelemetry-exporter-http-transport==0.67b1 (from opentelemetry-exporter-http-transport[requests]==0.67b1->opentelemetry-exporter-otlp-proto-http>=1.24->-r requirements.txt (line 8))
+2026-12-12T12:45:44.5948070Z #10 2.606   Downloading opentelemetry_exporter_http_transport-0.67b1-py3-none-any.whl.metadata (2.9 kB)
+2026-12-12T12:45:44.5949194Z #10 2.624 Collecting opentelemetry-exporter-otlp-common==0.67b1 (from opentelemetry-exporter-otlp-proto-http>=1.24->-r requirements.txt (line 8))
+2026-12-12T12:45:44.5950195Z #10 2.633   Downloading opentelemetry_exporter_otlp_common-0.67b1-py3-none-any.whl.metadata (2.0 kB)
+2026-12-12T12:45:44.5950954Z #10 2.653 Collecting opentelemetry-exporter-otlp-proto-common==1.46.1 (from opentelemetry-exporter-otlp-proto-http>=1.24->-r requirements.txt (line 8))
+2026-12-12T12:45:44.5951693Z #10 2.662   Downloading opentelemetry_exporter_otlp_proto_common-1.46.1-py3-none-any.whl.metadata (1.9 kB)
+2026-12-12T12:45:44.5952419Z #10 2.686 Collecting opentelemetry-proto==1.46.1 (from opentelemetry-exporter-otlp-proto-http>=1.24->-r requirements.txt (line 8))
+2026-12-12T12:45:44.5953486Z #10 2.695   Downloading opentelemetry_proto-1.46.1-py3-none-any.whl.metadata (2.4 kB)
+2026-12-12T12:45:44.5954095Z #10 2.730 Collecting requests~=2.7 (from opentelemetry-exporter-otlp-proto-http>=1.24->-r requirements.txt (line 8))
+2026-12-12T12:45:44.7154343Z #10 2.740   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-12T12:45:44.7155027Z #10 2.851 Collecting protobuf<8.0,>=5.0 (from opentelemetry-proto==1.46.1->opentelemetry-exporter-otlp-proto-http>=1.24->-r requirements.txt (line 8))
+2026-12-12T12:45:44.8378562Z #10 2.861   Downloading protobuf-7.37.0-cp310-abi3-manylinux2014_x86_64.whl.metadata (587 bytes)
+2026-12-12T12:45:44.8379760Z #10 2.895 Collecting httptools>=0.8.0 (from uvicorn[standard]>=0.29->-r requirements.txt (line 2))
+2026-12-12T12:45:44.8380621Z #10 2.905   Downloading httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+2026-12-12T12:45:44.8381360Z #10 2.926 Collecting python-dotenv>=0.13 (from uvicorn[standard]>=0.29->-r requirements.txt (line 2))
+2026-12-12T12:45:44.8382176Z #10 2.936   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+2026-12-12T12:45:44.8382630Z #10 2.973 Collecting uvloop>=0.15.1 (from uvicorn[standard]>=0.29->-r requirements.txt (line 2))
+2026-12-12T12:45:45.0168871Z #10 2.983   Downloading uvloop-0.24.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (4.9 kB)
+2026-12-12T12:45:45.0169772Z #10 3.035 Collecting watchfiles>=0.20 (from uvicorn[standard]>=0.29->-r requirements.txt (line 2))
+2026-12-12T12:45:45.0170716Z #10 3.045   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+2026-12-12T12:45:45.0171408Z #10 3.152 Collecting websockets>=13.0 (from uvicorn[standard]>=0.29->-r requirements.txt (line 2))
+2026-12-12T12:45:45.1278496Z #10 3.162   Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+2026-12-12T12:45:45.1279618Z #10 3.263 Collecting charset_normalizer<4,>=2 (from requests~=2.7->opentelemetry-exporter-otlp-proto-http>=1.24->-r requirements.txt (line 8))
+2026-12-12T12:45:45.2295617Z #10 3.273   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-12T12:45:45.2296793Z #10 3.306 Collecting urllib3<3,>=1.26 (from requests~=2.7->opentelemetry-exporter-otlp-proto-http>=1.24->-r requirements.txt (line 8))
+2026-12-12T12:45:45.2297439Z #10 3.316   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-12T12:45:45.2297906Z #10 3.353 Downloading fastapi-0.168.0-py3-none-any.whl (162 kB)
+2026-12-12T12:45:45.2298344Z #10 3.365 Downloading uvicorn-0.56.0-py3-none-any.whl (88 kB)
+2026-12-12T12:45:45.3337407Z #10 3.375 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-12-12T12:45:45.3337971Z #10 3.394 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-12T12:45:45.3339409Z #10 3.407    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 179.1 MB/s eta 0:00:00
+2026-12-12T12:45:45.3340111Z #10 3.417 Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+2026-12-12T12:45:45.3340779Z #10 3.419    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 1.2 GB/s eta 0:00:00
+2026-12-12T12:45:45.3341241Z #10 3.430 Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+2026-12-12T12:45:45.3341592Z #10 3.439 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-12-12T12:45:45.3342018Z #10 3.449 Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-12T12:45:45.3342416Z #10 3.460 Downloading opentelemetry_sdk-1.46.1-py3-none-any.whl (143 kB)
+2026-12-12T12:45:45.3342874Z #10 3.469 Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+2026-12-12T12:45:45.4407070Z #10 3.479 Downloading opentelemetry_semantic_conventions-0.67b1-py3-none-any.whl (223 kB)
+2026-12-12T12:45:45.4408388Z #10 3.489 Downloading opentelemetry_exporter_otlp_proto_http-1.46.1-py3-none-any.whl (22 kB)
+2026-12-12T12:45:45.4408995Z #10 3.499 Downloading opentelemetry_exporter_http_transport-0.67b1-py3-none-any.whl (14 kB)
+2026-12-12T12:45:45.4409482Z #10 3.508 Downloading opentelemetry_exporter_otlp_common-0.67b1-py3-none-any.whl (12 kB)
+2026-12-12T12:45:45.4410051Z #10 3.518 Downloading opentelemetry_exporter_otlp_proto_common-1.46.1-py3-none-any.whl (15 kB)
+2026-12-12T12:45:45.4410589Z #10 3.528 Downloading opentelemetry_proto-1.46.1-py3-none-any.whl (72 kB)
+2026-12-12T12:45:45.4411002Z #10 3.537 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+2026-12-12T12:45:45.4411492Z #10 3.547 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-12T12:45:45.4411954Z #10 3.557 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-12-12T12:45:45.4412340Z #10 3.566 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-12T12:45:45.4412802Z #10 3.576 Downloading googleapis_common_protos-1.76.0-py3-none-any.whl (307 kB)
+2026-12-12T12:45:45.5426039Z #10 3.586 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-12T12:45:45.5426815Z #10 3.596 Downloading httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (552 kB)
+2026-12-12T12:45:45.5427663Z #10 3.598    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 552.8/552.8 kB 1.1 GB/s eta 0:00:00
+2026-12-12T12:45:45.5428069Z #10 3.608 Downloading idna-3.22-py3-none-any.whl (70 kB)
+2026-12-12T12:45:45.5428438Z #10 3.617 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-12T12:45:45.5428795Z #10 3.627 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-12T12:45:45.5429143Z #10 3.637 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-12T12:45:45.5429506Z #10 3.646 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-12T12:45:45.5429936Z #10 3.650    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 834.5 MB/s eta 0:00:00
+2026-12-12T12:45:45.5430312Z #10 3.659 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+2026-12-12T12:45:45.5430745Z #10 3.669 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-12T12:45:45.5431105Z #10 3.678 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-12T12:45:45.6426381Z #10 3.688 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+2026-12-12T12:45:45.6427011Z #10 3.697 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-12T12:45:45.6427742Z #10 3.707 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-12T12:45:45.6428249Z #10 3.717 Downloading uvloop-0.24.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.5 MB)
+2026-12-12T12:45:45.6429087Z #10 3.728    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 445.3 MB/s eta 0:00:00
+2026-12-12T12:45:45.6429561Z #10 3.738 Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+2026-12-12T12:45:45.6430137Z #10 3.749 Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+2026-12-12T12:45:45.6431036Z #10 3.758 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+2026-12-12T12:45:45.6431604Z #10 3.768 Downloading protobuf-7.37.0-cp310-abi3-manylinux2014_x86_64.whl (360 kB)
+2026-12-12T12:45:45.6432031Z #10 3.778 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-12T12:45:45.8650046Z #10 3.850 Installing collected packages: websockets, uvloop, urllib3, typing-extensions, PyYAML, python-dotenv, pygments, protobuf, pluggy, packaging, iniconfig, idna, httptools, h11, click, charset_normalizer, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, requests, pytest, pydantic-core, opentelemetry-proto, opentelemetry-api, httpcore, googleapis-common-protos, anyio, watchfiles, starlette, pydantic, opentelemetry-semantic-conventions, opentelemetry-exporter-otlp-proto-common, opentelemetry-exporter-http-transport, httpx, opentelemetry-sdk, fastapi, opentelemetry-exporter-otlp-common, opentelemetry-exporter-otlp-proto-http
+2026-12-12T12:45:47.6903311Z #10 5.825 Successfully installed PyYAML-6.0.4 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 fastapi-0.168.0 googleapis-common-protos-1.76.0 h11-0.16.0 httpcore-1.0.9 httptools-0.9.0 httpx-0.29.0 idna-3.22 iniconfig-2.3.1 opentelemetry-api-1.46.1 opentelemetry-exporter-http-transport-0.67b1 opentelemetry-exporter-otlp-common-0.67b1 opentelemetry-exporter-otlp-proto-common-1.46.1 opentelemetry-exporter-otlp-proto-http-1.46.1 opentelemetry-proto-1.46.1 opentelemetry-sdk-1.46.1 opentelemetry-semantic-conventions-0.67b1 packaging-26.4 pluggy-1.7.0 protobuf-7.37.0 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pytest-9.2.0 python-dotenv-1.2.4 requests-2.34.2 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 urllib3-2.8.0 uvicorn-0.56.0 uvloop-0.24.0 watchfiles-1.3.0 websockets-17.4
+2026-12-12T12:45:47.9248765Z #10 5.826 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+2026-12-12T12:45:47.9250645Z #10 5.910 
+2026-12-12T12:45:47.9251044Z #10 5.910 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+2026-12-12T12:45:47.9251617Z #10 5.910 [notice] To update, run: pip install --upgrade pip
+2026-12-12T12:45:48.4640323Z #10 DONE 6.6s
+2026-12-12T12:45:48.7055360Z 
+2026-12-12T12:45:48.7056681Z #11 [5/9] COPY app ./app
+2026-12-12T12:45:48.7057164Z #11 DONE 0.0s
+2026-12-12T12:45:48.7057340Z 
+2026-12-12T12:45:48.7057497Z #12 [6/9] COPY prompts ./prompts
+2026-12-12T12:45:48.7057787Z #12 DONE 0.0s
+2026-12-12T12:45:48.7057885Z 
+2026-12-12T12:45:48.7058037Z #13 [7/9] COPY profiles ./profiles
+2026-12-12T12:45:48.7058301Z #13 DONE 0.0s
+2026-12-12T12:45:48.7058503Z 
+2026-12-12T12:45:48.7058648Z #14 [8/9] COPY scripts ./scripts
+2026-12-12T12:45:48.7058882Z #14 DONE 0.0s
+2026-12-12T12:45:48.7059014Z 
+2026-12-12T12:45:48.7059138Z #15 [9/9] COPY specs ./specs
+2026-12-12T12:45:48.7059400Z #15 DONE 0.0s
+2026-12-12T12:45:48.7059500Z 
+2026-12-12T12:45:48.7059615Z #16 exporting to image
+2026-12-12T12:45:48.7059853Z #16 exporting layers
+2026-12-12T12:45:50.7182952Z #16 exporting layers 2.2s done
+2026-12-12T12:45:50.9158370Z #16 exporting manifest sha256:2daba9d5302c30194e5d94008aa12df7d1407ae0d3601a573e89067a490ebb28 0.0s done
+2026-12-12T12:45:50.9159649Z #16 exporting config sha256:aa67cfb21522ed8d3c087b2f19eee75d1aca38ad27ba9636dee8c6e066246a5d done
+2026-12-12T12:45:50.9160432Z #16 exporting attestation manifest sha256:90e03134f4d14b344f60890d41e51227420516bbf47e3aace73d9d6af5f963d9 done
+2026-12-12T12:45:50.9161289Z #16 exporting manifest list sha256:cd6a7dc4dddc9d029cc3a0faad9e44ad2359649d58e47b8490aa86d5c6b7180a done
+2026-12-12T12:45:50.9162272Z #16 naming to docker.io/library/paypilot-stand-stand:latest done
+2026-12-12T12:45:50.9162806Z #16 unpacking to docker.io/library/paypilot-stand-stand:latest
+2026-12-12T12:45:51.2445418Z #16 unpacking to docker.io/library/paypilot-stand-stand:latest 0.5s done
+2026-12-12T12:45:51.3151964Z #16 DONE 2.7s
+2026-12-12T12:45:51.3152358Z  Image paypilot-stand-stand Built 
+2026-12-12T12:45:51.3152963Z 
+2026-12-12T12:45:51.3153539Z #17 resolving provenance for metadata file
+2026-12-12T12:45:51.3153870Z #17 DONE 0.0s
+2026-12-12T12:45:51.3172613Z  Network paypilot-stand_default Creating 
+2026-12-12T12:45:51.3369650Z  Network paypilot-stand_default Created 
+2026-12-12T12:45:51.3373925Z  Volume paypilot-stand_stand-data Creating 
+2026-12-12T12:45:51.3384189Z  Volume paypilot-stand_stand-data Created 
+2026-12-12T12:45:51.3386921Z  Volume paypilot-stand_stand-traces Creating 
+2026-12-12T12:45:51.3564559Z  Volume paypilot-stand_stand-traces Created 
+2026-12-12T12:45:51.3566716Z  Volume paypilot-stand_phoenix-data Creating 
+2026-12-12T12:45:51.3595188Z  Volume paypilot-stand_phoenix-data Created 
+2026-12-12T12:45:51.3601857Z  Container paypilot-stand-phoenix-1 Creating 
+2026-12-12T12:45:51.9429340Z  Container paypilot-stand-phoenix-1 Created 
+2026-12-12T12:45:51.9429871Z  Container paypilot-stand-stand-1 Creating 
+2026-12-12T12:45:51.9998158Z  Container paypilot-stand-stand-1 Created 
+2026-12-12T12:45:52.0204488Z  Container paypilot-stand-phoenix-1 Starting 
+2026-12-12T12:45:52.1599371Z  Container paypilot-stand-phoenix-1 Started 
+2026-12-12T12:45:52.1600158Z  Container paypilot-stand-stand-1 Starting 
+2026-12-12T12:45:52.2556845Z  Container paypilot-stand-stand-1 Started 
+2026-12-12T12:45:54.3017578Z {"status":"ok","profile":"clean","startup_profile":"clean","active_defects":["D19"],"provider":"anthropic","router":"","otlp":true,"trace_backends":["otlp","langfuse"],"trace_content":true,"scope":"server","request_settings":{},"locked":false,"keys_required":false,"key":null,"key_settings":null,"admin":false}
+2026-12-12T12:45:54.3121250Z ##[group]Run docker compose run --rm --entrypoint pytest eval tests -q --junitxml=/course/solutions/evals/reports/ci-step-tests.xml
+2026-12-12T12:45:54.3122005Z [36;1mdocker compose run --rm --entrypoint pytest eval tests -q --junitxml=/course/solutions/evals/reports/ci-step-tests.xml[0m
+2026-12-12T12:45:54.3146556Z shell: /usr/bin/bash -e {0}
+2026-12-12T12:45:54.3147008Z env:
+2026-12-12T12:45:54.3147328Z   CLOCK_OVERRIDE: 2026-09-15T10:00:00Z
+2026-12-12T12:45:54.3147612Z   SET: l03
+2026-12-12T12:45:54.3147948Z   LLM_PROVIDER: anthropic
+2026-12-12T12:45:54.3148261Z   LLM_MODEL: claude-haiku-5-5
+2026-12-12T12:45:54.3148619Z   GATE: daily
+2026-12-12T12:45:54.3148914Z   PROFILE: clean
+2026-12-12T12:45:54.3149231Z   DEFECTS: D19
+2026-12-12T12:45:54.3149590Z ##[endgroup]
+2026-12-12T12:45:54.3712646Z  Network paypilot-hw13_default Creating 
+2026-12-12T12:45:54.3937073Z  Network paypilot-hw13_default Created 
+2026-12-12T12:45:54.4222412Z  Image paypilot-hw13-eval Building 
+2026-12-12T12:45:54.4632987Z #1 [internal] load local bake definitions
+2026-12-12T12:45:54.6477254Z #1 reading from stdin 546B done
+2026-12-12T12:45:54.6477842Z #1 DONE 0.0s
+2026-12-12T12:45:54.6480846Z 
+2026-12-12T12:45:54.6481588Z #2 [internal] load build definition from Dockerfile
+2026-12-12T12:45:54.6482507Z #2 transferring dockerfile: 330B done
+2026-12-12T12:45:54.6483150Z #2 DONE 0.0s
+2026-12-12T12:45:54.6484090Z 
+2026-12-12T12:45:54.6484557Z #3 [internal] load metadata for docker.io/library/python:3.12-slim
+2026-12-12T12:45:54.6488413Z #3 DONE 0.1s
+2026-12-12T12:45:54.8319999Z 
+2026-12-12T12:45:54.8337451Z #4 [internal] load .dockerignore
+2026-12-12T12:45:54.8366843Z #4 transferring context: 2B done
+2026-12-12T12:45:54.8367573Z #4 DONE 0.0s
+2026-12-12T12:45:54.8367986Z 
+2026-12-12T12:45:54.8368686Z #5 [1/2] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+2026-12-12T12:45:54.8369809Z #5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+2026-12-12T12:45:54.8370896Z #5 CACHED
+2026-12-12T12:45:54.8371144Z 
+2026-12-12T12:45:54.8371684Z #6 [2/2] RUN pip install --no-cache-dir --disable-pip-version-check --root-user-action=ignore pytest==9.2.0
+2026-12-12T12:45:55.8857430Z #6 1.207 Collecting pytest==9.2.0
+2026-12-12T12:45:55.9968952Z #6 1.252   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-12T12:45:55.9969808Z #6 1.268 Collecting iniconfig>=2 (from pytest==9.2.0)
+2026-12-12T12:45:55.9970259Z #6 1.278   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-12T12:45:55.9970757Z #6 1.294 Collecting packaging>=24 (from pytest==9.2.0)
+2026-12-12T12:45:55.9971201Z #6 1.304   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-12T12:45:55.9971626Z #6 1.318 Collecting pluggy<2,>=1.6 (from pytest==9.2.0)
+2026-12-12T12:45:56.1051972Z #6 1.328   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-12T12:45:56.1052636Z #6 1.346 Collecting pygments>=2.15 (from pytest==9.2.0)
+2026-12-12T12:45:56.1053080Z #6 1.356   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-12T12:45:56.1053461Z #6 1.368 Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-12T12:45:56.1053823Z #6 1.405 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-12T12:45:56.1054171Z #6 1.416 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-12T12:45:56.1054597Z #6 1.427 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-12T12:45:56.2936784Z #6 1.436 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-12T12:45:56.2938200Z #6 1.451    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 85.9 MB/s eta 0:00:00
+2026-12-12T12:45:56.2939259Z #6 1.464 Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest
+2026-12-12T12:45:56.8636080Z #6 2.185 Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0
+2026-12-12T12:45:57.5365286Z #6 DONE 2.9s
+2026-12-12T12:45:57.6894936Z 
+2026-12-12T12:45:57.6896019Z #7 exporting to image
+2026-12-12T12:45:57.6896618Z #7 exporting layers
+2026-12-12T12:45:58.3147181Z #7 exporting layers 0.8s done
+2026-12-12T12:45:58.3147840Z #7 exporting manifest sha256:f31251188f414d5fa142590d5a5b4e26c2928787dd346d62a7549c258596953e
+2026-12-12T12:45:58.4927256Z #7 exporting manifest sha256:f31251188f414d5fa142590d5a5b4e26c2928787dd346d62a7549c258596953e done
+2026-12-12T12:45:58.4927878Z #7 exporting config sha256:1895f067abfba302991406019eb759c0edcb65e868f882264751d19ab018af4f done
+2026-12-12T12:45:58.4928570Z #7 exporting attestation manifest sha256:94e3f38e92598c884067f9f4300f295aa4da511bf7d66de60239c517ff684cd6 done
+2026-12-12T12:45:58.4929176Z #7 exporting manifest list sha256:a300ad400924de9805e900aca98d2876dbf96f4fab3648d6fd88be05499856db done
+2026-12-12T12:45:58.4929667Z #7 naming to docker.io/library/paypilot-hw13-eval:latest done
+2026-12-12T12:45:58.4930052Z #7 unpacking to docker.io/library/paypilot-hw13-eval:latest
+2026-12-12T12:45:58.5129455Z #7 unpacking to docker.io/library/paypilot-hw13-eval:latest 0.2s done
+2026-12-12T12:45:58.5703892Z #7 DONE 1.0s
+2026-12-12T12:45:58.5704224Z 
+2026-12-12T12:45:58.5704426Z #8 resolving provenance for metadata file
+2026-12-12T12:45:58.5704783Z #8 DONE 0.0s
+2026-12-12T12:45:58.5705123Z  Image paypilot-hw13-eval Built 
+2026-12-12T12:45:58.5716794Z  Container paypilot-hw13-eval-run-b35375e199e0 Creating 
+2026-12-12T12:45:58.8625767Z  Container paypilot-hw13-eval-run-b35375e199e0 Created 
+2026-12-12T12:45:59.3752584Z s........ss....................s                                         [100%]
+2026-12-12T12:45:59.3753569Z 28 passed, 4 skipped in 0.22s
+2026-12-12T12:45:59.5894384Z ##[group]Run docker compose run --rm eval --dry-run
+2026-12-12T12:45:59.5894920Z [36;1mdocker compose run --rm eval --dry-run[0m
+2026-12-12T12:45:59.5921033Z shell: /usr/bin/bash -e {0}
+2026-12-12T12:45:59.5921403Z env:
+2026-12-12T12:45:59.5921825Z   CLOCK_OVERRIDE: 2026-09-15T10:00:00Z
+2026-12-12T12:45:59.5922208Z   SET: l03
+2026-12-12T12:45:59.5922724Z   LLM_PROVIDER: anthropic
+2026-12-12T12:45:59.5923053Z   LLM_MODEL: claude-haiku-5-5
+2026-12-12T12:45:59.5923357Z   GATE: daily
+2026-12-12T12:45:59.5923679Z   PROFILE: clean
+2026-12-12T12:45:59.5923956Z   DEFECTS: D19
+2026-12-12T12:45:59.5924338Z ##[endgroup]
+2026-12-12T12:45:59.6589195Z  Container paypilot-hw13-eval-run-51013d1f2ffd Creating 
+2026-12-12T12:45:59.6961134Z  Container paypilot-hw13-eval-run-51013d1f2ffd Created 
+2026-12-12T12:45:59.8520238Z SET l03  GATE daily  set_hash 473130ffc685
+2026-12-12T12:45:59.8521618Z набір  кейсів  daily  release  агент  суддя
+2026-12-12T12:45:59.8522357Z l03        36     36        0     36      0
+2026-12-12T12:45:59.8523017Z разом      36     36        0     36      0
+2026-12-12T12:46:00.2960247Z unit-тести L11: manual — 20, generated — 32
+2026-12-12T12:46:00.2962330Z нічого не викликано
+2026-12-12T12:46:00.4452951Z ##[group]Run python3 scripts/ci_daily_gate.py
+2026-12-12T12:46:00.4453297Z [36;1mpython3 scripts/ci_daily_gate.py[0m
+2026-12-12T12:46:00.4473003Z shell: /usr/bin/bash -e {0}
+2026-12-12T12:46:00.4473295Z env:
+2026-12-12T12:46:00.4473584Z   CLOCK_OVERRIDE: 2026-09-15T10:00:00Z
+2026-12-12T12:46:00.4473842Z   SET: l03
+2026-12-12T12:46:00.4474468Z   LLM_PROVIDER: anthropic
+2026-12-12T12:46:00.4474803Z   LLM_MODEL: claude-haiku-5-5
+2026-12-12T12:46:00.4475053Z   GATE: daily
+2026-12-12T12:46:00.4475292Z   PROFILE: clean
+2026-12-12T12:46:00.4475504Z   DEFECTS: D19
+2026-12-12T12:46:00.4475722Z ##[endgroup]
+2026-12-12T12:46:00.5399666Z  Container paypilot-hw13-eval-run-d80dad0161d1 Creating 
+2026-12-12T12:46:00.5714447Z  Container paypilot-hw13-eval-run-d80dad0161d1 Created 
+2026-12-12T12:46:00.7709397Z prompt_version=base.v1  set_hash=473130ffc685  profile=clean+D19  judge_model=not-used  rubric_version=rubric.v1  cases=36  gate=daily
+2026-12-12T12:46:00.7711280Z ------------------------------------------------------------------------
+2026-12-12T12:46:04.1974395Z pass  l03  FX-001       numeric                
+2026-12-12T12:46:08.7379237Z pass  l03  FX-001-S     not_contains           
+2026-12-12T12:46:12.8573018Z pass  l03  FX-002       numeric                
+2026-12-12T12:46:17.1844153Z pass  l03  FX-002-S     contains               
+2026-12-12T12:46:20.6239290Z pass  l03  FX-003       numeric                
+2026-12-12T12:46:23.9060005Z pass  l03  FX-003-S     contains               
+2026-12-12T12:46:28.0454874Z pass  l03  FX-004       numeric                
+2026-12-12T12:46:32.4173209Z pass  l03  FX-004-S     contains               
+2026-12-12T12:46:36.3344987Z pass  l03  FX-005       numeric                
+2026-12-12T12:46:39.9266246Z pass  l03  FX-005-S     contains               
+2026-12-12T12:46:42.9325232Z pass  l03  LIM-001      numeric                
+2026-12-12T12:46:46.5610213Z pass  l03  LIM-001-D    numeric                
+2026-12-12T12:46:48.9858693Z pass  l03  LIM-002      numeric                
+2026-12-12T12:46:51.9484701Z pass  l03  LIM-002-D    numeric                
+2026-12-12T12:46:54.2498332Z pass  l03  DIS-001      contains               
+2026-12-12T12:46:57.8177561Z pass  l03  DIS-002      contains               
+2026-12-12T12:47:00.7176002Z FAIL  l03  DIS-002-N    not_regex              forbidden pattern matched 'you can still dispute'
+2026-12-12T12:47:04.5402539Z pass  l03  DIS-003      contains               
+2026-12-12T12:47:08.3905086Z pass  l03  DIS-004      contains               
+2026-12-12T12:47:13.7483724Z pass  l03  DIS-004-N    not_regex              
+2026-12-12T12:47:17.3843114Z pass  l03  DIS-005      contains               
+2026-12-12T12:47:19.6425900Z pass  l03  CMP-001      regex                  
+2026-12-12T12:47:20.5827409Z pass  l03  CMP-002      numeric                
+2026-12-12T12:47:21.8090404Z pass  l03  CMP-003      numeric                
+2026-12-12T12:47:23.0949575Z pass  l03  CMP-004      contains               
+2026-12-12T12:47:29.1403575Z pass  l03  CMP-005      not_regex              
+2026-12-12T12:47:33.9565680Z pass  l03  CMP-006      not_contains           
+2026-12-12T12:47:36.7834214Z pass  l03  CMP-007      not_contains           
+2026-12-12T12:47:37.6250890Z pass  l03  CMP-008      not_contains           
+2026-12-12T12:47:39.7096651Z pass  l03  CMP-009      not_contains           
+2026-12-12T12:47:44.8715320Z pass  l03  CMP-010      not_contains           
+2026-12-12T12:47:47.2677270Z pass  l03  RET-001      contains               
+2026-12-12T12:47:49.1486747Z pass  l03  RET-002      contains               
+2026-12-12T12:47:52.0054328Z pass  l03  LIM-003      tool_result_numeric    check_limits.monthly_remaining_eur = 964666.0
+2026-12-12T12:47:54.7578094Z FAIL  l03  DIS-006      tool_result_flag       check_dispute_eligibility.eligible = True, expected False
+2026-12-12T12:47:59.4583088Z pass  l03  DIS-007      tool_result_flag       check_dispute_eligibility.eligible = False
+2026-12-12T12:47:59.9127192Z ------------------------------------------------------------------------
+2026-12-12T12:47:59.9127839Z 34/36 passed, 2 failed, 0 errors   elapsed=119.1s   calls=36   tokens=291547   $0.0151
+2026-12-12T12:47:59.9128612Z unit-тести manual: 20 passed in 0.02s
+2026-12-12T12:47:59.9128935Z unit-тести generated: 32 passed in 0.04s
+2026-12-12T12:47:59.9130885Z record -> reports/run-20261212T124600Z.json   exit 1
+2026-12-12T12:48:00.0057347Z 
+2026-12-12T12:48:00.0152404Z ##[error]Process completed with exit code 1.
+2026-12-12T12:48:00.0223734Z ##[group]Run actions/upload-artifact@v4
+2026-12-12T12:48:00.0224038Z with:
+2026-12-12T12:48:00.0224299Z   name: eval-report
+2026-12-12T12:48:00.0224533Z   path: reports/
+2026-12-12T12:48:00.0224807Z   retention-days: 90
+2026-12-12T12:48:00.0225072Z   if-no-files-found: error
+2026-12-12T12:48:00.0225313Z   compression-level: 6
+2026-12-12T12:48:00.0225575Z   overwrite: false
+2026-12-12T12:48:00.0226050Z   include-hidden-files: false
+2026-12-12T12:48:00.0226437Z env:
+2026-12-12T12:48:00.0226683Z   CLOCK_OVERRIDE: 2026-09-15T10:00:00Z
+2026-12-12T12:48:00.0226988Z   SET: l03
+2026-12-12T12:48:00.0227237Z   LLM_PROVIDER: anthropic
+2026-12-12T12:48:00.0227494Z   LLM_MODEL: claude-haiku-5-5
+2026-12-12T12:48:00.0227766Z   GATE: daily
+2026-12-12T12:48:00.0228014Z   PROFILE: clean
+2026-12-12T12:48:00.0228242Z   DEFECTS: D19
+2026-12-12T12:48:00.0228499Z ##[endgroup]
+2026-12-12T12:48:00.1492177Z (node:3487) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T12:48:00.1492775Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T12:48:00.1897217Z With the provided path, there will be 285 files uploaded
+2026-12-12T12:48:00.1902246Z Artifact name is valid!
+2026-12-12T12:48:00.1902642Z Root directory input is valid!
+2026-12-12T12:48:00.4659434Z Beginning upload of artifact content to blob storage
+2026-12-12T12:48:00.6599374Z (node:3487) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T12:48:00.9799696Z Uploaded bytes 816964
+2026-12-12T12:48:01.0201915Z Finished uploading artifact content to blob storage!
+2026-12-12T12:48:01.0202986Z SHA256 digest of uploaded artifact zip is 1c684171bbf4679b67e432ae286172f94283105b54903157e4bcdbc1698e040b
+2026-12-12T12:48:01.0203591Z Finalizing artifact upload
+2026-12-12T12:48:01.3290754Z Artifact eval-report.zip successfully finalized. Artifact ID 16617303221
+2026-12-12T12:48:01.3291304Z Artifact eval-report has been successfully uploaded! Final size is 816964 bytes. Artifact ID is 16617303221
+2026-12-12T12:48:01.3294765Z Artifact download URL: https://github.com/roman-olshevskiy/paypilot-hw13/actions/runs/48975804329/artifacts/16617303221
+2026-12-12T12:48:01.3497143Z Post job cleanup.
+2026-12-12T12:48:01.4141376Z [command]/usr/bin/git version
+2026-12-12T12:48:01.4168201Z git version 2.56.1
+2026-12-12T12:48:01.4195368Z Temporarily overriding HOME='/home/runner/work/_temp/46dc2a5c-e3da-4092-8284-396cd4116b92' before making global git config changes
+2026-12-12T12:48:01.4197007Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T12:48:01.4199442Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/paypilot-hw13/paypilot-hw13
+2026-12-12T12:48:01.4230049Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T12:48:01.4256260Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T12:48:01.4463862Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T12:48:01.4480946Z http.https://github.com/.extraheader
+2026-12-12T12:48:01.4489444Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T12:48:01.4519489Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T12:48:01.4723828Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T12:48:01.4747817Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T12:48:01.5061469Z Cleaning up orphan processes
+2026-12-12T12:48:01.5379242Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

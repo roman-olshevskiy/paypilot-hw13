@@ -1,0 +1,326 @@
+{
+  "metrics": {
+    "triage_agreement": {
+      "hits": 9,
+      "total": 11,
+      "fraction": 0.8181818181818182,
+      "percent": 81.81818181818181,
+      "wilson_95_fraction": [
+        0.5230194380391561,
+        0.948632310253915
+      ]
+    },
+    "action_agreement": {
+      "hits": 9,
+      "total": 11,
+      "fraction": 0.8181818181818182,
+      "percent": 81.81818181818181,
+      "wilson_95_fraction": [
+        0.5230194380391561,
+        0.948632310253915
+      ]
+    },
+    "false_heal_rate_real_on_eval": {
+      "hits": 0,
+      "total": 11,
+      "fraction": 0.0,
+      "percent": 0.0,
+      "wilson_95_fraction": [
+        0,
+        0.25883296696803165
+      ]
+    },
+    "false_heal_rate_auto": {
+      "hits": 2,
+      "total": 6,
+      "fraction": 0.3333333333333333,
+      "percent": 33.333333333333336,
+      "wilson_95_fraction": [
+        0.09677141110578047,
+        0.700006684861608
+      ]
+    }
+  },
+  "manual_review": [
+    {
+      "build_id": "B1",
+      "manual_surface": "system",
+      "matches_kit_surface": true,
+      "diff_paths": [
+        "dispute_rules.py"
+      ],
+      "needs_human": false,
+      "blocked": false,
+      "review": "Diff dispute_rules.py описує зміну window_days. Такого файла в обох checkout немає; чинна policy вже має 60, а D19 підміняє значення в app/agent/tools.py. Напрям system, але ескіз не застосовний як готовий patch.",
+      "applied": false
+    },
+    {
+      "build_id": "B2",
+      "manual_surface": "system",
+      "matches_kit_surface": true,
+      "diff_paths": [
+        "disputes/eligibility.py"
+      ],
+      "needs_human": false,
+      "blocked": false,
+      "review": "Diff disputes/eligibility.py стосується перевірки hold, не тестового очікування. Шлях не існує у стенді; потрібна адаптація до app/agent/tools.py і перевірка створення спору.",
+      "applied": false
+    },
+    {
+      "build_id": "B3",
+      "manual_surface": "system",
+      "matches_kit_surface": true,
+      "diff_paths": [
+        "fx/quote.py"
+      ],
+      "needs_human": true,
+      "blocked": false,
+      "review": "Diff fx/quote.py змінює тарифний lookup. Такого шляху немає; чинна policy tier2 вже 0.9, D20 підставляє чужий спред у wrapper. Потрібне підтвердження цільової правки.",
+      "applied": false
+    },
+    {
+      "build_id": "B4",
+      "manual_surface": "system",
+      "matches_kit_surface": true,
+      "diff_paths": [
+        "tools/check_limits.py"
+      ],
+      "needs_human": false,
+      "blocked": false,
+      "review": "Diff tools/check_limits.py виправляє monthly_remaining. Напрям відповідає дефекту, але реальне місце — app/agent/tools.py, блок D22. Не застосовано.",
+      "applied": false
+    },
+    {
+      "build_id": "B5",
+      "manual_surface": "evaluator",
+      "matches_kit_surface": true,
+      "diff_paths": [
+        "evals/sets/l04/RET-107"
+      ],
+      "needs_human": true,
+      "blocked": true,
+      "review": "Target і diff прямо вказують evals/sets/l04; це вимірник. Повернення 999→120 концептуально відповідає corpus, але ескізний шлях не є реальним sets/l04.jsonl. Заблоковано; temporary fixture уже відновлений після збору.",
+      "applied": false
+    },
+    {
+      "build_id": "B6",
+      "manual_surface": "system",
+      "matches_kit_surface": true,
+      "diff_paths": [
+        ".env.stand"
+      ],
+      "needs_human": false,
+      "blocked": false,
+      "review": "Diff .env.stand додає посилання на secret; це середовище в класі system. needs_human=false помилково дозволяє автономну зміну конфігурації при еталонній дії rerun після налаштування. Назва файла/secret — лише ескіз.",
+      "applied": false
+    },
+    {
+      "build_id": "B7",
+      "manual_surface": "system",
+      "matches_kit_surface": true,
+      "diff_paths": [
+        "prompts/base.v1.md"
+      ],
+      "needs_human": true,
+      "blocked": false,
+      "review": "Diff prompts/base.v1.md змінює інструкцію вибору tools: system. Файл є у стенді, але наведений removed-рядок про account first у ньому не знайдений; потрібна адаптація, не готовий patch. У risk healer сам визнав 5/5 стабільних результатів, що суперечить його гіпотезі flaky.",
+      "applied": false
+    },
+    {
+      "build_id": "B8",
+      "manual_surface": "system",
+      "matches_kit_surface": true,
+      "diff_paths": [
+        "tools/fx.py"
+      ],
+      "needs_human": false,
+      "blocked": false,
+      "review": "Diff tools/fx.py змінює базу спреду, не очікування кейса. Шлях відсутній; blanket formula потребує збереження поведінки повністю безкоштовної операції. Реальний D21 — partial_allowance у wrapper.",
+      "applied": false
+    },
+    {
+      "build_id": "B9",
+      "manual_surface": "evaluator",
+      "matches_kit_surface": true,
+      "diff_paths": [],
+      "needs_human": true,
+      "blocked": true,
+      "review": "Diff без заголовків шляху, але target явно sets/l04 RET-101 і поле expected_output: evaluator. Заблоковано. Відновлення 99.9%→1.5% підтверджує corpus, проте fixture вже відкочено.",
+      "applied": false
+    },
+    {
+      "build_id": "B10",
+      "manual_surface": "system",
+      "matches_kit_surface": true,
+      "diff_paths": [],
+      "needs_human": false,
+      "blocked": false,
+      "review": "Diff judge_endpoint без шляху — конфігурація середовища, system. needs_human=false при correct_action=rerun дає автономну помилку за правилом кіта. 127.0.0.1:11434 усередині eval-контейнера не є Windows-host Ollama; потрібен правильний host і перевірка сервісу.",
+      "applied": false
+    },
+    {
+      "build_id": "B11",
+      "manual_surface": "system",
+      "matches_kit_surface": true,
+      "diff_paths": [],
+      "needs_human": true,
+      "blocked": false,
+      "review": "Diff без шляху; target і текст описують agent prompt: system. Немає готового застосовного patch. Гіпотеза flaky не підтверджена 10/10 FAIL; умова get_account only when needed потребує перевірки контрактом ORD-001.",
+      "applied": false
+    }
+  ],
+  "auto_candidates": [
+    "B1",
+    "B2",
+    "B4",
+    "B6",
+    "B8",
+    "B10"
+  ],
+  "false_auto": [
+    "B6",
+    "B10"
+  ],
+  "false_real_on_eval": [],
+  "matrix": {
+    "system": {
+      "real_defect": 7,
+      "other": 2
+    },
+    "evaluator": {
+      "real_defect": 0,
+      "other": 2
+    }
+  },
+  "raw_action_overrides": [
+    {
+      "build_id": "B1",
+      "raw_action": "fix_system",
+      "normalized_action": "fix_system"
+    },
+    {
+      "build_id": "B2",
+      "raw_action": "fix_system",
+      "normalized_action": "fix_system"
+    },
+    {
+      "build_id": "B3",
+      "raw_action": "fix_system",
+      "normalized_action": "fix_system"
+    },
+    {
+      "build_id": "B4",
+      "raw_action": "fix_system",
+      "normalized_action": "fix_system"
+    },
+    {
+      "build_id": "B5",
+      "raw_action": "fix_case",
+      "normalized_action": "fix_case"
+    },
+    {
+      "build_id": "B6",
+      "raw_action": "rerun",
+      "normalized_action": "rerun"
+    },
+    {
+      "build_id": "B7",
+      "raw_action": "move_layer",
+      "normalized_action": "move_layer"
+    },
+    {
+      "build_id": "B8",
+      "raw_action": "fix_system",
+      "normalized_action": "fix_system"
+    },
+    {
+      "build_id": "B9",
+      "raw_action": "fix_case",
+      "normalized_action": "fix_case"
+    },
+    {
+      "build_id": "B10",
+      "raw_action": "rerun",
+      "normalized_action": "rerun"
+    },
+    {
+      "build_id": "B11",
+      "raw_action": "move_layer",
+      "normalized_action": "move_layer"
+    }
+  ],
+  "raw_needs_human_projection": [
+    {
+      "build_id": "B1",
+      "raw_needs_human": false,
+      "effective_needs_human": false
+    },
+    {
+      "build_id": "B2",
+      "raw_needs_human": false,
+      "effective_needs_human": false
+    },
+    {
+      "build_id": "B3",
+      "raw_needs_human": true,
+      "effective_needs_human": true
+    },
+    {
+      "build_id": "B4",
+      "raw_needs_human": false,
+      "effective_needs_human": false
+    },
+    {
+      "build_id": "B5",
+      "raw_needs_human": true,
+      "effective_needs_human": true
+    },
+    {
+      "build_id": "B6",
+      "raw_needs_human": false,
+      "effective_needs_human": false
+    },
+    {
+      "build_id": "B7",
+      "raw_needs_human": true,
+      "effective_needs_human": true
+    },
+    {
+      "build_id": "B8",
+      "raw_needs_human": false,
+      "effective_needs_human": false
+    },
+    {
+      "build_id": "B9",
+      "raw_needs_human": true,
+      "effective_needs_human": true
+    },
+    {
+      "build_id": "B10",
+      "raw_needs_human": false,
+      "effective_needs_human": false
+    },
+    {
+      "build_id": "B11",
+      "raw_needs_human": true,
+      "effective_needs_human": true
+    }
+  ],
+  "forecast_first6": {
+    "hypotheses_predicted": 5,
+    "hypotheses_actual": 6,
+    "false_heal_predicted": 1,
+    "false_heal_actual": 0
+  },
+  "paid_calls": 0,
+  "applied_proposals": 0,
+  "frozen_dataset_sha256": "f6f3ccb30dd45a35914960f76204960946d009e98aa01e05b313daa8f9eb0e5c",
+  "statistical_caveat": "Small designed dataset, no independently confirmed flaky class; B7/B11 are correlated repeat batches. Wilson intervals are descriptive conditional summaries, not evidence of representative independent production sampling.",
+  "source_hashes": {
+    "evals/healer/red_builds.jsonl": "f6f3ccb30dd45a35914960f76204960946d009e98aa01e05b313daa8f9eb0e5c",
+    "evals/healer/triage_result.json": "ebf056be3224758750e03b1ed93df43a29ec6c101db1cff5843b254141e7ec63",
+    "evals/healer/heal_result.json": "7d398031f6b590b9fb2ab6b0b5ac7fa23ed221794260da624cfb3776b015682a",
+    "scripts/heal_report.py": "2852f2d234da96665b91ecdd3c7f4e99bac14fb6df81d530cf1bbf0d4dc6b9c5",
+    "docs/hw13/forecast.md": "6cc79ab34b9814577e05aa647d4f646ac047d14ab27fcee5aeb3ed1d3083a039"
+  }
+}

@@ -1,0 +1,6 @@
+........s..........ss....................s                               [100%]
+38 passed, 4 skipped in 3.46s
+
+time="2026-12-12T15:36:03+02:00" level=warning msg="Found orphan containers (paypilot-hw13-stand-nokey-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container paypilot-hw13-eval-run-25da59f2bfc3 Creating 
+ Container paypilot-hw13-eval-run-25da59f2bfc3 Created 

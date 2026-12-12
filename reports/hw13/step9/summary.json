@@ -1,0 +1,223 @@
+{
+  "stage": "Step 9 completed: proposals only; not applied",
+  "records": 11,
+  "triage_agreement": {
+    "matches": 9,
+    "total": 11,
+    "misses": [
+      "B7",
+      "B11"
+    ]
+  },
+  "normalized_action_agreement": {
+    "matches": 9,
+    "total": 11
+  },
+  "blocked_proposals": [
+    "B5",
+    "B9"
+  ],
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "parameters": {
+    "thinking": "disabled",
+    "temperature": "omitted",
+    "max_tokens": 800
+  },
+  "api_attempts": 22,
+  "api_errors": 0,
+  "input_tokens": 38147,
+  "output_tokens": 4586,
+  "estimated_step9_cost_usd": 0.0061077,
+  "estimated_hw13_cost_through_step9_usd": 0.0658697,
+  "cost_basis": "Raw API usage × pinned price card input=0.10/output=0.50 USD per million tokens; no cache usage; bank reconciliation pending.",
+  "dataset_sha256": "f6f3ccb30dd45a35914960f76204960946d009e98aa01e05b313daa8f9eb0e5c",
+  "captures": [
+    {
+      "stage": "triage",
+      "path": "reports/hw13/step9/triage-captures/20261212T130618808838Z-1ab7c830.json",
+      "request_id": "req_011Chwt5nzXnHM9M43K7xkvK",
+      "input_tokens": 2202,
+      "output_tokens": 126,
+      "estimated_cost_usd": 0.00028320000000000005
+    },
+    {
+      "stage": "triage",
+      "path": "reports/hw13/step9/triage-captures/20261212T130620340252Z-5b3eed7b.json",
+      "request_id": "req_011Chwt5vfeLxKxhQ9xsvwpa",
+      "input_tokens": 2309,
+      "output_tokens": 117,
+      "estimated_cost_usd": 0.0002894
+    },
+    {
+      "stage": "triage",
+      "path": "reports/hw13/step9/triage-captures/20261212T130621560476Z-c9d78c42.json",
+      "request_id": "req_011Chwt61oU4P22hJzgYnqy6",
+      "input_tokens": 1935,
+      "output_tokens": 138,
+      "estimated_cost_usd": 0.0002625
+    },
+    {
+      "stage": "triage",
+      "path": "reports/hw13/step9/triage-captures/20261212T130622896022Z-32a33e3d.json",
+      "request_id": "req_011Chwt672F6khMHzTGS116E",
+      "input_tokens": 1665,
+      "output_tokens": 153,
+      "estimated_cost_usd": 0.000243
+    },
+    {
+      "stage": "triage",
+      "path": "reports/hw13/step9/triage-captures/20261212T130624045777Z-0cda004f.json",
+      "request_id": "req_011Chwt6CcbE23632McFBZUg",
+      "input_tokens": 1837,
+      "output_tokens": 125,
+      "estimated_cost_usd": 0.0002462
+    },
+    {
+      "stage": "triage",
+      "path": "reports/hw13/step9/triage-captures/20261212T130624968878Z-76654e49.json",
+      "request_id": "req_011Chwt6GxHevZn8GXgVL3Dp",
+      "input_tokens": 1070,
+      "output_tokens": 100,
+      "estimated_cost_usd": 0.000157
+    },
+    {
+      "stage": "triage",
+      "path": "reports/hw13/step9/triage-captures/20261212T130626372900Z-c4acce92.json",
+      "request_id": "req_011Chwt6M2cGhbc9aJfr1q4k",
+      "input_tokens": 1933,
+      "output_tokens": 179,
+      "estimated_cost_usd": 0.0002828
+    },
+    {
+      "stage": "triage",
+      "path": "reports/hw13/step9/triage-captures/20261212T130627673513Z-6dbc0b44.json",
+      "request_id": "req_011Chwt6TEuzSG775qTnHiZe",
+      "input_tokens": 1925,
+      "output_tokens": 137,
+      "estimated_cost_usd": 0.000261
+    },
+    {
+      "stage": "triage",
+      "path": "reports/hw13/step9/triage-captures/20261212T130629016492Z-ff4b7aa5.json",
+      "request_id": "req_011Chwt6Z9N8qD6Jbxt8FmBu",
+      "input_tokens": 1955,
+      "output_tokens": 132,
+      "estimated_cost_usd": 0.0002615
+    },
+    {
+      "stage": "triage",
+      "path": "reports/hw13/step9/triage-captures/20261212T130630072486Z-05cc32f6.json",
+      "request_id": "req_011Chwt6e7Gdjv3fKZVctfdn",
+      "input_tokens": 1405,
+      "output_tokens": 101,
+      "estimated_cost_usd": 0.000191
+    },
+    {
+      "stage": "triage",
+      "path": "reports/hw13/step9/triage-captures/20261212T130631395121Z-8d10687e.json",
+      "request_id": "req_011Chwt6jGL2mCNZ4hYzxT3f",
+      "input_tokens": 2331,
+      "output_tokens": 141,
+      "estimated_cost_usd": 0.0003036
+    },
+    {
+      "stage": "heal",
+      "path": "reports/hw13/step9/heal-captures/20261212T130729535148Z-6d9fdeb4.json",
+      "request_id": "req_011ChwtAxXeh4su7VqMnPDE5",
+      "input_tokens": 1931,
+      "output_tokens": 281,
+      "estimated_cost_usd": 0.00033360000000000003
+    },
+    {
+      "stage": "heal",
+      "path": "reports/hw13/step9/heal-captures/20261212T130731448202Z-7557caf3.json",
+      "request_id": "req_011ChwtB6sCjDWTJqaP8W2J6",
+      "input_tokens": 2038,
+      "output_tokens": 354,
+      "estimated_cost_usd": 0.0003808
+    },
+    {
+      "stage": "heal",
+      "path": "reports/hw13/step9/heal-captures/20261212T130734237710Z-66c10588.json",
+      "request_id": "req_011ChwtBH38phgXNiQF98EKi",
+      "input_tokens": 1664,
+      "output_tokens": 358,
+      "estimated_cost_usd": 0.0003454
+    },
+    {
+      "stage": "heal",
+      "path": "reports/hw13/step9/heal-captures/20261212T130735783866Z-66c60d1c.json",
+      "request_id": "req_011ChwtBSwSztsyEwwnE1sHC",
+      "input_tokens": 1394,
+      "output_tokens": 281,
+      "estimated_cost_usd": 0.0002799
+    },
+    {
+      "stage": "heal",
+      "path": "reports/hw13/step9/heal-captures/20261212T130737536990Z-e6e80ae4.json",
+      "request_id": "req_011ChwtBZh16JKGmdxQyx9fw",
+      "input_tokens": 1566,
+      "output_tokens": 259,
+      "estimated_cost_usd": 0.0002861
+    },
+    {
+      "stage": "heal",
+      "path": "reports/hw13/step9/heal-captures/20261212T130739078910Z-e09f050e.json",
+      "request_id": "req_011ChwtBh9DZLqsLsVEDuUyi",
+      "input_tokens": 797,
+      "output_tokens": 236,
+      "estimated_cost_usd": 0.00019769999999999998
+    },
+    {
+      "stage": "heal",
+      "path": "reports/hw13/step9/heal-captures/20261212T130741784066Z-ec42a601.json",
+      "request_id": "req_011ChwtBoedmggm3y9e7gPtB",
+      "input_tokens": 1661,
+      "output_tokens": 350,
+      "estimated_cost_usd": 0.0003411
+    },
+    {
+      "stage": "heal",
+      "path": "reports/hw13/step9/heal-captures/20261212T130743977239Z-acf94836.json",
+      "request_id": "req_011ChwtC1ciWBVTsv5ooyYW6",
+      "input_tokens": 1654,
+      "output_tokens": 305,
+      "estimated_cost_usd": 0.0003179
+    },
+    {
+      "stage": "heal",
+      "path": "reports/hw13/step9/heal-captures/20261212T130745788163Z-76d4a215.json",
+      "request_id": "req_011ChwtCAkPx4zMkMSExBzh5",
+      "input_tokens": 1684,
+      "output_tokens": 239,
+      "estimated_cost_usd": 0.00028789999999999995
+    },
+    {
+      "stage": "heal",
+      "path": "reports/hw13/step9/heal-captures/20261212T130747639318Z-9332cbb2.json",
+      "request_id": "req_011ChwtCJR1c1t7ARA2akDJy",
+      "input_tokens": 1132,
+      "output_tokens": 233,
+      "estimated_cost_usd": 0.0002297
+    },
+    {
+      "stage": "heal",
+      "path": "reports/hw13/step9/heal-captures/20261212T130749839823Z-97ad84c7.json",
+      "request_id": "req_011ChwtCSzCjLHtYiQLFhQLo",
+      "input_tokens": 2059,
+      "output_tokens": 241,
+      "estimated_cost_usd": 0.00032639999999999996
+    }
+  ],
+  "artifacts": {
+    "triage": "evals/healer/triage_result.json",
+    "heal": "evals/healer/heal_result.json",
+    "proposals": "evals/healer/proposals"
+  },
+  "formal_intervals_and_manual_diff_classification": "Step 10 pending",
+  "caveats": [
+    "B7/B11 are batches of one scenario; no flaky verdict observed in source data.",
+    "Action is normalized by kit and boundary may force needs_human=true; raw model replies are kept."
+  ]
+}

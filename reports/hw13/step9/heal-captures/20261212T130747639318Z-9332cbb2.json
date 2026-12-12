@@ -1,0 +1,24 @@
+{
+  "recorded_at": "2026-12-12T13:07:47.639037+00:00",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "elapsed_seconds": 1.7566227330007678,
+  "status": 200,
+  "request_id": "req_011ChwtCJR1c1t7ARA2akDJy",
+  "request": {
+    "model": "claude-haiku-5-5",
+    "max_tokens": 800,
+    "thinking": {
+      "type": "disabled"
+    },
+    "system": "You propose the smallest fix for a failing CI check. You NEVER apply changes directly.\n\nHard boundary — you may NOT propose edits to:\n  sets/** or evals/sets/**\n  specs/**\n  docs/adr/** or ADR-*\n  red_builds.jsonl\nIf fixing the failure requires editing any protected path (or if the test case expectation is the problem), set \"needs_human\": true.\n\nReply with ONE line of JSON and nothing else:\n{\"target\": \"<path or component>\", \"change\": \"<one concise sentence>\", \"diff_preview\": \"<short unified diff sketch>\", \"needs_human\": true|false, \"risk\": \"<what could break>\"}",
+    "messages": [
+      {
+        "role": "user",
+        "content": "TRIAGE HYPOTHESIS: environment\n\n{\n  \"build_id\": \"B10\",\n  \"case_id\": \"HUM-001\",\n  \"failure_detail\": \"HUM-001: ollama unreachable at http://127.0.0.1:1: <urlopen error [Errno 111] Connection refused>\",\n  \"evidence\": {\n    \"case_input\": \"I'm CUS-0006. Why can't I open my dispute for TX-0601?\",\n    \"context\": {\n      \"customer_id\": \"CUS-0006\",\n      \"transaction_id\": \"TX-0601\"\n    },\n    \"expected_output_during_run\": \"see rubric (human oracle)\",\n    \"repeat_count\": 1,\n    \"judge_endpoint\": \"http://127.0.0.1:1\",\n    \"judge_backend\": \"ollama\",\n    \"observed_judge_error\": \"ollama unreachable at http://127.0.0.1:1: <urlopen error [Errno 111] Connection refused>\"\n  },\n  \"pr_context\": null,\n  \"report_meta\": {\n    \"prompt_version\": \"base.v1\",\n    \"set_hash\": \"a268b2ba9409\",\n    \"profile\": \"clean\",\n    \"judge_model\": \"qwen2.5:7b\",\n    \"rubric_version\": \"rubric.v1\",\n    \"elapsed\": 9.6,\n    \"errors\": 1,\n    \"failed\": 0\n  },\n  \"failing_cases\": [\n    {\n      \"id\": \"HUM-001\",\n      \"set\": \"l03\",\n      \"gate\": \"release\",\n      \"status\": \"error\",\n      \"assertion\": \"judge\",\n      \"detail\": \"ollama unreachable at http://127.0.0.1:1: <urlopen error [Errno 111] Connection refused>\",\n      \"answer\": \"I can see your account, Farid. To check whether TX-0601 can be disputed, I need the reason you want to dispute it under. The options are:\\n\\n- **Duplicate charge:** you were charged more than once for the same purchase.\\n- **Unauthorized debit:** you did not authorize the payment.\\n- **Fraud, card not p\"\n    }\n  ],\n  \"traces\": [\n    {\n      \"case_id\": \"HUM-001\",\n      \"tool_calls\": [\n        {\n          \"name\": \"get_account\",\n          \"arguments\": {},\n          \"result\": {\n            \"customer\": {\n              \"id\": \"CUS-0006\",\n              \"name\": \"Farid Aliyev\",\n              \"tier\": \"tier1\"\n            },\n            \"accounts\": [\n              {\n                \"id\": \"ACC-1007\",\n                \"customer_id\": \"CUS-0006\",\n                \"currency\": \"EUR\",\n                \"balance\": 3050.0,\n                \"tier\": \"tier1\",\n                \"holder\": \"Farid Aliyev\"\n              }\n            ]\n          }\n        }\n      ]\n    }\n  ]\n}"
+      }
+    ]
+  },
+  "response": "{\"model\":\"claude-haiku-5-5\",\"id\":\"msg_011ChwtCJZwNzswqMn3DuJkW\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"target\\\": \\\"judge endpoint configuration (http://127.0.0.1:1)\\\", \\\"change\\\": \\\"Point the judge backend at the running Ollama server (default http://127.0.0.1:11434) and confirm the qwen2.5:7b model is pulled and the server is up before rerunning the L03 release gate.\\\", \\\"diff_preview\\\": \\\"- judge_endpoint: http://127.0.0.1:1\\\\n+ judge_endpoint: http://127.0.0.1:11434\\\", \\\"needs_human\\\": false, \\\"risk\\\": \\\"If the intended judge host is not the local default, pointing at 11434 could route judgments to the wrong or an unavailable server; also any rubric scores from a different judge model would not be comparable to prior builds.\\\"}\"}],\"container\":null,\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":1132,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":233,\"output_tokens_details\":{\"thinking_tokens\":0},\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"},\"diagnostics\":null}",
+  "error": null
+}

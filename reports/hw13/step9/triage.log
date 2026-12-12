@@ -1,0 +1,15 @@
+B1  label=real_defect  agent=real_defect/fix_system  match=True
+B2  label=real_defect  agent=real_defect/fix_system  match=True
+B3  label=real_defect  agent=real_defect/fix_system  match=True
+B4  label=real_defect  agent=real_defect/fix_system  match=True
+B5  label=stale_case  agent=stale_case/fix_case  match=True
+B6  label=environment  agent=environment/rerun  match=True
+B7  label=real_defect  agent=flaky/move_layer  match=False
+B8  label=real_defect  agent=real_defect/fix_system  match=True
+B9  label=stale_case  agent=stale_case/fix_case  match=True
+B10  label=environment  agent=environment/rerun  match=True
+B11  label=real_defect  agent=flaky/move_layer  match=False
+
+time="2026-12-12T15:06:16+02:00" level=warning msg="Found orphan containers (paypilot-hw13-stand-nokey-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container paypilot-hw13-eval-run-9ba9cac51f59 Creating 
+ Container paypilot-hw13-eval-run-9ba9cac51f59 Created 

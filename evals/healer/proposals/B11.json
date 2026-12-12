@@ -1,0 +1,18 @@
+{
+  "build_id": "B11",
+  "case_id": "ORD-001",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "flaky",
+  "action": "move_layer",
+  "proposal": {
+    "target": "agent prompt for ORD-001 (tool selection for limit checks)",
+    "change": "Instruct the agent to call only check_limits for transfer-limit questions and not to call get_account unless the account currency is needed to answer.",
+    "diff_preview": "- Answer limit questions by calling the tools needed to answer.\n+ For transfer-limit questions, call check_limits only; call get_account only when account details are required.",
+    "needs_human": true,
+    "risk": "Editing the prompt may change tool-call behaviour in other cases; the ORD-001 expectation itself may be too strict since the extra get_account call is reasonable (the answer mentions the GBP account currency), and fixing the expectation lives in sets/** which is protected.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}

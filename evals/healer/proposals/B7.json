@@ -1,0 +1,18 @@
+{
+  "build_id": "B7",
+  "case_id": "ORD-001",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "flaky",
+  "action": "move_layer",
+  "proposal": {
+    "target": "agent prompt / tool-call policy for limit-check queries (prompt_version base.v1)",
+    "change": "Instruct the agent to call only check_limits when the customer ID is already supplied, skipping the get_account lookup, since account details are not needed to answer a limit question.",
+    "diff_preview": "--- a/prompts/base.v1.md\n+++ b/prompts/base.v1.md\n@@ transfer/limit guidance @@\n-If the user asks about transfer limits, look up the account first.\n+If the customer_id is provided and the user asks about transfer limits, call check_limits directly without get_account.",
+    "needs_human": true,
+    "risk": "The 5/5 identical traces show this is a deterministic extra tool call, not flakiness, so the triage hypothesis looks wrong; the expected tool-call set in ORD-001 is part of sets/** (protected), so if the expectation itself is too strict, the fix requires a human to adjust the case rather than the prompt, and tightening the prompt could alter behavior on other limit-related cases.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}

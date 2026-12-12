@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="2" failures="0" skipped="0" tests="2" time="0.517" timestamp="2026-12-12T09:17:02.483142+00:00" hostname="c0e014a549b0"><testcase classname="" name="tests.test_hw13_preparation" time="0.000"><error message="collection failure">ImportError while importing test module '/course/solutions/evals/tests/test_hw13_preparation.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_hw13_preparation.py:9: in &lt;module&gt;
+    from evals.agent import triage as agent
+E   ModuleNotFoundError: No module named 'evals'</error></testcase><testcase classname="" name="tests.test_runtime_preflight" time="0.000"><error message="collection failure">ImportError while importing test module '/course/solutions/evals/tests/test_runtime_preflight.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_runtime_preflight.py:4: in &lt;module&gt;
+    import stand
+E   ModuleNotFoundError: No module named 'stand'</error></testcase></testsuite></testsuites>

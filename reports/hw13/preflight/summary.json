@@ -1,0 +1,97 @@
+{
+  "paid_model_calls": 0,
+  "checks": [
+    {
+      "name": "offline-tests",
+      "command": [
+        "docker",
+        "compose",
+        "run",
+        "--rm",
+        "--entrypoint",
+        "pytest",
+        "eval",
+        "tests",
+        "-q",
+        "--junitxml=reports/hw13/preflight/offline-tests.xml"
+      ],
+      "exit_code": 2,
+      "elapsed_seconds": 2.34,
+      "log": "reports/hw13/preflight/offline-tests.log"
+    },
+    {
+      "name": "l11-tests",
+      "command": [
+        "docker",
+        "compose",
+        "run",
+        "--rm",
+        "--entrypoint",
+        "pytest",
+        "eval",
+        "/course/l11/tests/manual",
+        "/course/l11/tests/generated",
+        "-q",
+        "--junitxml=reports/hw13/preflight/l11-tests.xml"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.59,
+      "log": "reports/hw13/preflight/l11-tests.log"
+    },
+    {
+      "name": "daily-dry-run",
+      "command": [
+        "docker",
+        "compose",
+        "run",
+        "--rm",
+        "-e",
+        "SET=l03",
+        "-e",
+        "GATE=daily",
+        "eval",
+        "--dry-run"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.58,
+      "log": "reports/hw13/preflight/daily-dry-run.log"
+    },
+    {
+      "name": "runtime-readonly",
+      "command": [
+        "docker",
+        "compose",
+        "run",
+        "--rm",
+        "-e",
+        "HW13_RUNTIME_PREFLIGHT=1",
+        "--entrypoint",
+        "pytest",
+        "eval",
+        "tests/test_runtime_preflight.py",
+        "-q",
+        "--junitxml=reports/hw13/preflight/runtime.xml"
+      ],
+      "exit_code": 2,
+      "elapsed_seconds": 1.59,
+      "log": "reports/hw13/preflight/runtime-readonly.log"
+    },
+    {
+      "name": "agent-cli",
+      "command": [
+        "docker",
+        "compose",
+        "run",
+        "--rm",
+        "--entrypoint",
+        "python",
+        "eval",
+        "evals/agent/triage.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.47,
+      "log": "reports/hw13/preflight/agent-cli.log"
+    }
+  ]
+}

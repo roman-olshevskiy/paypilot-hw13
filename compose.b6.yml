@@ -1,0 +1,20 @@
+# Isolated missing-key fixture. Do not start until the measured collection step.
+services:
+  stand-nokey:
+    build: ../paypilot-stand-shared
+    ports: ["8001:8000"]
+    environment:
+      PROFILE: clean
+      DEFECTS: ""
+      CLOCK_OVERRIDE: "2026-09-15T10:00:00Z"
+      LLM_PROVIDER: anthropic
+      LLM_MODEL: claude-haiku-5-5
+      ANTHROPIC_API_KEY: ""
+      OPENROUTER_API_KEY: ""
+      OPENAI_API_KEY: ""
+    volumes:
+      - b6-data:/stand/data
+      - b6-traces:/stand/traces
+volumes:
+  b6-data:
+  b6-traces:

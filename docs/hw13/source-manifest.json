@@ -1,0 +1,13 @@
+{
+  "base_repository": "https://github.com/roman-olshevskiy/paypilot-hw12",
+  "base_commit": "c985145cf5f8d1350e1946ac5741f870941af857",
+  "import_repository": "https://github.com/sergeytkachenko/paypilot-l14-eval",
+  "import_commit": "3fb257426689730589e56e052a4c958f0aac5518",
+  "files": {
+    "evals/agent/triage.py": "88bebf0c92389d42dd564a9285964daf367895d8c2f94460375afbc1ad5c8fa3",
+    "scripts/heal_report.py": "2852f2d234da96665b91ecdd3c7f4e99bac14fb6df81d530cf1bbf0d4dc6b9c5",
+    "ci-agent-self-healing.template.md": "800934fc3734088b565bd8584a03fe8dbe3631261b03e0274435456668cfc95e",
+    "Makefile": "6b5c5b5170e423e24962505558a0cf8c3c894a279d2f8eda2148c6df0a388c72"
+  },
+  "previous_reports": "Inherited HW12 artifacts are historical inputs, not HW13 runs."
+}

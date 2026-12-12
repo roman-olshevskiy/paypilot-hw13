@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-12",
+  "scope": "HW13 preparation only; no live evaluation or model authentication probe",
+  "paid_model_calls": 0,
+  "forecast": {
+    "correct_hypotheses_first_six": 5,
+    "false_heals_first_six": 1,
+    "committed": false
+  },
+  "checks": [
+    {
+      "name": "Offline: контур і нові інструменти",
+      "junit": "offline-tests-fixed.xml",
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "name": "ДЗ10: manual + generated",
+      "junit": "l11-tests.xml",
+      "tests": 52,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "GET-only runtime preflight",
+      "junit": "runtime-fixed.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "initial_failures": "Initial pytest collection failed on checkout imports; fixed by tests/conftest.py, failed logs/XML retained. Only affected tests repeated.",
+  "daily_dry_run": {
+    "cases": 36,
+    "agent_calls_planned": 36,
+    "judge_calls_planned": 0,
+    "set_hash": "473130ffc685"
+  },
+  "collection_dry_runs": "B2-B10 all exit 0; REPEAT=5 for B7 and REPEAT=1 for B10",
+  "container_key_matches_env": true,
+  "new_key_authentication": "not tested: would require a paid model call",
+  "github_secret": "added by confirmation; connector cannot inspect secret value",
+  "commits_created": 0,
+  "pushes": 0
+}

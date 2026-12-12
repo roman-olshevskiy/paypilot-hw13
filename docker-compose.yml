@@ -13,6 +13,9 @@ services:
       GATE: ${GATE:-daily}
       GATE_MODE: ${GATE_MODE:-full}
       CASE: ${CASE:-}
+      REPEAT: ${REPEAT:-}
+      TRIAGE_MODEL: ${TRIAGE_MODEL:-claude-haiku-5-5}
+      HEALER_CAPTURE_DIR: ${HEALER_CAPTURE_DIR:-reports/hw13/llm-captures}
       PROFILE: ${PROFILE:-clean}
       DEFECTS: ${DEFECTS:-}
       JUDGE_BACKEND: ${JUDGE_BACKEND:-}

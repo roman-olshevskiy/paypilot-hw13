@@ -46,7 +46,7 @@ jobs:
       - name: Smoke check (--dry-run)
         run: docker compose run --rm eval --dry-run
       - name: Run eval gate (daily)
-        run: docker compose run --rm -e SET -e GATE -e PROFILE -e DEFECTS eval
+        run: python3 scripts/ci_daily_gate.py
       - name: Upload eval report
         if: always()
         uses: actions/upload-artifact@v4
@@ -55,6 +55,44 @@ jobs:
           path: reports/
           retention-days: 90
           if-no-files-found: error
+
+  triage:
+    needs: daily
+    if: failure() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: eval-report
+          path: reports
+      - name: Read current failure and comment
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TRIAGE_MODEL: claude-haiku-5-5
+          HEALER_CAPTURE_DIR: reports/hw13/ci-triage-captures
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          REPORT=$(python3 scripts/ci_daily_gate.py --select)
+          python3 evals/agent/triage.py review --report "$REPORT" \
+            --run-id "${{ github.run_id }}" --artifact-url "$RUN_URL" \
+            --pr-context "$PR_BODY" --out reports/hw13/triage-comment.md
+          gh pr comment "$PR_NUMBER" --body-file reports/hw13/triage-comment.md
+      - name: Save triage evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: triage-evidence
+          path: reports/hw13/
+          retention-days: 90
+          if-no-files-found: warn
 
   release:
     if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.layer == 'release')

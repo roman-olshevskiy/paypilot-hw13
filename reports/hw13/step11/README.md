@@ -27,7 +27,7 @@ LIM-003: monthly_remaining_eur = **964666**, daily_remaining_eur = **95086**, as
 
 [Before/after case comparison](b4-comparison.json) · [Live summary](live-summary.json) · [Patch manifest](../ci/48981342382/stand-patch.json) · [Фактичний diff](../ci/48981342382/stand-patch.diff) · [Native report](../ci/48981342382/run-20261212T134459Z.json) · [Job log](../ci/48981342382/daily-job.log).
 
-Порівнюється той самий кейс/запит і бізнес-дата. Первинний B4 запускав лише LIM-003, а CI — усі 36 daily-кейсів, тому set_hash різний; порівнюваність цілих прогонів за шістьма полями не заявляється.
+До й після правки порівнюється LIM-003 з однаковими запитом і бізнес-датою. Первинний B4 запускав лише LIM-003, а CI — усі 36 daily-кейсів, тому set_hash різний; порівнюваність цілих прогонів за шістьма полями не заявляється.
 
 v0 збережено окремим комітом 6f1a532; v1, результати та B4 — 1ee1280. Freeze 2753932 передує першому коміту proposals. PR #2 змержено без squash/rebase.
 

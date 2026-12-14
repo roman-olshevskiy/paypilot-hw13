@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import pytest
 from evals.agent import triage as agent
-from scripts.ci_daily_gate import select_report
+from scripts.ci_daily_gate import select_report, snapshot_reports, index_report
 
 
 @pytest.fixture
@@ -136,3 +136,38 @@ def test_empty_text_is_not_retried(capture_env):
         with pytest.raises(RuntimeError, match="empty text"):
             agent._ask("system", "input")
     assert mocked.call_count == 1 and len(list(capture_env.glob("*.json"))) == 1
+
+
+# Old artifacts and pointers must not be mistaken for a report from the native invocation.
+def test_report_index_selects_only_new_native_report(tmp_path):
+    (tmp_path / "run-old.json").write_text("{}")
+    (tmp_path / "current-run.json").write_text('{"report":"run-old.json"}')
+    snapshot_reports(tmp_path)
+    assert not (tmp_path / "current-run.json").exists()
+    with pytest.raises(ValueError, match="found 0"):
+        index_report(tmp_path)
+    current = tmp_path / "run-current.json"
+    current.write_text(json.dumps({k: "test" for k in (
+        "prompt_version", "set_hash", "profile", "judge_model", "rubric_version", "elapsed")}))
+    assert index_report(tmp_path) == current
+    assert select_report(tmp_path) == current
+
+
+# Missing or ambiguous output fails closed; no stale pointer survives an indexing error.
+@pytest.mark.parametrize("reports", [[], ["run-a.json", "run-b.json"]])
+def test_report_index_rejects_missing_or_ambiguous_output(tmp_path, reports):
+    snapshot_reports(tmp_path)
+    for name in reports:
+        (tmp_path / name).write_text("{}")
+    with pytest.raises(ValueError, match="Expected one current report"):
+        index_report(tmp_path)
+    assert not (tmp_path / "current-run.json").exists()
+
+
+# A malformed new report cannot leave a usable pointer for the triage job.
+def test_report_index_rejects_invalid_version_fields(tmp_path):
+    snapshot_reports(tmp_path)
+    (tmp_path / "run-invalid.json").write_text("{}")
+    with pytest.raises(ValueError, match="version fields"):
+        index_report(tmp_path)
+    assert not (tmp_path / "current-run.json").exists()

@@ -1,6 +1,5 @@
-"""Run the native daily gate once and identify its newly created report."""
+"""Identify the native gate report for triage; never execute or alter the gate."""
 import json
-import subprocess
 import sys
 from pathlib import Path
 
@@ -19,23 +18,41 @@ def select_report(folder):
     return path
 
 
+def snapshot_reports(folder):
+    folder = Path(folder)
+    folder.mkdir(exist_ok=True)
+    (folder / "current-run.json").unlink(missing_ok=True)
+    before = sorted(p.name for p in folder.glob("run-*.json"))
+    (folder / "before-daily.json").write_text(json.dumps(before) + "\n", encoding="utf-8")
+
+
+def index_report(folder):
+    folder = Path(folder)
+    pointer = folder / "current-run.json"
+    pointer.unlink(missing_ok=True)
+    before = set(json.loads((folder / "before-daily.json").read_text(encoding="utf-8")))
+    new = [p.name for p in folder.glob("run-*.json") if p.name not in before]
+    if len(new) != 1:
+        raise ValueError(f"Expected one current report, found {len(new)}")
+    pointer.write_text(json.dumps({"report": new[0]}) + "\n", encoding="utf-8")
+    try:
+        return select_report(folder)
+    except Exception:
+        pointer.unlink(missing_ok=True)
+        raise
+
+
 def main():
     folder = Path("reports")
     if sys.argv[1:] == ["--select"]:
         print(select_report(folder))
-        return 0
-    folder.mkdir(exist_ok=True)
-    pointer = folder / "current-run.json"
-    pointer.unlink(missing_ok=True)
-    before = {p.name for p in folder.glob("run-*.json")}
-    result = subprocess.run(["docker", "compose", "run", "--rm", "-e", "SET", "-e", "GATE", "-e", "PROFILE", "-e", "DEFECTS", "eval"])
-    new = [p.name for p in folder.glob("run-*.json") if p.name not in before]
-    if len(new) != 1:
-        print(f"Expected one current report, found {len(new)}", file=sys.stderr)
-        return result.returncode or 1
-    pointer.write_text(json.dumps({"report": new[0]}) + "\n", encoding="utf-8")
-    select_report(folder)
-    return result.returncode
+    elif sys.argv[1:] == ["--before"]:
+        snapshot_reports(folder)
+    elif sys.argv[1:] == ["--after"]:
+        print(index_report(folder))
+    else:
+        raise SystemExit("Use --before, --after or --select; run the native daily command separately")
+    return 0
 
 
 if __name__ == "__main__":

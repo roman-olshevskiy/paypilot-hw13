@@ -7,7 +7,7 @@
 | CI review | Діагноз DIS-006 обґрунтований; запропонована зміна формулювання не виправляє tool result. Не застосовано. | [CI та коментар](../../reports/hw13/ci/README.md) |
 | 11 triage | 9/11 правильних гіпотез; стабільні FAIL B7/B11 помилково названо flaky. | [Метрики](../../evals/healer/heal_report.md#5-дві-цифри-та-межа-довіри) |
 | 11 heal | B5/B9 заблоковані як evaluator; B6/B10 помилково не потребують підтвердження. Решта ескізів перевірені на застосовність. | [Розбір усіх diff](../../reports/hw13/step10/proposal-review.md) |
-| B4 | Ескіз адаптовано до app/agent/tools.py; D22 активний, engine та очікування незмінні. | [Правка й live daily 36/36](../../reports/hw13/step11/README.md) |
+| B4 | Ескіз адаптовано до app/agent/tools.py; D22 був активний, engine та очікування незмінні. PR #2 також змінив гейт; потрібні відновлення daily та окремий патч-PR. | [Історичні 36/36 та обмеження](../../reports/hw13/step11/README.md) |
 | Контекст і вимір | Labels/notes виключені з prompt; перевірено raw/usage/errors, поточний artifact, чисельники й Wilson. | [Freeze](label-freeze.md), [звірка](../../reports/hw13/step10/verified-metrics.json) |
 
 Критерії: причинність, реальний шлях і контекст diff, захищені оракули, рев’ю і daily-прогін перед Write. Код інтеграції перенесено з L14; Anthropic transport адаптовано окремо від модельних промптів. [Сумісність](provider-compatibility.md). Час рев’ю не виміряно.

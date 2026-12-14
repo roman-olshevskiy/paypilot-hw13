@@ -1,12 +1,14 @@
-# ДЗ13 · B4: виправлення та гейт
+# ДЗ13 · B4: історична перевірка PR #2
+
+**Обмеження:** PR #2 одночасно змінив daily (DEFECTS=D22 і запуск через скрипт) та bootstrap. Результати нижче історичні: це не доказ проходження незмінного гейта. В активному daily відновлюються DEFECTS="", штатний eval і bootstrap без патча. Патч виноситься в окремий PR.
 
 **[PR #2](https://github.com/roman-olshevskiy/paypilot-hw13/pull/2) змержено (47a4b8d); daily 36/36.**
 
 - [Self-Healing Policy v1](../../../docs/self-healing-policy.md), [навчальна v0 superseded](../../../docs/self-healing-policy.v0.md).
-- [Адаптований diff B4](../../../patches/stand-fix-D22.patch), [джерело/хеші](../../../patches/stand-fix-D22.json), [початкова пропозиція](../../../evals/healer/proposals/B4.md).
-- [Застосування лише в CI](../../../scripts/apply_stand_patch.py), [регресійні тести](../../../tests/test_b4_system_fix.py).
+- [Адаптований diff B4](https://github.com/roman-olshevskiy/paypilot-hw13/blob/1ee128031b2a44b894d9256fccf32d97c26a5aaa/patches/stand-fix-D22.patch), [джерело/хеші](../../../patches/stand-fix-D22.json), [початкова пропозиція](../../../evals/healer/proposals/B4.md).
+- [Історичний helper застосування в CI](../../../scripts/apply_stand_patch.py), [регресійні тести](../../../tests/test_b4_system_fix.py).
 
-Правка замінює підстановку добового залишку в monthly_remaining_eur на розрахунок із місячного ліміту та витрат, зі збереженням нульової межі й округлення до центів. Реальне місце — app/agent/tools.py, а не ескіз tools/check_limits.py. Код engine-оракулів і набори не змінені. D22 залишається активним у daily. Це виправлення значення поля, не відключення дефектного профілю.
+Правка замінює підстановку добового залишку в monthly_remaining_eur на розрахунок із місячного ліміту та витрат, зі збереженням нульової межі й округлення до центів. Реальне місце — app/agent/tools.py, а не ескіз tools/check_limits.py. Код engine-оракулів і набори не змінені. У цьому історичному прогоні D22 був активним у daily. Це виправлення значення поля, не відключення дефектного профілю.
 
 Локальний shared-стенд не змінювався. У CI після створення свіжих pinned-залежностей перевіряються HEAD/чистота/хеші; змінюється лише app/agent/tools.py. Скрипт відмовляється працювати поза GitHub Actions і при іншій версії. Походження CI-образу зафіксовано в reports/stand-patch.json та .diff.
 

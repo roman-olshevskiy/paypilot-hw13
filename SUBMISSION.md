@@ -12,6 +12,6 @@
 | Декларація AI: виходи агента / контроль / критерії рев’ю | [Розділ 7 звіту](evals/healer/heal_report.md#7-декларація-ai-і-готовність-до-каскаду) |
 | Рядок 7 Launch Readiness | [Витяг рядків 3–7 policy](docs/launch-readiness-row-7.md) |
 
-[PR #1](https://github.com/roman-olshevskiy/paypilot-hw13/pull/1) — червоний, закритий без merge; [коментар агента](https://github.com/roman-olshevskiy/paypilot-hw13/pull/1#issuecomment-7651945490). [PR #2](https://github.com/roman-olshevskiy/paypilot-hw13/pull/2) — системна адаптація B4, daily **36/36**, містить п’ять полів запису. Змержено через **merge commit 47a4b8d**, без squash/rebase.
+[PR #1](https://github.com/roman-olshevskiy/paypilot-hw13/pull/1) — червоний, закритий без merge; [коментар агента](https://github.com/roman-olshevskiy/paypilot-hw13/pull/1#issuecomment-7651945490). [PR #2](https://github.com/roman-olshevskiy/paypilot-hw13/pull/2) — адаптація B4, **36/36 зі зміненим daily**, містить п’ять полів запису. Це не доказ проходження незмінного гейта; [обмеження перевірки](evals/healer/heal_report.md#6-b4-результат-і-обмеження-перевірки). Змержено через **merge commit 47a4b8d**, без squash/rebase.
 
 [Витрати: $0.08 за кабінетом](reports/hw13/cost-reconciliation.md) · [Відтворення зі свіжого клону](reports/hw13/reproduction/README.md) · [Команди](README.md#відтворення-без-api-витрат).

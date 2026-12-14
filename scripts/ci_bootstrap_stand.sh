@@ -6,7 +6,6 @@ set -euo pipefail
 STAND_PATH="${STAND_DIR:-../paypilot-stand}"
 L11_PATH="${L11_DIR:-../l11}"
 bash scripts/ci_prepare_dependencies.sh
-python3 scripts/apply_stand_patch.py --stand-dir "$STAND_PATH"
 
 if [ -n "${OPENROUTER_API_KEY:-}" ]; then
   LLM_PROVIDER="${LLM_PROVIDER:-openrouter}"

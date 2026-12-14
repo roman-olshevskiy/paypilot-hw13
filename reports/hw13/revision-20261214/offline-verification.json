@@ -1,0 +1,16 @@
+{
+  "scope": "Offline verification of standard daily restoration; no paid requests",
+  "date": "2026-12-14",
+  "base_commit": "392c9c306448f068d1686bd348c00b0da90ba364",
+  "command": "docker compose run --rm --entrypoint pytest eval tests -q --junitxml=/course/solutions/evals/reports/hw13/revision-20261214/offline-tests.xml",
+  "result": {
+    "passed": 43,
+    "skipped": 4,
+    "failed": 0
+  },
+  "labels_sha256": "f6f3ccb30dd45a35914960f76204960946d009e98aa01e05b313daa8f9eb0e5c",
+  "workflow_sha256": "17bfe5e9c6658f6b291989707fcf0088dbf111793f7bbf4cee206dcd54073cb6",
+  "bootstrap_sha256": "00ade4d23c7c42557b122d965927bb0f4234f053a7190f38d8c4ab788792a0df",
+  "live_standard_daily": "not run during local preparation",
+  "d22_demonstration": "pending separate patch-only PR"
+}

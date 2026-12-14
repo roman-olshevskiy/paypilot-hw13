@@ -34,7 +34,7 @@ jobs:
     env:
       GATE: daily
       PROFILE: clean
-      DEFECTS: "D22"
+      DEFECTS: ""
     steps:
       - uses: actions/checkout@v4
       - name: Bootstrap pinned PayPilot stand
@@ -45,8 +45,13 @@ jobs:
         run: docker compose run --rm --entrypoint pytest eval tests -q --junitxml=/course/solutions/evals/reports/ci-step-tests.xml
       - name: Smoke check (--dry-run)
         run: docker compose run --rm eval --dry-run
+      - name: Snapshot existing reports
+        run: python3 scripts/ci_daily_gate.py --before
       - name: Run eval gate (daily)
-        run: python3 scripts/ci_daily_gate.py
+        run: docker compose run --rm -e SET -e GATE -e PROFILE -e DEFECTS eval
+      - name: Identify current report for triage
+        if: always()
+        run: python3 scripts/ci_daily_gate.py --after
       - name: Upload eval report
         if: always()
         uses: actions/upload-artifact@v4
